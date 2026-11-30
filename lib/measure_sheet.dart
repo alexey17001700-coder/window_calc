@@ -668,8 +668,11 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
               _SheetGhost('НАЗАД', Icons.arrow_back_rounded, widget.onBack),
               const SizedBox(width: 12),
               Expanded(
+                // ВЫХОД: закрывает замер и возвращает в главное меню.
+                // Раньше здесь стояла «ОТПРАВИТЬ» — она открывала панель
+                // адресатов, и вместо выхода из замера вылезала панель.
                 child: _SheetGold(
-                    'ОТПРАВИТЬ', Icons.send_rounded, _pickRecipient),
+                    'ГОТОВО · МЕНЮ', Icons.check_rounded, widget.onFinish),
               ),
             ],
           ),
