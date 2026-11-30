@@ -236,6 +236,9 @@ class UpdateChecker {
     final res = await check();
     if (!context.mounted) return;
     if (res.hasUpdate && res.latestVersion != null) {
+      final skipped = await isSkipped(res.latestVersion!);
+      if (!context.mounted) return;
+      if (skipped) return;
       _showUpdateDialog(context, res.latestVersion!);
     }
   }
