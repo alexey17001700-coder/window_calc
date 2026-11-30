@@ -118,16 +118,36 @@ class UpdateChecker {
     return sb.toString();
   }
 
+  /// Сравнивает ТОЛЬКО номер версии (major.minor.patch).
+  /// Номер сборки («+193») и префикс «v» отбрасываются: иначе
+  /// int.tryParse("128+193") = null → 0, и «та же версия» считалась бы
+  /// обновлением (своя версия выглядела как 3.4.0).
+  /// Версию разобрать не удалось — обновление НЕ показываем.
   static bool _isNewer(String latest, String current) {
-    final l = latest.split('.').map((e) => int.tryParse(e) ?? 0).toList();
-    final c = current.split('.').map((e) => int.tryParse(e) ?? 0).toList();
+    final l = _parse(latest);
+    final c = _parse(current);
+    if (l == null || c == null) return false;
     for (var i = 0; i < 3; i++) {
-      final lv = i < l.length ? l[i] : 0;
-      final cv = i < c.length ? c[i] : 0;
-      if (lv > cv) return true;
-      if (lv < cv) return false;
+      if (l[i] > c[i]) return true;
+      if (l[i] < c[i]) return false;
     }
     return false;
+  }
+
+  /// "v3.4.128+193" → [3, 4, 128]. Не разобрали — null.
+  static List<int>? _parse(String v) {
+    final base = v.split('+').first.trim().replaceFirst(RegExp(r'^v'), '');
+    if (base.isEmpty) return null;
+    final out = <int>[];
+    for (final p in base.split('.')) {
+      final n = int.tryParse(p.trim());
+      if (n == null) return null;
+      out.add(n);
+    }
+    while (out.length < 3) {
+      out.add(0);
+    }
+    return out;
   }
 
   /// Скачивает и открывает APK последнего релиза
