@@ -615,6 +615,8 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
               children: [
                 _head(),
                 const SizedBox(height: 12),
+                _drawingBlock(),
+                const SizedBox(height: 12),
                 _block('КЛИЕНТ', [
                   ('ИМЯ', _or(widget.name, '—')),
                   ('ТЕЛЕФОН', _or(widget.phone, '—')),
