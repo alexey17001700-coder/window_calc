@@ -190,7 +190,7 @@ class _SplashScreenState extends State<SplashScreen>
 
     // ИНСТРУКЦИЯ: при первом входе показываем обучение.
     // Смотрел или пропустил — флаг в shared_preferences, второй раз не мешает.
-    final introSeen = await IntroGuide.seen();
+    final introSeen = await AutoDemo.seen();
     if (!mounted) return;
     if (!introSeen) {
       _openIntro();
