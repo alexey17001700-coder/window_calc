@@ -9,7 +9,7 @@ import 'viewer3d.dart';
 import 'update_checker.dart';
 import 'wizard_screen.dart';
 import 'onboarding.dart';
-import 'intro_guide.dart';
+import 'auto_demo.dart';
 import 'measure_history.dart';
 import 'price_editor.dart';
 
