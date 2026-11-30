@@ -489,7 +489,7 @@ class _SplashScreenState extends State<SplashScreen>
   Widget _logPanel() {
     return Container(
       width: double.infinity,
-      height: 168,
+      height: 144,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: const Color(0xFF000000),
