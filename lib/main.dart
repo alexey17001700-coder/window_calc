@@ -101,6 +101,10 @@ class _SplashScreenState extends State<SplashScreen>
   bool _busy = false;
   bool _checking = false;
   String? _updateVersion;
+
+  /// ВЕРСИЯ СБОРКИ — видна на заставке. Нужна, чтобы сразу понять,
+  /// какая сборка стоит на телефоне: старая или новая.
+  String _appVersion = '';
   int _capIndex = 0;
   Timer? _capTimer;
   final GlobalKey<ScreenFlashState> _flashKey = GlobalKey<ScreenFlashState>();
