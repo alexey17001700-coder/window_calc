@@ -13,6 +13,7 @@ import 'order_number.dart';
 import 'price_estimate.dart';
 import 'window_visual.dart';
 import 'work_tree.dart';
+import 'guide_layer.dart';
 
 /// ═══════════════════════════════════════════════════════════════════
 ///  ПРЕМИАЛЬНЫЙ ЭКРАН  ·  v3.4.17
