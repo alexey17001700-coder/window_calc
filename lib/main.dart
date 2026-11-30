@@ -31,7 +31,7 @@ class AlmasApp extends StatefulWidget {
 }
 
 class _AlmasAppState extends State<AlmasApp> {
-  ThemeMode _mode = ThemeMode.light;
+  ThemeMode _mode = ThemeMode.dark;
 
   @override
   void initState() {
