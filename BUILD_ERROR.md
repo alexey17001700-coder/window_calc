@@ -1,7 +1,7 @@
 # Ошибка сборки window_calc
 
-Прогон: 46348066731
-Дата: 2026-11-30 03:46 UTC
+Прогон: 46349910413
+Дата: 2026-11-30 04:04 UTC
 
 ```
 
@@ -55,8 +55,8 @@ Execution failed for task ':app:compileFlutterBuildRelease'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 2m 42s
-Running Gradle task 'assembleRelease'...                          162.8s
+BUILD FAILED in 2m 28s
+Running Gradle task 'assembleRelease'...                          148.9s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
@@ -102,8 +102,8 @@ Execution failed for task ':app:compileFlutterBuildRelease'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 2m 21s
-Running Gradle task 'assembleRelease'...                          142.1s
+BUILD FAILED in 2m 8s
+Running Gradle task 'assembleRelease'...                          129.2s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
@@ -149,7 +149,7 @@ Execution failed for task ':app:compileFlutterBuildRelease'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 2m 19s
-Running Gradle task 'assembleRelease'...                          140.3s
+BUILD FAILED in 2m 5s
+Running Gradle task 'assembleRelease'...                          126.5s
 Gradle task assembleRelease failed with exit code 1
 ```
