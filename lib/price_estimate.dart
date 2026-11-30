@@ -475,7 +475,7 @@ class EstimateView extends StatelessWidget {
                 child: _EsGold(
                   'ЗАМЕРНЫЙ ЛИСТ',
                   Icons.receipt_long_rounded,
-                  empty ? null : onNext,
+                  onNext,
                 ),
               ),
             ],
