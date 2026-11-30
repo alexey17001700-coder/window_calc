@@ -622,19 +622,56 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   /// Открыть инструкцию-заставку (первый вход или кнопка «ИНСТРУКЦИЯ»).
+  /// Сначала палец показывает и «нажимает» кнопку «НАЧАТЬ РАБОТУ»,
+  /// потом открывается реальный мастер в авто-режиме.
   void _openIntro([Offset? origin]) {
     _flashKey.currentState?.fire(origin);
+    AutoDemo.markSeen();
+    setState(() => _autoIntro = true);
+    _runAutoIntro();
+  }
+
+  /// Палец на заставке: показывает «НАЧАТЬ РАБОТУ» и нажимает её.
+  Future<void> _runAutoIntro() async {
+    await Future.delayed(const Duration(milliseconds: 800));
+    if (!mounted) return;
+    setState(() {
+      _guideHint = 'НАЖМИТЕ «НАЧАТЬ РАБОТУ»';
+      _guideAlign = GuideHintAlign.bottom;
+      _guideTarget = _keyCenter(_startBtnKey);
+    });
+    await Future.delayed(const Duration(milliseconds: 1300));
+    if (!mounted) return;
+    setState(() => _guidePress = true);
+    await Future.delayed(const Duration(milliseconds: 620));
+    if (!mounted) return;
+    setState(() {
+      _guidePress = false;
+      _autoIntro = false;
+      _guideHint = '';
+    });
+    _openOnboardingAuto();
+  }
+
+  /// Центр виджета по ключу в глобальных координатах (для пальца).
+  Offset? _keyCenter(GlobalKey key) {
+    final ctx = key.currentContext;
+    if (ctx == null) return null;
+    final box = ctx.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return null;
+    return box.localToGlobal(box.size.center(Offset.zero));
+  }
+
+  /// Мастер замера в АВТО-РЕЖИМЕ (обучение): приложение само проходит
+  /// от данных клиента до замерного листа и возвращает в главное меню.
+  void _openOnboardingAuto() {
     final nav = appNavigatorKey.currentState;
     if (nav == null) return;
-    AutoDemo.markSeen();
     nav.push(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 420),
         pageBuilder: (_, a, __) => FadeTransition(
           opacity: a,
-          // ОБУЧЕНИЕ = реальный мастер в авто-режиме: приложение само
-          // проходит от данных клиента до замерного листа и возвращает
-          // в главное меню.
           child: OnboardingScreen(
             auto: true,
             onBack: () => nav.pop(),
