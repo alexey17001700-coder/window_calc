@@ -278,6 +278,8 @@ class _SplashScreenState extends State<SplashScreen>
               const SizedBox(height: 16),
               if (_ready) _startButton(),
               if (_ready) const SizedBox(height: 10),
+              if (_ready) _introButton(),
+              if (_ready) const SizedBox(height: 10),
               if (_ready) _checkButton(),
             ],
           ),
