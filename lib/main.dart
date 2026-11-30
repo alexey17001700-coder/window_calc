@@ -909,6 +909,22 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// «Создать замер» — НОВЫЙ мастер замера: тот же тёмный экран, что и в
+  /// обучении. Старый мастер (wizard_screen.dart) больше не открывается —
+  /// из-за него после обучения казалось, что запустилось «другое приложение».
+  void _newMeasure() {
+    Navigator.of(context)
+        .push(
+          MaterialPageRoute(
+            builder: (_) => OnboardingScreen(
+              onBack: () => Navigator.of(context).maybePop(),
+              onFinish: () => Navigator.of(context).maybePop(),
+            ),
+          ),
+        )
+        .then((_) => _loadCount());
+  }
+
   void _soon(String name) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text('$name — в разработке')),
