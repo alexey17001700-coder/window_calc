@@ -10,6 +10,7 @@ import 'update_checker.dart';
 import 'wizard_screen.dart';
 import 'onboarding.dart';
 import 'auto_demo.dart';
+import 'guide_layer.dart';
 import 'measure_history.dart';
 import 'price_editor.dart';
 
