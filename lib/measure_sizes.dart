@@ -235,16 +235,36 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
   @override
   Widget build(BuildContext context) {
     if (widget.items.isEmpty) {
-      return const Center(
-        child: Text(
-          'НИЧЕГО НЕ ВЫБРАНО',
-          style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.2,
-            color: Color(0xFF7E93AC),
+      return Column(
+        children: [
+          const Expanded(
+            child: Center(
+              child: Text(
+                'НИЧЕГО НЕ ВЫБРАНО',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.2,
+                  color: Color(0xFF7E93AC),
+                ),
+              ),
+            ),
           ),
-        ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+            child: Row(
+              children: [
+                _SizeGhost(
+                    'К ДЕРЕВУ', Icons.arrow_back_rounded, widget.onBack),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _SizeGold('ДАЛЕЕ', Icons.arrow_forward_rounded,
+                      () => widget.onDone(const {})),
+                ),
+              ],
+            ),
+          ),
+        ],
       );
     }
 
