@@ -64,6 +64,27 @@ class UpdateChecker {
     }
   }
 
+  /// Ключ в shared_preferences: версия, для которой нажали «Позже».
+  static const String _skipKey = 'update_skipped_version';
+
+  /// Отложена ли эта версия: нажали «Позже» — второй раз не показываем.
+  static Future<bool> isSkipped(String version) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      return p.getString(_skipKey) == version;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Запомнить отложенную версию — всплывёт только следующая.
+  static Future<void> markSkipped(String version) async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setString(_skipKey, version);
+    } catch (_) {}
+  }
+
   /// Показать диалог обновления (публично, для заставки).
   static void showUpdate(BuildContext context, String newVersion) {
     _showUpdateDialog(context, newVersion);
