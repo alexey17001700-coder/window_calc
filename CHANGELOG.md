@@ -13,6 +13,11 @@
 
 ---
 
+## 3.4.122+187 — авто-демо: скрипт сам проходит приложение до замерного листа
+`lib/auto_demo.dart`: (файла не было) → новый: `AutoDemo` (флаг `window_calc_intro_seen`) + `AutoDemoScreen` (8 кадров, палец жмёт кнопки, дерево едет, финал — балконный блок 2000×2100 + список допов)
+`lib/main.dart`: `import 'intro_guide.dart'` → `import 'auto_demo.dart'`; `IntroGuide.seen()` → `AutoDemo.seen()`; `IntroGuideScreen` → `AutoDemoScreen`
+`pubspec.yaml`: 3.4.121+186 → 3.4.122+187
+
 ## 3.4.121+186 — инструкция: палец жмёт реальные кнопки, чертёж настоящий
 `lib/intro_guide.dart`: свой `_WindowPainter` → `WindowVisual` из приложения; палец по `GlobalKey` реальных кнопок (`_spot`, `_tapKeys`); стандарт — БАЛКОННЫЙ БЛОК; финал — замерный лист со списком допов
 `pubspec.yaml`: 3.4.120+185 → 3.4.121+186
