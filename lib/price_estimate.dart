@@ -570,7 +570,9 @@ class EstimateView extends StatelessWidget {
                     ),
                     const SizedBox(height: 3),
                     Text(
-                      empty ? 'ВВЕДИ РАЗМЕРЫ НА ШАГЕ «РАЗМЕРЫ»' : 'ЦЕНЫ СПРАВОЧНЫЕ',
+                      empty
+                          ? 'РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ · ЛИСТ БУДЕТ ПУСТЫМ'
+                          : 'ЦЕНЫ СПРАВОЧНЫЕ',
                       style: TextStyle(
                         fontSize: 8.5,
                         fontWeight: FontWeight.w800,
