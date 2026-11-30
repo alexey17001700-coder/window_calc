@@ -36,5 +36,4 @@
 `lib/update_checker.dart`: `_isNewer()` → сравнение только major.minor.patch, «+сборка» и «v» отброшены; +`_parse()`; версия не разобрана → обновление не показываем
 `pubspec.yaml`: 3.4.128+193 → 3.4.129+194
 
-## 3.4.127+192 — дерево обучения: реальный мастер в авто-режиме
-`lib/main.dart`: `_openIntro()` `AutoDemoScreen` → `OnboardingScreen(auto: true)`
+
