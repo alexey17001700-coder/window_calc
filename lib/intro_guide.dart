@@ -675,14 +675,19 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
           for (var i = 0; i < items.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
-              child: _TapTarget(
-                k: i == 0 ? _tapKeys[1][0] : GlobalKey(),
-                child: _MenuCard(
-                  title: items[i][0],
-                  sub: items[i][1],
-                  active: i == 0 && step == 0,
-                ),
-              ),
+              child: i == 0
+                  ? _TapTarget(
+                      k: _tapKeys[1][0],
+                      child: _MenuCard(
+                        title: items[i][0],
+                        sub: items[i][1],
+                        active: step == 0,
+                      ),
+                    )
+                  : _MenuCard(
+                      title: items[i][0],
+                      sub: items[i][1],
+                    ),
             ),
         ],
       ),
