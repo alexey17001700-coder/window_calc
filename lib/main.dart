@@ -9,6 +9,7 @@ import 'viewer3d.dart';
 import 'update_checker.dart';
 import 'wizard_screen.dart';
 import 'onboarding.dart';
+import 'intro_guide.dart';
 import 'measure_history.dart';
 import 'price_editor.dart';
 
@@ -187,6 +188,15 @@ class _SplashScreenState extends State<SplashScreen>
     if (!mounted) return;
     setState(() => _ready = true);
 
+    // ИНСТРУКЦИЯ: при первом входе показываем обучение.
+    // Смотрел или пропустил — флаг в shared_preferences, второй раз не мешает.
+    final introSeen = await IntroGuide.seen();
+    if (!mounted) return;
+    if (!introSeen) {
+      _openIntro();
+      return;
+    }
+
     if (_updateVersion != null && mounted) {
       UpdateChecker.showUpdate(context, _updateVersion!);
     }
@@ -252,6 +262,8 @@ class _SplashScreenState extends State<SplashScreen>
               _logPanel(),
               const SizedBox(height: 16),
               if (_ready) _startButton(),
+              if (_ready) const SizedBox(height: 10),
+              if (_ready) _introButton(),
               if (_ready) const SizedBox(height: 10),
               if (_ready) _checkButton(),
             ],
@@ -598,6 +610,53 @@ class _SplashScreenState extends State<SplashScreen>
         ),
       ),
       (route) => false,
+    );
+  }
+
+  /// Открыть инструкцию-заставку (первый вход или кнопка «ИНСТРУКЦИЯ»).
+  void _openIntro([Offset? origin]) {
+    _flashKey.currentState?.fire(origin);
+    final nav = appNavigatorKey.currentState;
+    if (nav == null) return;
+    nav.push(
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 420),
+        pageBuilder: (_, a, __) => FadeTransition(
+          opacity: a,
+          child: IntroGuideScreen(onDone: () => nav.pop()),
+        ),
+      ),
+    );
+  }
+
+  /// Кнопка «ИНСТРУКЦИЯ» — посмотреть обучение повторно.
+  Widget _introButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.goldLight,
+          minimumSize: const Size.fromHeight(52),
+          side: BorderSide(color: AppColors.gold.withOpacity(0.55)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.0,
+          ),
+        ),
+        onPressed: () => _openIntro(),
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.play_circle_fill_rounded, size: 18),
+            SizedBox(width: 9),
+            Text('ИНСТРУКЦИЯ'),
+          ],
+        ),
+      ),
     );
   }
 
