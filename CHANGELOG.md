@@ -13,6 +13,12 @@
 
 ---
 
+## 3.4.124+189 — обучение: палец жмёт кнопки точно + крупные подсказки
+`lib/guide_layer.dart`: (файла не было) → новый: `GuideLayer` (палец едет к координате кнопки, сжимается + волна; крупная подсказка сверху/снизу)
+`lib/onboarding.dart`: `_runAuto()` → палец по `_nextKey` + подсказка на каждом шаге; `_GoldButton` → +`super.key`; `build()` → +`GuideLayer` при `auto`
+`lib/main.dart`: `_openIntro()` → палец жмёт «НАЧАТЬ РАБОТУ» на заставке, затем `_openOnboardingAuto()`
+`pubspec.yaml`: 3.4.123+188 → 3.4.124+189
+
 ## 3.4.123+188 — обучение: реальный мастер проходит сам (авто-режим)
 `lib/work_tree.dart`: `WorkTreeView` → +`autoPath`/`autoMulti`, `_runAuto()` (дерево само раскрывает путь и ставит галочки)
 `lib/onboarding.dart`: `OnboardingScreen` → +`auto`, `_runAuto()` (заглушки клиента → дерево → чертёж → смета → лист → меню); `_treeStep()` → `autoPath: [0,1,1,0,0,0]`, `autoMulti: [1,2,3]`
@@ -31,8 +37,3 @@
 ## 3.4.120+185 — сборка: добавлен `dart:ui`, ошибка `ui.Gradient` закрыта
 `lib/intro_guide.dart`: (нет импорта) → `import 'dart:ui' as ui;` (строка 3)
 `pubspec.yaml`: 3.4.119+184 → 3.4.120+185
-
-## 3.4.119+184 — встроенная инструкция в приложении (7 кадров)
-`lib/intro_guide.dart`: (файла не было) → новый: `IntroGuide` (флаг `window_calc_intro_seen`) + `IntroGuideScreen`
-`lib/main.dart`: (без инструкции) → импорт `intro_guide.dart`, `_boot()` → `_openIntro()`, кнопка «ИНСТРУКЦИЯ» (`_introButton()`)
-`pubspec.yaml`: 3.4.118+183 → 3.4.119+184
