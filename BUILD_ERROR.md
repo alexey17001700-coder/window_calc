@@ -1,7 +1,7 @@
 # Ошибка сборки window_calc
 
-Прогон: 46346295642
-Дата: 2026-11-30 03:27 UTC
+Прогон: 46348066731
+Дата: 2026-11-30 03:46 UTC
 
 ```
 
@@ -29,11 +29,17 @@ Preparing "Install Android SDK Platform 33 (revision 3)".
 Installing Android SDK Platform 33 in /usr/local/lib/android/sdk/platforms/android-33
 "Install Android SDK Platform 33 (revision 3)" complete.
 "Install Android SDK Platform 33 (revision 3)" finished.
-lib/main.dart:281:27: Error: The method '_introButton' isn't defined for the class '_SplashScreenState'.
+lib/main.dart:14:8: Error: Error when reading 'lib/intro_guide.dart': No such file or directory
+import 'intro_guide.dart';
+       ^
+lib/main.dart:193:29: Error: The getter 'IntroGuide' isn't defined for the class '_SplashScreenState'.
  - '_SplashScreenState' is from 'package:window_calc/main.dart' ('lib/main.dart').
-Try correcting the name to the name of an existing method, or defining a method named '_introButton'.
-              if (_ready) _introButton(),
-                          ^^^^^^^^^^^^
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'IntroGuide'.
+    final introSeen = await IntroGuide.seen();
+                            ^^^^^^^^^^
+lib/main.dart:214:24: Error: Couldn't find constructor 'IntroGuideScreen'.
+          child: const IntroGuideScreen(),
+                       ^^^^^^^^^^^^^^^^
 Target kernel_snapshot_program failed: Exception
 
 
@@ -49,8 +55,8 @@ Execution failed for task ':app:compileFlutterBuildRelease'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 2m
-Running Gradle task 'assembleRelease'...                          120.6s
+BUILD FAILED in 2m 42s
+Running Gradle task 'assembleRelease'...                          162.8s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
@@ -70,11 +76,17 @@ Add the following to /home/runner/work/window_calc/window_calc/android/app/build
         ...
     }
 
-lib/main.dart:281:27: Error: The method '_introButton' isn't defined for the class '_SplashScreenState'.
+lib/main.dart:14:8: Error: Error when reading 'lib/intro_guide.dart': No such file or directory
+import 'intro_guide.dart';
+       ^
+lib/main.dart:193:29: Error: The getter 'IntroGuide' isn't defined for the class '_SplashScreenState'.
  - '_SplashScreenState' is from 'package:window_calc/main.dart' ('lib/main.dart').
-Try correcting the name to the name of an existing method, or defining a method named '_introButton'.
-              if (_ready) _introButton(),
-                          ^^^^^^^^^^^^
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'IntroGuide'.
+    final introSeen = await IntroGuide.seen();
+                            ^^^^^^^^^^
+lib/main.dart:214:24: Error: Couldn't find constructor 'IntroGuideScreen'.
+          child: const IntroGuideScreen(),
+                       ^^^^^^^^^^^^^^^^
 Target kernel_snapshot_program failed: Exception
 
 
@@ -90,8 +102,8 @@ Execution failed for task ':app:compileFlutterBuildRelease'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 49s
-Running Gradle task 'assembleRelease'...                          109.5s
+BUILD FAILED in 2m 21s
+Running Gradle task 'assembleRelease'...                          142.1s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
@@ -111,11 +123,17 @@ Add the following to /home/runner/work/window_calc/window_calc/android/app/build
         ...
     }
 
-lib/main.dart:281:27: Error: The method '_introButton' isn't defined for the class '_SplashScreenState'.
+lib/main.dart:14:8: Error: Error when reading 'lib/intro_guide.dart': No such file or directory
+import 'intro_guide.dart';
+       ^
+lib/main.dart:193:29: Error: The getter 'IntroGuide' isn't defined for the class '_SplashScreenState'.
  - '_SplashScreenState' is from 'package:window_calc/main.dart' ('lib/main.dart').
-Try correcting the name to the name of an existing method, or defining a method named '_introButton'.
-              if (_ready) _introButton(),
-                          ^^^^^^^^^^^^
+Try correcting the name to the name of an existing getter, or defining a getter or field named 'IntroGuide'.
+    final introSeen = await IntroGuide.seen();
+                            ^^^^^^^^^^
+lib/main.dart:214:24: Error: Couldn't find constructor 'IntroGuideScreen'.
+          child: const IntroGuideScreen(),
+                       ^^^^^^^^^^^^^^^^
 Target kernel_snapshot_program failed: Exception
 
 
@@ -131,7 +149,7 @@ Execution failed for task ':app:compileFlutterBuildRelease'.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
 
-BUILD FAILED in 1m 50s
-Running Gradle task 'assembleRelease'...                          110.4s
+BUILD FAILED in 2m 19s
+Running Gradle task 'assembleRelease'...                          140.3s
 Gradle task assembleRelease failed with exit code 1
 ```
