@@ -105,6 +105,13 @@ class _SplashScreenState extends State<SplashScreen>
   final GlobalKey _startBtnKey = GlobalKey();
   final GlobalKey _checkBtnKey = GlobalKey();
 
+  // ─── ОБУЧЕНИЕ: палец-курсор + крупная подсказка на заставке ───
+  bool _autoIntro = false;
+  String _guideHint = '';
+  GuideHintAlign _guideAlign = GuideHintAlign.bottom;
+  Offset? _guideTarget;
+  bool _guidePress = false;
+
   @override
   void initState() {
     super.initState();
