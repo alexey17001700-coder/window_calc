@@ -214,7 +214,9 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.navy900,
-      body: ScreenFlash(
+      body: Stack(
+        children: [
+          ScreenFlash(
         key: _flashKey,
         child: SafeArea(
         child: Padding(
