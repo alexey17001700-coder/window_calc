@@ -556,6 +556,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         'ПОДТВЕРДИТЬ (${_multi.length})',
                         Icons.check_rounded,
                         _confirmTree,
+                        key: _nextKey,
                       )
                     : _GoldButton(
                         'ДАЛЕЕ', Icons.arrow_forward_rounded, widget.onFinish),
