@@ -63,6 +63,22 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   /// 4 — замерный лист (отправка).
   int _step = 0;
 
+  // ─── ОБУЧЕНИЕ: палец-курсор + крупные подсказки ───
+  /// Кнопка, на которую сейчас показывает палец (нижняя правая).
+  final GlobalKey _nextKey = GlobalKey();
+
+  /// Текст крупной подсказки (пусто — слой обучения скрыт).
+  String _guideHint = '';
+
+  /// Где стоит подсказка: сверху, по центру или снизу.
+  GuideHintAlign _guideAlign = GuideHintAlign.bottom;
+
+  /// Куда едет палец (глобальные координаты точки нажатия).
+  Offset? _guideTarget;
+
+  /// Палец «нажимает» — сжимается и пускает волну.
+  bool _guidePress = false;
+
   /// НОМЕР ЗАКАЗА этого замера («ЗК-0001»). Присваивается при подтверждении
   /// дерева и растёт с каждым новым замером (lib/order_number.dart).
   String _orderNo = '';
