@@ -188,9 +188,33 @@ class _SplashScreenState extends State<SplashScreen>
     if (!mounted) return;
     setState(() => _ready = true);
 
+    // ИНСТРУКЦИЯ: при первом входе показываем видео-заставку с обучением.
+    // Смотрел или пропустил — флаг в shared_preferences, второй раз не мешает.
+    final introSeen = await IntroGuide.seen();
+    if (!mounted) return;
+    if (!introSeen) {
+      _openIntro();
+      return;
+    }
+
     if (_updateVersion != null && mounted) {
       UpdateChecker.showUpdate(context, _updateVersion!);
     }
+  }
+
+  /// Открыть видео-заставку с инструкцией (lib/intro_guide.dart).
+  void _openIntro() {
+    final nav = appNavigatorKey.currentState;
+    if (nav == null) return;
+    nav.push(
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 420),
+        pageBuilder: (_, a, __) => FadeTransition(
+          opacity: a,
+          child: const IntroGuideScreen(),
+        ),
+      ),
+    );
   }
 
   @override
