@@ -1677,7 +1677,7 @@ class _PremiumFieldState extends State<_PremiumField> {
 ///  ЗОЛОТАЯ КНОПКА С АНИМАЦИЕЙ НАЖАТИЯ
 /// ═══════════════════════════════════════════════════════════════════
 class _GoldButton extends StatefulWidget {
-  const _GoldButton(this.text, this.icon, this.onTap);
+  const _GoldButton(this.text, this.icon, this.onTap, {super.key});
   final String text;
   final IconData icon;
   final VoidCallback onTap;
