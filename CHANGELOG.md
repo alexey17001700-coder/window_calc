@@ -13,6 +13,10 @@
 
 ---
 
+## 3.4.129+194 — «доступно обновление» при той же версии
+`lib/update_checker.dart`: `_isNewer()` → сравнение только major.minor.patch, «+сборка» и «v» отброшены; +`_parse()`; версия не разобрана → обновление не показываем
+`pubspec.yaml`: 3.4.128+193 → 3.4.129+194
+
 ## 3.4.128+193 — удалён мёртвый файл инструкции-заставки
 `lib/intro_guide.dart`: файл → удалён (никто не импортировал: проверены все файлы lib)
 `pubspec.yaml`: 3.4.127+192 → 3.4.128+193
@@ -32,9 +36,3 @@
 `lib/measure_sheet.dart`: `build()` → +`_drawingBlock()` (чертёж балконного блока/окна прямо в листе, тот же `WindowVisual`, что в мастере); +метод `_drawingBlock()`
 `lib/auto_demo.dart`: `AutoDemoScreen` + `_Scene`/`_Kind`/`_scenes`/`_DemoBg`/`_BranchPainter` → удалены (мёртвый код, нигде не вызывались); остался только `AutoDemo`
 `pubspec.yaml`: 3.4.124+189 → 3.4.125+190
-
-## 3.4.124+189 — обучение: палец жмёт кнопки точно + крупные подсказки
-`lib/guide_layer.dart`: (файла не было) → новый: `GuideLayer` (палец едет к координате кнопки, сжимается + волна; крупная подсказка сверху/снизу)
-`lib/onboarding.dart`: `_runAuto()` → палец по `_nextKey` + подсказка на каждом шаге; `_GoldButton` → +`super.key`; `build()` → +`GuideLayer` при `auto`
-`lib/main.dart`: `_openIntro()` → палец жмёт «НАЧАТЬ РАБОТУ» на заставке, затем `_openOnboardingAuto()`
-`pubspec.yaml`: 3.4.123+188 → 3.4.124+189
