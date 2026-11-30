@@ -78,7 +78,9 @@ class _AlmasAppState extends State<AlmasApp> {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  ЗАСТАВКА
+//  ЗАСТАВКА — ГЛАВНЫЙ ЭКРАН ПРИЛОЖЕНИЯ
+//  Отдельной «Панели замерщика» больше НЕТ: после замера и по кнопке
+//  «назад» приложение всегда возвращается СЮДА.
 // ═══════════════════════════════════════════════════════════════════
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key, required this.onToggleTheme});
@@ -216,69 +218,71 @@ class _SplashScreenState extends State<SplashScreen>
       body: Stack(
         children: [
           ScreenFlash(
-        key: _flashKey,
-        child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: FadeTransition(
-                  opacity: _c,
-                  child: _model3d(),
-                ),
-              ),
-              const SizedBox(height: 22),
-              FadeTransition(
-                opacity: _c,
-                child: Row(
+            key: _flashKey,
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _logo(),
-                    const SizedBox(width: 14),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    Expanded(
+                      child: FadeTransition(
+                        opacity: _c,
+                        child: _model3d(),
+                      ),
+                    ),
+                    const SizedBox(height: 22),
+                    FadeTransition(
+                      opacity: _c,
+                      child: Row(
                         children: [
-                          Text(
-                            'ЗАМЕРЩИК ОКОН',
-                            style: TextStyle(
-                              fontSize: 21,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.4,
-                              color: Colors.white,
-                            ),
-                          ),
-                          SizedBox(height: 3),
-                          Text(
-                            'ALMAS · ПРОФЕССИОНАЛЬНЫЙ РАСЧЁТ',
-                            style: TextStyle(
-                              fontSize: 10,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 1.5,
-                              color: AppColors.gold,
+                          _logo(),
+                          const SizedBox(width: 14),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  'ЗАМЕРЩИК ОКОН',
+                                  style: TextStyle(
+                                    fontSize: 21,
+                                    fontWeight: FontWeight.w800,
+                                    letterSpacing: -0.4,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                SizedBox(height: 3),
+                                Text(
+                                  'ALMAS · ПРОФЕССИОНАЛЬНЫЙ РАСЧЁТ',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 1.5,
+                                    color: AppColors.gold,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
                     ),
+                    const SizedBox(height: 26),
+                    _progressBar(),
+                    const SizedBox(height: 20),
+                    _logPanel(),
+                    const SizedBox(height: 16),
+                    if (_ready) _startButton(),
+                    if (_ready) const SizedBox(height: 10),
+                    if (_ready) _introButton(),
+                    if (_ready) const SizedBox(height: 10),
+                    if (_ready) _toolsRow(),
+                    if (_ready) const SizedBox(height: 10),
+                    if (_ready) _checkButton(),
                   ],
                 ),
               ),
-              const SizedBox(height: 26),
-              _progressBar(),
-              const SizedBox(height: 20),
-              _logPanel(),
-              const SizedBox(height: 16),
-              if (_ready) _startButton(),
-              if (_ready) const SizedBox(height: 10),
-              if (_ready) _introButton(),
-              if (_ready) const SizedBox(height: 10),
-              if (_ready) _checkButton(),
-            ],
-          ),
-        ),
-      ),
+            ),
           ),
           if (_autoIntro)
             Positioned.fill(
@@ -594,40 +598,30 @@ class _SplashScreenState extends State<SplashScreen>
         pageBuilder: (_, a, __) => FadeTransition(
           opacity: a,
           child: OnboardingScreen(
-            onBack: _backToSplash,
-            onFinish: _openHome,
+            onBack: _leaveWizard,
+            onFinish: _leaveWizard,
           ),
         ),
       ),
     );
   }
 
-  /// Возврат из мастера на главный экран (заставка с проверкой обновлений).
-  void _backToSplash() {
+  /// Выход из мастера — ВСЕГДА обратно на заставку.
+  /// Отдельного экрана «Панель замерщика» больше нет: он и выкидывал
+  /// Босса «в другое приложение» после обучения и по кнопке «назад».
+  void _leaveWizard() {
     final nav = appNavigatorKey.currentState;
     if (nav == null) return;
+    if (nav.canPop()) {
+      nav.pop();
+      return;
+    }
     nav.pushAndRemoveUntil(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 380),
         pageBuilder: (_, a, __) => FadeTransition(
           opacity: a,
           child: SplashScreen(onToggleTheme: widget.onToggleTheme),
-        ),
-      ),
-      (route) => false,
-    );
-  }
-
-  /// Мастер завершён → главное меню.
-  void _openHome() {
-    final nav = appNavigatorKey.currentState;
-    if (nav == null) return;
-    nav.pushAndRemoveUntil(
-      PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 380),
-        pageBuilder: (_, a, __) => FadeTransition(
-          opacity: a,
-          child: HomeScreen(onToggleTheme: widget.onToggleTheme),
         ),
       ),
       (route) => false,
@@ -676,7 +670,7 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   /// Мастер замера в АВТО-РЕЖИМЕ (обучение): приложение само проходит
-  /// от данных клиента до замерного листа и возвращает в главное меню.
+  /// от данных клиента до замерного листа и возвращает на заставку.
   void _openOnboardingAuto() {
     final nav = appNavigatorKey.currentState;
     if (nav == null) return;
@@ -687,8 +681,8 @@ class _SplashScreenState extends State<SplashScreen>
           opacity: a,
           child: OnboardingScreen(
             auto: true,
-            onBack: () => nav.pop(),
-            onFinish: _openHome,
+            onBack: _leaveWizard,
+            onFinish: _leaveWizard,
           ),
         ),
       ),
@@ -724,6 +718,84 @@ class _SplashScreenState extends State<SplashScreen>
         ),
       ),
     );
+  }
+
+  /// Две компактные кнопки: архив замеров и прайс.
+  /// Раньше это жило в «Панели замерщика» — теперь прямо на заставке.
+  Widget _toolsRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.gold,
+              minimumSize: const Size.fromHeight(46),
+              side: BorderSide(color: AppColors.gold.withOpacity(0.45)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              textStyle: const TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8,
+              ),
+            ),
+            onPressed: _openArchive,
+            child: const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.folder_rounded, size: 16),
+                SizedBox(width: 7),
+                Text('АРХИВ'),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.gold,
+              minimumSize: const Size.fromHeight(46),
+              side: BorderSide(color: AppColors.gold.withOpacity(0.45)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
+              ),
+              textStyle: const TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8,
+              ),
+            ),
+            onPressed: _openPrice,
+            child: const Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.tune_rounded, size: 16),
+                SizedBox(width: 7),
+                Text('ПРАЙС'),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Сохранённые замеры (архив) — без промежуточной панели.
+  void _openArchive() {
+    _flashKey.currentState?.fire();
+    final nav = appNavigatorKey.currentState;
+    if (nav == null) return;
+    nav.push(MaterialPageRoute(builder: (_) => const HistoryView()));
+  }
+
+  /// Настройки прайса — без промежуточной панели.
+  void _openPrice() {
+    _flashKey.currentState?.fire();
+    final nav = appNavigatorKey.currentState;
+    if (nav == null) return;
+    nav.push(MaterialPageRoute(builder: (_) => const PriceEditorScreen()));
   }
 
   /// Кнопка ручной проверки обновлений на главном экране.
@@ -802,403 +874,6 @@ class _SplashScreenState extends State<SplashScreen>
         SnackBar(content: Text('Обновлений нет · версия ${res.currentVersion}')),
       );
     }
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════
-//  ГЛАВНОЕ МЕНЮ
-// ═══════════════════════════════════════════════════════════════════
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key, required this.onToggleTheme});
-  final Future<void> Function() onToggleTheme;
-
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
-  int _measureCount = 0;
-  final GlobalKey<ScreenFlashState> _flashKey = GlobalKey<ScreenFlashState>();
-
-  @override
-  void initState() {
-    super.initState();
-    _loadCount();
-  }
-
-  Future<void> _loadCount() async {
-    // Реальный источник архива — MeasureHistory (ключ window_calc_history).
-    final list = await MeasureHistory.load();
-    if (!mounted) return;
-    setState(() => _measureCount = list.length);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Scaffold(
-      backgroundColor: AppColors.navy900,
-      body: ScreenFlash(
-        key: _flashKey,
-        child: Column(
-        children: [
-          _header(dark),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(18, 20, 18, 32),
-              children: [
-                AppUi.sectionTitle(context, 'Работа'),
-                _card(
-                  index: 0,
-                  icon: Icons.add_rounded,
-                  title: 'Создать замер',
-                  subtitle: 'Новый расчёт по шагам',
-                  accent: AppColors.gold,
-                  onTap: _newMeasure,
-                ),
-                const SizedBox(height: 12),
-                _card(
-                  index: 1,
-                  icon: Icons.folder_rounded,
-                  title: 'Сохранённые замеры',
-                  subtitle: '$_measureCount в архиве',
-                  accent: AppColors.info,
-                  onTap: () => Navigator.of(context)
-                      .push(
-                        MaterialPageRoute(
-                            builder: (_) => const HistoryView()),
-                      )
-                      .then((_) => _loadCount()),
-                ),
-                const SizedBox(height: 12),
-                _card(
-                  index: 2,
-                  icon: Icons.tune_rounded,
-                  title: 'Настройки прайса',
-                  subtitle: 'Свой прайс: себе · клиенту · монтажнику',
-                  accent: AppColors.bronze,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                        builder: (_) => const PriceEditorScreen()),
-                  ),
-                ),
-                const SizedBox(height: 24),
-                AppUi.sectionTitle(context, 'Сервис'),
-                _card(
-                  index: 3,
-                  icon: Icons.build_rounded,
-                  title: 'Сервис и ремонт',
-                  subtitle: 'Заявки и работы',
-                  accent: AppColors.success,
-                  onTap: () => _soon('Сервис и ремонт'),
-                ),
-                const SizedBox(height: 12),
-                _card(
-                  index: 4,
-                  icon: Icons.system_update_rounded,
-                  title: 'Проверить обновление',
-                  subtitle: 'Версия и обновления',
-                  accent: AppColors.gold,
-                  onTap: _checkUpdate,
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-      ),
-    );
-  }
-
-  /// «Создать замер» — НОВЫЙ мастер замера: тот же тёмный экран, что и в
-  /// обучении. Старый мастер (wizard_screen.dart) больше не открывается —
-  /// из-за него после обучения казалось, что запустилось «другое приложение».
-  void _newMeasure() {
-    Navigator.of(context)
-        .push(
-          MaterialPageRoute(
-            builder: (_) => OnboardingScreen(
-              onBack: () => Navigator.of(context).maybePop(),
-              onFinish: () => Navigator.of(context).maybePop(),
-            ),
-          ),
-        )
-        .then((_) => _loadCount());
-  }
-
-  void _soon(String name) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$name — в разработке')),
-    );
-  }
-
-  Future<void> _checkUpdate() async {
-    final report = await UpdateChecker.getReport();
-    if (!mounted) return;
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Обновление'),
-        content: SingleChildScrollView(
-          child: Text(report, style: const TextStyle(fontSize: 12.5)),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Закрыть'),
-          ),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              final msg = await UpdateChecker.downloadAndInstall();
-              if (!mounted) return;
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(msg)));
-            },
-            child: const Text('Обновить'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _header(bool dark) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.fromLTRB(
-          20, MediaQuery.of(context).padding.top + 18, 20, 24),
-      decoration: const BoxDecoration(
-        gradient: AppColors.navyGradient,
-        borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 46,
-                height: 46,
-                decoration: BoxDecoration(
-                  gradient: AppColors.goldGradient,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColors.gold.withOpacity(0.35),
-                      blurRadius: 18,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: const Icon(Icons.window_rounded,
-                    color: AppColors.navy900, size: 24),
-              ),
-              const SizedBox(width: 12),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'ЗАМЕРЩИК ОКОН',
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.3,
-                        color: Colors.white,
-                      ),
-                    ),
-                    SizedBox(height: 2),
-                    Text(
-                      'ALMAS',
-                      style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 2.2,
-                        color: AppColors.gold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              IconButton(
-                onPressed: widget.onToggleTheme,
-                icon: Icon(
-                  dark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                  color: Colors.white,
-                  size: 21,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Container(
-            width: 44,
-            height: 3,
-            decoration: BoxDecoration(
-              gradient: AppColors.goldGradient,
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: 14),
-          const Text(
-            'Панель замерщика',
-            style: TextStyle(
-              fontSize: 25,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.8,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 4),
-          const Text(
-            'Расчёт, архив и сервис в одном месте',
-            style: TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w500,
-              color: Color(0xFF9FB0C6),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _card({
-    required int index,
-    required IconData icon,
-    required String title,
-    required String subtitle,
-    required Color accent,
-    required VoidCallback onTap,
-  }) {
-    return _Reveal(
-      delay: Duration(milliseconds: 55 * index),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            _flashKey.currentState?.fire();
-            onTap();
-          },
-          borderRadius: BorderRadius.circular(22),
-          child: Ink(
-            decoration: BoxDecoration(
-              color: const Color(0xFF0F1B2D),
-              borderRadius: BorderRadius.circular(22),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.07),
-                  blurRadius: 22,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      color: accent.withOpacity(0.13),
-                      borderRadius: BorderRadius.circular(17),
-                      boxShadow: [
-                        BoxShadow(
-                          color: accent.withOpacity(0.22),
-                          blurRadius: 16,
-                          offset: const Offset(0, 6),
-                        ),
-                      ],
-                    ),
-                    child: Icon(icon, color: accent, size: 27),
-                  ),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: const TextStyle(
-                            fontSize: 15.5,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          subtitle,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w500,
-                            color: Color(0xFF9FB0C6),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    width: 30,
-                    height: 30,
-                    decoration: BoxDecoration(
-                      color: accent.withOpacity(0.12),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(Icons.arrow_forward_rounded,
-                        size: 16, color: accent),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Каскадное появление элемента.
-class _Reveal extends StatefulWidget {
-  const _Reveal({required this.child, this.delay = Duration.zero});
-  final Widget child;
-  final Duration delay;
-
-  @override
-  State<_Reveal> createState() => _RevealState();
-}
-
-class _RevealState extends State<_Reveal>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _c;
-  late final Animation<double> _fade;
-  late final Animation<Offset> _slide;
-
-  @override
-  void initState() {
-    super.initState();
-    _c = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 420));
-    _fade = CurvedAnimation(parent: _c, curve: Curves.easeOut);
-    _slide = Tween(begin: const Offset(0, 0.12), end: Offset.zero)
-        .animate(CurvedAnimation(parent: _c, curve: Curves.easeOutCubic));
-    Future.delayed(widget.delay, () {
-      if (mounted) _c.forward();
-    });
-  }
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _fade,
-      child: SlideTransition(position: _slide, child: widget.child),
-    );
   }
 }
 
