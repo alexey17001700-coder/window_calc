@@ -618,12 +618,20 @@ class _SplashScreenState extends State<SplashScreen>
     _flashKey.currentState?.fire(origin);
     final nav = appNavigatorKey.currentState;
     if (nav == null) return;
+    AutoDemo.markSeen();
     nav.push(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 420),
         pageBuilder: (_, a, __) => FadeTransition(
           opacity: a,
-          child: AutoDemoScreen(onDone: () => nav.pop()),
+          // ОБУЧЕНИЕ = реальный мастер в авто-режиме: приложение само
+          // проходит от данных клиента до замерного листа и возвращает
+          // в главное меню.
+          child: OnboardingScreen(
+            auto: true,
+            onBack: () => nav.pop(),
+            onFinish: _openHome,
+          ),
         ),
       ),
     );
