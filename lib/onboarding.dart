@@ -895,7 +895,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               const SizedBox(width: 12),
               Expanded(
                 child: _GoldButton('СМЕТА', Icons.calculate_rounded,
-                    () => setState(() => _step = 4)),
+                    () => setState(() => _step = 4), key: _nextKey),
               ),
             ],
           ),
