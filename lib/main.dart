@@ -623,7 +623,7 @@ class _SplashScreenState extends State<SplashScreen>
         transitionDuration: const Duration(milliseconds: 420),
         pageBuilder: (_, a, __) => FadeTransition(
           opacity: a,
-          child: IntroGuideScreen(onDone: () => nav.pop()),
+          child: AutoDemoScreen(onDone: () => nav.pop()),
         ),
       ),
     );
