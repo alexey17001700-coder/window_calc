@@ -13,6 +13,11 @@
 
 ---
 
+## 3.4.135+200 — диалог обновления больше не выскакивает сам при запуске
+`lib/main.dart`: `_boot()` → блок `if (_updateVersion != null) UpdateChecker.showUpdate(...)` удалён (диалог всплывал на каждом старте)
+`lib/main.dart`: `_checkButton()` → подпись `'ПРОВЕРИТЬ ОБНОВЛЕНИЕ'` → `'ОБНОВЛЕНИЕ v<версия> · НАЖАТЬ'`, когда релиз новее
+`pubspec.yaml`: 3.4.134+199 → 3.4.135+200
+
 ## 3.4.134+199 — «ДАЛЕЕ» больше не выкидывает в меню, пустой замер доходит до листа
 `lib/onboarding.dart`: дерево, кнопка без выбора «ДАЛЕЕ» → `widget.onFinish` заменён на `_confirmTree` (идет вперёд, а не в меню)
 `lib/measure_sizes.dart`: пустой список пунктов → был тупик «НИЧЕГО НЕ ВЫБРАНО» без кнопок, стало «К ДЕРЕВУ» + «ДАЛЕЕ» (`onDone(const {})`)
@@ -32,9 +37,3 @@
 ## 3.4.131+196 — заставка компактнее под две новые кнопки
 `lib/main.dart`: `_logPanel()` `height: 168` → `144`
 `pubspec.yaml`: 3.4.130+195 → 3.4.131+196
-
-## 3.4.130+195 — убрана «Панель замерщика»
-`lib/main.dart`: `onFinish: _openHome` → `_leaveWizard` (pop обратно на заставку), `onBack: _backToSplash` → `_leaveWizard`
-`lib/main.dart`: класс `HomeScreen` + `_HomeScreenState` + `_Reveal`/`_RevealState` → удалены
-`lib/main.dart`: заставка → +`_toolsRow()` (кнопки АРХИВ/ПРАЙС), +`_openArchive()`, +`_openPrice()`
-`pubspec.yaml`: 3.4.129+194 → 3.4.130+195
