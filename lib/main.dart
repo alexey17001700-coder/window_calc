@@ -853,10 +853,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: 'Создать замер',
                   subtitle: 'Новый расчёт по шагам',
                   accent: AppColors.gold,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                        builder: (_) => const WizardStep1Screen()),
-                  ),
+                  onTap: _newMeasure,
                 ),
                 const SizedBox(height: 12),
                 _card(
