@@ -13,6 +13,13 @@
 
 ---
 
+## 3.4.136+201 — диалог обновления возвращён: один раз на версию
+`lib/main.dart`: `_boot()` → восстановлен показ диалога, но только если версия не отложена (`UpdateChecker.isSkipped`)
+`lib/update_checker.dart`: +`isSkipped()` / `markSkipped()`, ключ `update_skipped_version` в shared_preferences
+`lib/update_checker.dart`: диалог, кнопка «Позже» → `markSkipped(newVersion)` (раньше просто закрывала)
+`lib/update_checker.dart`: `checkOnStart()` → +проверка `isSkipped`, отложенную версию не показывает
+`pubspec.yaml`: 3.4.135+200 → 3.4.136+201
+
 ## 3.4.135+200 — диалог обновления больше не выскакивает сам при запуске
 `lib/main.dart`: `_boot()` → блок `if (_updateVersion != null) UpdateChecker.showUpdate(...)` удалён (диалог всплывал на каждом старте)
 `lib/main.dart`: `_checkButton()` → подпись `'ПРОВЕРИТЬ ОБНОВЛЕНИЕ'` → `'ОБНОВЛЕНИЕ v<версия> · НАЖАТЬ'`, когда релиз новее
@@ -33,7 +40,3 @@
 ## 3.4.132+197 — версия сборки видна на заставке
 `lib/main.dart`: +`package_info_plus`, +`_appVersion`, подпись «ALMAS · ПРОФЕССИОНАЛЬНЫЙ РАСЧЁТ» → «ALMAS · СБОРКА <версия>»
 `pubspec.yaml`: 3.4.131+196 → 3.4.132+197
-
-## 3.4.131+196 — заставка компактнее под две новые кнопки
-`lib/main.dart`: `_logPanel()` `height: 168` → `144`
-`pubspec.yaml`: 3.4.130+195 → 3.4.131+196
