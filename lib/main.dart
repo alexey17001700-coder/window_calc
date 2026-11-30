@@ -41,14 +41,14 @@ class _AlmasAppState extends State<AlmasApp> {
 
   Future<void> _loadTheme() async {
     final p = await SharedPreferences.getInstance();
-    final v = p.getString('theme_mode') ?? 'light';
+    final v = p.getString('theme_mode') ?? 'dark';
     if (!mounted) return;
     setState(() {
-      _mode = v == 'dark'
-          ? ThemeMode.dark
+      _mode = v == 'light'
+          ? ThemeMode.light
           : v == 'system'
               ? ThemeMode.system
-              : ThemeMode.light;
+              : ThemeMode.dark;
     });
   }
 
