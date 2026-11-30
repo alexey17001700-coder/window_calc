@@ -25,11 +25,20 @@ import 'work_tree.dart';
 ///    5) «ЗАМЕРНЫЙ ЛИСТ» — итог в ММ, копирование и отправка листа.
 /// ═══════════════════════════════════════════════════════════════════
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key, required this.onFinish, this.onBack});
+  const OnboardingScreen({
+    super.key,
+    required this.onFinish,
+    this.onBack,
+    this.auto = false,
+  });
   final VoidCallback onFinish;
 
   /// Возврат на главный экран (заставка с проверкой обновлений).
   final VoidCallback? onBack;
+
+  /// АВТО-РЕЖИМ (обучение): мастер проходит САМ — заполняет поля
+  /// заглушками, выбирает дерево, идёт по шагам и возвращает в меню.
+  final bool auto;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
