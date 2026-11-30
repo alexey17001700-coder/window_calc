@@ -42,6 +42,4 @@
 `lib/main.dart`: `import 'intro_guide.dart'` → `import 'auto_demo.dart'`; `IntroGuide.seen()` → `AutoDemo.seen()`; `IntroGuideScreen` → `AutoDemoScreen`
 `pubspec.yaml`: 3.4.121+186 → 3.4.122+187
 
-## 3.4.121+186 — инструкция: палец жмёт реальные кнопки, чертёж настоящий
-`lib/intro_guide.dart`: свой `_WindowPainter` → `WindowVisual` из приложения; палец по `GlobalKey` реальных кнопок (`_spot`, `_tapKeys`); стандарт — БАЛКОННЫЙ БЛОК; финал — замерный лист со списком допов
-`pubspec.yaml`: 3.4.120+185 → 3.4.121+186
+
