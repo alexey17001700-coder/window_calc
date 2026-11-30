@@ -1083,7 +1083,7 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(22),
           child: Ink(
             decoration: BoxDecoration(
-              color: Theme.of(context).cardTheme.color,
+              color: const Color(0xFF0F1B2D),
               borderRadius: BorderRadius.circular(22),
               boxShadow: [
                 BoxShadow(
