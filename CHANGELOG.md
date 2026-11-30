@@ -13,6 +13,12 @@
 
 ---
 
+## 3.4.123+188 — обучение: реальный мастер проходит сам (авто-режим)
+`lib/work_tree.dart`: `WorkTreeView` → +`autoPath`/`autoMulti`, `_runAuto()` (дерево само раскрывает путь и ставит галочки)
+`lib/onboarding.dart`: `OnboardingScreen` → +`auto`, `_runAuto()` (заглушки клиента → дерево → чертёж → смета → лист → меню); `_treeStep()` → `autoPath: [0,1,1,0,0,0]`, `autoMulti: [1,2,3]`
+`lib/main.dart`: `AutoDemoScreen` → `OnboardingScreen(auto: true)` в `_openIntro()`
+`pubspec.yaml`: 3.4.122+187 → 3.4.123+188
+
 ## 3.4.122+187 — авто-демо: скрипт сам проходит приложение до замерного листа
 `lib/auto_demo.dart`: (файла не было) → новый: `AutoDemo` (флаг `window_calc_intro_seen`) + `AutoDemoScreen` (8 кадров, палец жмёт кнопки, дерево едет, финал — балконный блок 2000×2100 + список допов)
 `lib/main.dart`: `import 'intro_guide.dart'` → `import 'auto_demo.dart'`; `IntroGuide.seen()` → `AutoDemo.seen()`; `IntroGuideScreen` → `AutoDemoScreen`
