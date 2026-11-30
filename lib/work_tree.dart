@@ -332,7 +332,17 @@ class WorkTreeView extends StatefulWidget {
     this.onWorkType,
     this.onPathChanged,
     this.onMultiChanged,
+    this.autoPath = const [],
+    this.autoMulti = const [],
   });
+
+  /// АВТО-РЕЖИМ (обучение): готовый путь по уровням — дерево само
+  /// раскрывает и выбирает эти карточки, замерщик ничего не жмёт.
+  /// Индексы — как в отфильтрованных списках (с учётом ПРОФИЛЬ 60/70).
+  final List<int> autoPath;
+
+  /// АВТО-РЕЖИМ: какие пункты комплектации отметить галочками.
+  final List<int> autoMulti;
 
   /// Индекс выбранного вида работ на 1-м уровне (или -1, если снят выбор).
   final ValueChanged<int>? onWorkType;
