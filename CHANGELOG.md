@@ -13,6 +13,13 @@
 
 ---
 
+## 3.4.126+191 — конец обучения больше не «выкидывает в другое приложение»
+`lib/main.dart`: `ThemeMode.light` → `ThemeMode.dark`; `'theme_mode' ?? 'light'` → `'dark'`
+`lib/main.dart`: «Создать замер» → `WizardStep1Screen` заменён на `_newMeasure()` → `OnboardingScreen`
+`lib/main.dart`: `import 'wizard_screen.dart'` → удалён
+`lib/main.dart`: меню → `Scaffold(backgroundColor: AppColors.navy900)`, карточки `cardTheme.color` → `Color(0xFF0F1B2D)`, тексты → белый/`0xFF9FB0C6`
+`pubspec.yaml`: 3.4.125+190 → 3.4.126+191
+
 ## 3.4.125+190 — замерный лист: чертёж изделия на экране + чистка мёртвого кода
 `lib/measure_sheet.dart`: `build()` → +`_drawingBlock()` (чертёж балконного блока/окна прямо в листе, тот же `WindowVisual`, что в мастере); +метод `_drawingBlock()`
 `lib/auto_demo.dart`: `AutoDemoScreen` + `_Scene`/`_Kind`/`_scenes`/`_DemoBg`/`_BranchPainter` → удалены (мёртвый код, нигде не вызывались); остался только `AutoDemo`
