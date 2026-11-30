@@ -7,7 +7,6 @@ import 'theme.dart';
 import 'screen_flash.dart';
 import 'viewer3d.dart';
 import 'update_checker.dart';
-import 'wizard_screen.dart';
 import 'onboarding.dart';
 import 'auto_demo.dart';
 import 'guide_layer.dart';
