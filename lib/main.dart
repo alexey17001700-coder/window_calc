@@ -280,6 +280,18 @@ class _SplashScreenState extends State<SplashScreen>
           ),
         ),
       ),
+          ),
+          if (_autoIntro)
+            Positioned.fill(
+              child: GuideLayer(
+                visible: _guideHint.isNotEmpty,
+                hint: _guideHint,
+                hintAlign: _guideAlign,
+                target: _guideTarget,
+                pressing: _guidePress,
+              ),
+            ),
+        ],
       ),
     );
   }
