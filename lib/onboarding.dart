@@ -559,7 +559,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         key: _nextKey,
                       )
                     : _GoldButton(
-                        'ДАЛЕЕ', Icons.arrow_forward_rounded, widget.onFinish),
+                        'ДАЛЕЕ БЕЗ ВЫБОРА',
+                        Icons.arrow_forward_rounded,
+                        _confirmTree),
               ),
             ],
           ),
