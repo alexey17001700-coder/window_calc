@@ -628,6 +628,37 @@ class _SplashScreenState extends State<SplashScreen>
     );
   }
 
+  /// Кнопка «ИНСТРУКЦИЯ» — посмотреть видео-заставку ещё раз.
+  Widget _introButton() {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.gold,
+          minimumSize: const Size.fromHeight(52),
+          side: BorderSide(color: AppColors.gold.withOpacity(0.55)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.0,
+          ),
+        ),
+        onPressed: _openIntro,
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.play_circle_fill_rounded, size: 18),
+            SizedBox(width: 9),
+            Text('ИНСТРУКЦИЯ'),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Кнопка ручной проверки обновлений на главном экране.
   Widget _checkButton() {
     return SizedBox(
