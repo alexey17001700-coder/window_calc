@@ -177,11 +177,15 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   }
 
   /// АВТО-РЕЖИМ (обучение): мастер проходит САМ, шаг за шагом.
-  /// Поля заполняются заглушками, дерево выбирается само, в конце —
-  /// замерный лист и возврат в главное меню.
+  /// Палец-курсор показывает, куда жать, и «нажимает» кнопки;
+  /// крупные подсказки объясняют каждый шаг.
   Future<void> _runAuto() async {
-    // ШАГ 1 — данные клиента (заглушки).
-    await Future.delayed(const Duration(milliseconds: 1400));
+    await Future.delayed(const Duration(milliseconds: 400));
+    if (!mounted) return;
+
+    // ── ШАГ 1 — ДАННЫЕ КЛИЕНТА ──
+    _guide('ЗАПОЛНЯЕМ ДАННЫЕ КЛИЕНТА', GuideHintAlign.top);
+    await Future.delayed(const Duration(milliseconds: 1500));
     if (!mounted) return;
     setState(() {
       _name.text = 'Иванов Иван';
@@ -190,26 +194,82 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       _flat.text = '45';
       _floor.text = '3';
     });
-    await Future.delayed(const Duration(milliseconds: 1200));
+    await Future.delayed(const Duration(milliseconds: 1300));
+    if (!mounted) return;
+    _guide('НАЖМИТЕ «ДАЛЕЕ»', GuideHintAlign.bottom, _nextKey);
+    await Future.delayed(const Duration(milliseconds: 900));
+    if (!mounted) return;
+    await _tapKey(_nextKey);
     if (!mounted) return;
     setState(() => _step = 1);
-    // ШАГ 2 — дерево (WorkTreeView сам пройдёт путь).
-    await Future.delayed(const Duration(milliseconds: 7600));
+
+    // ── ШАГ 2 — ДЕРЕВО ИЗДЕЛИЙ ──
+    _guide('ВЫБИРАЕМ БАЛКОННЫЙ БЛОК В ДЕРЕВЕ', GuideHintAlign.top);
+    await Future.delayed(const Duration(milliseconds: 8200));
+    if (!mounted) return;
+    _guide('НАЖМИТЕ «ПОДТВЕРДИТЬ»', GuideHintAlign.bottom, _nextKey);
+    await Future.delayed(const Duration(milliseconds: 900));
+    if (!mounted) return;
+    await _tapKey(_nextKey);
     if (!mounted) return;
     _confirmTree();
-    // ШАГ 4 — визуальный замер.
-    await Future.delayed(const Duration(milliseconds: 2600));
+
+    // ── ШАГ 3 — ВИЗУАЛЬНЫЙ ЗАМЕР (чертёж балконного блока) ──
+    _guide('ЧЕРТЁЖ БАЛКОННОГО БЛОКА · СВАЙП ПО СТЕКЛУ', GuideHintAlign.top);
+    await Future.delayed(const Duration(milliseconds: 2800));
+    if (!mounted) return;
+    _guide('НАЖМИТЕ «СМЕТА»', GuideHintAlign.bottom, _nextKey);
+    await Future.delayed(const Duration(milliseconds: 900));
+    if (!mounted) return;
+    await _tapKey(_nextKey);
     if (!mounted) return;
     setState(() => _step = 4);
-    // ШАГ 5 — смета.
-    await Future.delayed(const Duration(milliseconds: 2600));
+
+    // ── ШАГ 4 — СМЕТА ──
+    _guide('СМЕТА ГОТОВА · ДАЛЬШЕ ЗАМЕРНЫЙ ЛИСТ', GuideHintAlign.top);
+    await Future.delayed(const Duration(milliseconds: 3000));
     if (!mounted) return;
     setState(() => _step = 5);
-    // ШАГ 6 — замерный лист, затем возврат в главное меню.
+
+    // ── ШАГ 5 — ЗАМЕРНЫЙ ЛИСТ ──
+    _guide('ЗАМЕРНЫЙ ЛИСТ ГОТОВ · ВОЗВРАТ В МЕНЮ', GuideHintAlign.top);
     await Future.delayed(const Duration(milliseconds: 4200));
     if (!mounted) return;
     _saveRecord();
     widget.onFinish();
+  }
+
+  /// Показать подсказку и навести палец на кнопку (или на низ экрана).
+  void _guide(String text, GuideHintAlign align, [GlobalKey? key]) {
+    final size = MediaQuery.of(context).size;
+    final t = key != null ? _keyCenter(key) : null;
+    setState(() {
+      _guideHint = text;
+      _guideAlign = align;
+      _guideTarget = t ?? Offset(size.width * 0.62, size.height - 74);
+      _guidePress = false;
+    });
+  }
+
+  /// Палец «нажимает» кнопку: сжимается, пускает волну, отпускает.
+  Future<void> _tapKey(GlobalKey key) async {
+    final t = _keyCenter(key);
+    setState(() {
+      if (t != null) _guideTarget = t;
+      _guidePress = true;
+    });
+    await Future.delayed(const Duration(milliseconds: 620));
+    if (!mounted) return;
+    setState(() => _guidePress = false);
+  }
+
+  /// Центр виджета по ключу в глобальных координатах (для пальца).
+  Offset? _keyCenter(GlobalKey key) {
+    final ctx = key.currentContext;
+    if (ctx == null) return null;
+    final box = ctx.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return null;
+    return box.localToGlobal(box.size.center(Offset.zero));
   }
 
   @override
