@@ -657,6 +657,8 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
                 _sheetButton(),
                 const SizedBox(height: 10),
                 _pdfRow(),
+                const SizedBox(height: 10),
+                _sendRow(),
               ],
             ),
           ),
