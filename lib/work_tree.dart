@@ -392,6 +392,25 @@ class _WorkTreeViewState extends State<WorkTreeView>
       // без спешки (было 1500 мс).
       duration: const Duration(milliseconds: 3200),
     )..repeat();
+    // АВТО-РЕЖИМ (обучение): дерево само проходит путь.
+    if (widget.autoPath.isNotEmpty) _runAuto();
+  }
+
+  /// АВТО-РЕЖИМ: дерево само раскрывает путь и ставит галочки.
+  /// Каждый уровень выбирается с паузой — замерщик успевает следить.
+  Future<void> _runAuto() async {
+    for (var level = 0; level < widget.autoPath.length; level++) {
+      await Future.delayed(const Duration(milliseconds: 900));
+      if (!mounted) return;
+      _select(level, widget.autoPath[level]);
+    }
+    await Future.delayed(const Duration(milliseconds: 700));
+    if (!mounted) return;
+    for (final i in widget.autoMulti) {
+      _select(widget.autoPath.length, i);
+      await Future.delayed(const Duration(milliseconds: 260));
+      if (!mounted) return;
+    }
   }
 
   @override
