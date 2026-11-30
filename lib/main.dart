@@ -850,7 +850,13 @@ class _SplashScreenState extends State<SplashScreen>
             else
               const Icon(Icons.system_update_rounded, size: 18),
             const SizedBox(width: 9),
-            Text(_checking ? 'ПРОВЕРКА...' : 'ПРОВЕРИТЬ ОБНОВЛЕНИЕ'),
+            Text(
+              _checking
+                  ? 'ПРОВЕРКА...'
+                  : (_updateVersion == null
+                      ? 'ПРОВЕРИТЬ ОБНОВЛЕНИЕ'
+                      : 'ОБНОВЛЕНИЕ v$_updateVersion · НАЖАТЬ'),
+            ),
           ],
         ),
       ),
