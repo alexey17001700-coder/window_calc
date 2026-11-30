@@ -451,6 +451,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           child: WorkTreeView(
             onPathChanged: (titles) => setState(() => _picked = titles),
             onMultiChanged: (items) => setState(() => _multi = items),
+            // АВТО-РЕЖИМ: дерево само проходит путь обучения.
+            autoPath: widget.auto ? const [0, 1, 1, 0, 0, 0] : const [],
+            autoMulti: widget.auto ? const [1, 2, 3] : const [],
           ),
         ),
         Padding(
