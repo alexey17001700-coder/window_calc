@@ -249,7 +249,12 @@ class UpdateChecker {
         content: Text('Версия $newVersion доступна.\nСкачать и установить?'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () {
+              // «Позже» = отложено ДО этой версии: пока не выйдет
+              // следующая — диалог больше не всплывёт.
+              markSkipped(newVersion);
+              Navigator.pop(context);
+            },
             child: const Text('Позже'),
           ),
           TextButton(
