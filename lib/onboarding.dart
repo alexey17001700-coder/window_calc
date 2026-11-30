@@ -312,6 +312,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               ],
             ),
           ),
+          if (widget.auto)
+            Positioned.fill(
+              child: GuideLayer(
+                visible: _guideHint.isNotEmpty,
+                hint: _guideHint,
+                hintAlign: _guideAlign,
+                target: _guideTarget,
+                pressing: _guidePress,
+              ),
+            ),
         ],
       ),
     );
