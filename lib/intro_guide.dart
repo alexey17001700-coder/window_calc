@@ -6,13 +6,18 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'theme.dart';
+import 'window_visual.dart';
 
 /// ═══════════════════════════════════════════════════════════════════
-///  ИНСТРУКЦИЯ-ЗАСТАВКА  ·  v3.4.119
-///  Энергичная анимированная инструкция по приложению:
-///  • показывает НАЖАТИЯ пальцем и ПЕРЕХОДЫ по кнопкам;
-///  • отдельно выделяет ДЕРЕВО — как его двигать пальцем влево-вправо;
-///  • заканчивается ГОТОВЫМ ВИЗУАЛЬНЫМ ЗАМЕРОМ (чертёж + размеры).
+///  ИНСТРУКЦИЯ-ЗАСТАВКА  ·  v3.4.121
+///  Энергичное видео-обучение по приложению:
+///   • ПАЛЕЦ ЖМЁТ РЕАЛЬНЫЕ КНОПКИ — позиция берётся у самих кнопок
+///     через GlobalKey, палец не «летает мимо»;
+///   • ЧЕРТЁЖ — НАСТОЯЩИЙ виджет WindowVisual из приложения
+///     (тот же художник, что и в мастере), стандарт — БАЛКОННЫЙ БЛОК;
+///   • ДЕРЕВО отдельно: карточки едут пальцем влево-вправо;
+///   • ФИНАЛ — ЗАМЕРНЫЙ ЛИСТ с чертежом балконного блока и списком
+///     допов (откосы, подоконник, отлив) — списком, без отрисовки.
 ///  Показывается при первом входе; повторно — кнопкой «ИНСТРУКЦИЯ».
 /// ═══════════════════════════════════════════════════════════════════
 class IntroGuide {
@@ -32,7 +37,7 @@ class IntroGuide {
 }
 
 /// Вид кадра инструкции.
-enum _Kind { splash, menu, client, tree, visual, estimate, result }
+enum _Kind { splash, menu, client, tree, visual, estimate, sheet }
 
 /// Один кадр инструкции.
 class _Scene {
@@ -43,6 +48,7 @@ class _Scene {
     required this.kind,
     required this.steps,
     required this.taps,
+    this.dragTree = false,
   });
 
   final String title;
@@ -53,11 +59,15 @@ class _Scene {
   /// Строки-подсказки кадра (появляются каскадом).
   final List<String> steps;
 
-  /// Точки нажатия пальцем — доли экрана (0..1).
-  final List<Offset> taps;
+  /// Сколько РЕАЛЬНЫХ кнопок палец нажимает в этом кадре.
+  final int taps;
+
+  /// Кадр дерева — карточки едут влево-вправо.
+  final bool dragTree;
 }
 
-/// Кадры инструкции: от запуска до ГОТОВОГО ВИЗУАЛЬНОГО ЗАМЕРА.
+/// Кадры: от запуска до ГОТОВОГО ЗАМЕРНОГО ЛИСТА.
+/// Названия — как в приложении (work_tree.dart, onboarding.dart).
 const List<_Scene> _scenes = [
   _Scene(
     title: 'ЗАПУСК',
@@ -70,7 +80,7 @@ const List<_Scene> _scenes = [
       'ПОДГОТОВКА ШАБЛОНОВ ОКОН',
       'СИСТЕМА ГОТОВА',
     ],
-    taps: [Offset(0.5, 0.88)],
+    taps: 1,
   ),
   _Scene(
     title: 'ГЛАВНОЕ МЕНЮ',
@@ -84,7 +94,7 @@ const List<_Scene> _scenes = [
       'СЕРВИС И РЕМОНТ',
       'ПРОВЕРИТЬ ОБНОВЛЕНИЕ',
     ],
-    taps: [Offset(0.5, 0.30)],
+    taps: 1,
   ),
   _Scene(
     title: 'ШАГ 1 · ДАННЫЕ КЛИЕНТА',
@@ -96,8 +106,9 @@ const List<_Scene> _scenes = [
       'НОМЕР ТЕЛЕФОНА',
       'АДРЕС ОБЪЕКТА',
       'КВАРТИРА · ЭТАЖ',
+      'ДАЛЕЕ',
     ],
-    taps: [Offset(0.5, 0.34), Offset(0.5, 0.52), Offset(0.5, 0.90)],
+    taps: 3,
   ),
   _Scene(
     title: 'ШАГ 2 · ЧТО ДЕЛАЕМ',
@@ -105,36 +116,27 @@ const List<_Scene> _scenes = [
     icon: Icons.account_tree_rounded,
     kind: _Kind.tree,
     steps: [
-      'ЗАМЕР → ОКНО',
-      'ДВУХСТВОРЧАТОЕ → ПРОФИЛЬ 70 ММ',
-      'REHAU → GRAZIO · 70 → КИРПИЧКА',
-      'ГАЛОЧКИ: С ОТЛИВОМ · С ПОДОКОННИКОМ',
-      'ПОДТВЕРДИТЬ (2)',
+      'ЗАМЕР → БАЛКОННЫЙ БЛОК',
+      'ПРОФИЛЬ 60 ММ → REHAU',
+      'BLITZ NEW · 60 → КИРПИЧКА',
+      'ГАЛОЧКИ: ОТЛИВ · ПОДОКОННИК · ОТКОСЫ',
+      'ПОДТВЕРДИТЬ (3)',
     ],
-    taps: [
-      Offset(0.22, 0.42),
-      Offset(0.55, 0.42),
-      Offset(0.85, 0.55),
-      Offset(0.5, 0.90),
-    ],
+    taps: 6,
+    dragTree: true,
   ),
   _Scene(
     title: 'ШАГ 4 · ВИЗУАЛЬНЫЙ ЗАМЕР',
-    sub: 'ТАП ПО ЦИФРЕ · СВАЙП ПО СТЕКЛУ',
+    sub: 'ЧЕРТЁЖ БАЛКОННОГО БЛОКА · ТАП ПО ЦИФРЕ',
     icon: Icons.window_rounded,
     kind: _Kind.visual,
     steps: [
       'ТАП ПО ЦИФРЕ — ВВОД РАЗМЕРА В ММ',
       'СВАЙП ВВЕРХ — 1-КАМ ⇄ 2-КАМ',
       'СВАЙП ВНИЗ — ТОЛЩИНА 24 / 32 / 40',
-      'ТАП ПО СТВОРКЕ — РЕЖИМ ОТКРЫВАНИЯ',
+      'ЖМИ «СМЕТА»',
     ],
-    taps: [
-      Offset(0.5, 0.42),
-      Offset(0.5, 0.28),
-      Offset(0.5, 0.62),
-      Offset(0.5, 0.90),
-    ],
+    taps: 3,
   ),
   _Scene(
     title: 'ШАГ 5 · СМЕТА',
@@ -148,21 +150,21 @@ const List<_Scene> _scenes = [
       'КОМПЛЕКТАЦИЯ',
       'ИТОГО В РУБЛЯХ',
     ],
-    taps: [Offset(0.5, 0.90)],
+    taps: 1,
   ),
   _Scene(
-    title: 'ГОТОВЫЙ ВИЗУАЛЬНЫЙ ЗАМЕР',
-    sub: 'ЧЕРТЁЖ · РАЗМЕРЫ · НОМЕР ЗАКАЗА',
-    icon: Icons.verified_rounded,
-    kind: _Kind.result,
+    title: 'ШАГ 6 · ЗАМЕРНЫЙ ЛИСТ',
+    sub: 'ЧЕРТЁЖ БАЛКОННОГО БЛОКА · ДОПЫ СПИСКОМ',
+    icon: Icons.receipt_long_rounded,
+    kind: _Kind.sheet,
     steps: [
-      'ОКНО 1300 × 1400 ММ',
-      'ДВУХСТВОРЧАТОЕ · ПРОФИЛЬ 70 ММ',
-      'REHAU · GRAZIO · 70 · КИРПИЧКА',
-      'С ОТЛИВОМ · С ПОДОКОННИКОМ',
-      'ЗК-0001 · КОПИРОВАТЬ И ОТПРАВИТЬ',
+      'ЗАКАЗ · ЗК-0001',
+      'КЛИЕНТ И АДРЕС',
+      'ЧЕРТЁЖ БАЛКОННОГО БЛОКА',
+      'ДОПЫ: ОТЛИВ · ПОДОКОННИК · ОТКОСЫ',
+      'КОПИРОВАТЬ ИЛИ ОТПРАВИТЬ',
     ],
-    taps: [Offset(0.5, 0.92)],
+    taps: 1,
   ),
 ];
 
@@ -182,9 +184,11 @@ class IntroGuideScreen extends StatefulWidget {
 class _IntroGuideScreenState extends State<IntroGuideScreen>
     with TickerProviderStateMixin {
   int _page = 0;
-  Timer? _timer;
 
-  /// Палец: ходит по точкам нажатия.
+  /// Текущий шаг нажатия внутри кадра (какую кнопку палец жмёт сейчас).
+  int _step = 0;
+
+  /// Палец: ходит ПО РЕАЛЬНЫМ КНОПКАМ и нажимает их.
   late final AnimationController _finger;
 
   /// Фон: медленно плывущие орбы.
@@ -193,45 +197,110 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
   /// Появление кадра.
   late final AnimationController _enter;
 
+  /// Область кадра — в её координатах считаем позицию пальца.
+  final GlobalKey _stageKey = GlobalKey();
+
+  /// Ключи РЕАЛЬНЫХ кнопок: [кадр][номер нажатия].
+  final List<List<GlobalKey>> _tapKeys = [
+    for (final s in _scenes)
+      [for (var i = 0; i < s.taps; i++) GlobalKey()],
+  ];
+
+  /// Горизонтальный скролл дерева (кадр 4).
+  final ScrollController _treeScroll = ScrollController();
+
   @override
   void initState() {
     super.initState();
-    _finger = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 2400))
-      ..repeat();
     _bg = AnimationController(
         vsync: this, duration: const Duration(seconds: 18))
       ..repeat();
     _enter = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 420))
       ..forward();
-    // Кадры сменяются сами — энергично, без ожидания.
-    _timer = Timer.periodic(const Duration(milliseconds: 5200), (_) {
-      if (!mounted) return;
-      if (_page < _scenes.length - 1) _go(_page + 1);
-    });
+    _finger = AnimationController(
+      vsync: this,
+      duration: Duration(milliseconds: 1150 * _scenes[0].taps),
+    )
+      ..addListener(_onTick)
+      ..addStatusListener(_onStatus)
+      ..forward();
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
     _finger.dispose();
     _bg.dispose();
     _enter.dispose();
+    _treeScroll.dispose();
     super.dispose();
+  }
+
+  /// Палец прошёл шаг — обновляем подсветку и двигаем дерево.
+  void _onTick() {
+    final s = _scenes[_page];
+    final n = s.taps;
+    final raw = _finger.value * n;
+    final step = raw.floor().clamp(0, n - 1);
+    if (step != _step) {
+      setState(() => _step = step);
+      if (s.dragTree) _centerTree(step);
+    }
+  }
+
+  /// Палец нажал все кнопки кадра — едем дальше.
+  void _onStatus(AnimationStatus st) {
+    if (st != AnimationStatus.completed) return;
+    if (_page < _scenes.length - 1) _go(_page + 1);
   }
 
   void _go(int i) {
     if (i < 0 || i >= _scenes.length) return;
-    setState(() => _page = i);
-    _enter.forward(from: 0);
+    setState(() {
+      _page = i;
+      _step = 0;
+    });
+    _finger.duration = Duration(milliseconds: 1150 * _scenes[i].taps);
     _finger.forward(from: 0);
+    _enter.forward(from: 0);
   }
 
   Future<void> _finish() async {
     await IntroGuide.markSeen();
     if (!mounted) return;
     widget.onDone();
+  }
+
+  /// Центр РЕАЛЬНОЙ кнопки в координатах кадра.
+  Offset? _spot(int scene, int i) {
+    if (i < 0) return null;
+    final keys = _tapKeys[scene];
+    if (i >= keys.length) return null;
+    final ctx = keys[i].currentContext;
+    if (ctx == null) return null;
+    final box = ctx.findRenderObject();
+    if (box is! RenderBox || !box.hasSize) return null;
+    final g = box.localToGlobal(box.size.center(Offset.zero));
+    final stage = _stageKey.currentContext?.findRenderObject();
+    if (stage is! RenderBox) return null;
+    return stage.globalToLocal(g);
+  }
+
+  /// Дерево: подвести нужную колонку к центру экрана.
+  void _centerTree(int step) {
+    const cols = [1, 2, 3, 4, 5];
+    if (step >= cols.length) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_treeScroll.hasClients) return;
+      final x = cols[step] * 166.0 +
+          66.0 -
+          _treeScroll.position.viewportDimension / 2;
+      _treeScroll.animateTo(
+        x.clamp(0.0, _treeScroll.position.maxScrollExtent).toDouble(),
+        duration: const Duration(milliseconds: 520),
+        curve: Curves.easeOutCubic,
+      );
+    });
   }
 
   @override
@@ -254,22 +323,32 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
                 _topBar(),
                 _progress(),
                 Expanded(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 320),
-                    transitionBuilder: (child, a) => FadeTransition(
-                      opacity: a,
-                      child: SlideTransition(
-                        position: Tween<Offset>(
-                          begin: const Offset(0.06, 0),
-                          end: Offset.zero,
-                        ).animate(a),
-                        child: child,
+                  child: Stack(
+                    key: _stageKey,
+                    children: [
+                      Positioned.fill(
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 300),
+                          transitionBuilder: (child, a) => FadeTransition(
+                            opacity: a,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0.05, 0),
+                                end: Offset.zero,
+                              ).animate(a),
+                              child: child,
+                            ),
+                          ),
+                          child: KeyedSubtree(
+                            key: ValueKey<int>(_page),
+                            child: _stage(s, _step),
+                          ),
+                        ),
                       ),
-                    ),
-                    child: KeyedSubtree(
-                      key: ValueKey<int>(_page),
-                      child: _body(s),
-                    ),
+                      Positioned.fill(
+                        child: IgnorePointer(child: _fingerLayer(s)),
+                      ),
+                    ],
                   ),
                 ),
                 _bottomBar(last),
@@ -369,9 +448,8 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
                 duration: const Duration(milliseconds: 260),
                 height: 4,
                 decoration: BoxDecoration(
-                  color: i <= _page
-                      ? AppColors.gold
-                      : const Color(0xFF1B2C44),
+                  color:
+                      i <= _page ? AppColors.gold : const Color(0xFF1B2C44),
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),
@@ -382,192 +460,134 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
     );
   }
 
-  // ─────────────────────────── ТЕЛО ───────────────────────────
-  Widget _body(_Scene s) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 10, 20, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: AppColors.gold.withOpacity(0.14),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.gold.withOpacity(0.35)),
-                ),
-                child: Icon(s.icon, size: 21, color: AppColors.gold),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      s.title,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.2,
-                        color: Colors.white,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      s.sub,
-                      style: const TextStyle(
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.9,
-                        color: AppColors.gold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Expanded(
-            child: Stack(
-              children: [
-                Positioned.fill(child: _stage(s)),
-                // ── ПАЛЕЦ, ПОКАЗЫВАЮЩИЙ НАЖАТИЯ ──
-                AnimatedBuilder(
-                  animation: _finger,
-                  builder: (_, __) {
-                    final p = _fingerPos(_finger.value, s.taps);
-                    final pulse =
-                        1.0 + 0.18 * math.sin(_finger.value * math.pi * 6);
-                    return Positioned(
-                      left: p.dx * MediaQuery.of(context).size.width - 26,
-                      top: p.dy * (MediaQuery.of(context).size.height * 0.62) -
-                          26,
-                      child: IgnorePointer(
-                        child: Transform.scale(
-                          scale: pulse,
-                          child: Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: AppColors.gold.withOpacity(0.18),
-                              border: Border.all(
-                                color: AppColors.gold.withOpacity(0.75),
-                                width: 1.6,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: AppColors.gold.withOpacity(0.35),
-                                  blurRadius: 22,
-                                ),
-                              ],
-                            ),
-                            child: const Icon(Icons.touch_app_rounded,
-                                size: 26, color: AppColors.goldLight),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          // ── СТРОКИ-ПОДСКАЗКИ КАДРА ──
-          for (var i = 0; i < s.steps.length; i++)
-            _stepRow(s.steps[i], i),
-        ],
-      ),
-    );
-  }
+  // ─────────────────────────── ПАЛЕЦ ───────────────────────────
+  /// Палец идёт к РЕАЛЬНОЙ кнопке и нажимает её (сжатие + волна).
+  Widget _fingerLayer(_Scene s) {
+    return AnimatedBuilder(
+      animation: _finger,
+      builder: (_, __) {
+        final n = s.taps;
+        final raw = _finger.value * n;
+        final step = raw.floor().clamp(0, n - 1);
+        final f = (raw - step).clamp(0.0, 1.0);
 
-  Widget _stepRow(String text, int i) {
-    return TweenAnimationBuilder<double>(
-      key: ValueKey<String>('$_page-$i'),
-      tween: Tween(begin: 0.0, end: 1.0),
-      duration: Duration(milliseconds: 260 + i * 90),
-      curve: Curves.easeOut,
-      builder: (_, v, child) => Opacity(
-        opacity: v.clamp(0.0, 1.0),
-        child: Transform.translate(
-          offset: Offset((1 - v) * 18, 0),
-          child: child,
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 6),
-        child: Row(
+        final cur = _spot(_page, step);
+        if (cur == null) return const SizedBox.shrink();
+        final prev = _spot(_page, step - 1) ?? cur;
+
+        // Ход к кнопке — первая половина шага, потом НАЖАТИЕ.
+        final move = Curves.easeInOut.transform((f / 0.45).clamp(0.0, 1.0));
+        final pos = Offset.lerp(prev, cur, move)!;
+
+        final press = f > 0.5;
+        final wave = ((f - 0.5) / 0.5).clamp(0.0, 1.0);
+
+        return Stack(
           children: [
-            const Icon(Icons.bolt_rounded, size: 14, color: AppColors.gold),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                text,
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.5,
-                  color: Color(0xFFC8D4E4),
+            // Волна от нажатия.
+            Positioned(
+              left: pos.dx - 44,
+              top: pos.dy - 44,
+              child: Transform.scale(
+                scale: 0.35 + wave * 0.9,
+                child: Opacity(
+                  opacity: (1 - wave) * 0.85,
+                  child: Container(
+                    width: 88,
+                    height: 88,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: AppColors.gold, width: 2),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            // Палец.
+            Positioned(
+              left: pos.dx - 24,
+              top: pos.dy - 24,
+              child: Transform.scale(
+                scale: press ? 0.84 : 1.0,
+                child: Container(
+                  width: 48,
+                  height: 48,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.gold.withOpacity(press ? 0.34 : 0.18),
+                    border: Border.all(
+                      color: AppColors.gold.withOpacity(0.85),
+                      width: 1.6,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.gold.withOpacity(0.40),
+                        blurRadius: 22,
+                      ),
+                    ],
+                  ),
+                  child: const Icon(Icons.touch_app_rounded,
+                      size: 25, color: AppColors.goldLight),
                 ),
               ),
             ),
           ],
-        ),
-      ),
+        );
+      },
     );
   }
 
-  // ─────────────────────── СЦЕНА КАДРА ───────────────────────
-  Widget _stage(_Scene s) {
+  // ─────────────────────────── КАДРЫ ───────────────────────────
+  Widget _stage(_Scene s, int step) {
     switch (s.kind) {
       case _Kind.splash:
-        return _splashStage();
+        return _splashStage(step);
       case _Kind.menu:
-        return _menuStage();
+        return _menuStage(step);
       case _Kind.client:
-        return _clientStage();
+        return _clientStage(step);
       case _Kind.tree:
-        return _treeStage();
+        return _treeStage(step);
       case _Kind.visual:
-        return _visualStage();
+        return _visualStage(step);
       case _Kind.estimate:
-        return _estimateStage();
-      case _Kind.result:
-        return _resultStage();
+        return _estimateStage(step);
+      case _Kind.sheet:
+        return _sheetStage(step);
     }
   }
 
   Widget _panel({required Widget child, Color? border}) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: const Color(0xFF0A1220),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: border ?? AppColors.gold.withOpacity(0.30),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.45),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
+    return SingleChildScrollView(
+      physics: const ClampingScrollPhysics(),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0A1220),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(
+            color: border ?? AppColors.gold.withOpacity(0.30),
           ),
-        ],
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.45),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
+            ),
+          ],
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
 
-  Widget _splashStage() {
+  // ── КАДР 1: ЗАПУСК ──
+  Widget _splashStage(int step) {
     return _panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
             'ЗАМЕРЩИК ОКОН · ALMAS',
@@ -610,42 +630,27 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
             child: Stack(
               children: [
                 Container(height: 4, color: const Color(0xFF1B2C44)),
-                FractionallySizedBox(
-                  widthFactor: 1,
-                  child: Container(
-                    height: 4,
-                    decoration:
-                        const BoxDecoration(gradient: AppColors.goldGradient),
-                  ),
+                Container(
+                  height: 4,
+                  decoration:
+                      const BoxDecoration(gradient: AppColors.goldGradient),
                 ),
               ],
             ),
           ),
           const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: AppColors.goldGradient,
-              borderRadius: BorderRadius.circular(13),
-            ),
-            child: const Text(
-              'НАЧАТЬ РАБОТУ',
-              style: TextStyle(
-                fontSize: 12.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.0,
-                color: AppColors.navy900,
-              ),
-            ),
+          _TapTarget(
+            k: _tapKeys[0][0],
+            child: _GoldBtn('НАЧАТЬ РАБОТУ', Icons.arrow_forward_rounded,
+                active: step == 0),
           ),
         ],
       ),
     );
   }
 
-  Widget _menuStage() {
+  // ── КАДР 2: ГЛАВНОЕ МЕНЮ ──
+  Widget _menuStage(int step) {
     const items = [
       ['СОЗДАТЬ ЗАМЕР', 'Новый расчёт по шагам'],
       ['СОХРАНЁННЫЕ ЗАМЕРЫ', 'Архив замеров'],
@@ -656,6 +661,7 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
     return _panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
             'Панель замерщика',
@@ -667,59 +673,15 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
           ),
           const SizedBox(height: 12),
           for (var i = 0; i < items.length; i++)
-            Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: i == 0
-                    ? const Color(0xFF12233A)
-                    : const Color(0xFF0B1524),
-                borderRadius: BorderRadius.circular(13),
-                border: Border.all(
-                  color: i == 0
-                      ? AppColors.gold.withOpacity(0.80)
-                      : const Color(0xFF1B2C44),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: _TapTarget(
+                k: i == 0 ? _tapKeys[1][0] : GlobalKey(),
+                child: _MenuCard(
+                  title: items[i][0],
+                  sub: items[i][1],
+                  active: i == 0 && step == 0,
                 ),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: AppColors.gold.withOpacity(0.14),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: const Icon(Icons.arrow_forward_rounded,
-                        size: 16, color: AppColors.gold),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          items[i][0],
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 0.4,
-                            color: Colors.white,
-                          ),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          items[i][1],
-                          style: const TextStyle(
-                            fontSize: 9,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF7E93AC),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
               ),
             ),
         ],
@@ -727,16 +689,12 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
     );
   }
 
-  Widget _clientStage() {
-    const fields = [
-      ['ИМЯ КЛИЕНТА', 'Иванов Иван'],
-      ['НОМЕР ТЕЛЕФОНА', '+7 900 000-00-00'],
-      ['АДРЕС ОБЪЕКТА', 'ул. Ленина, 12'],
-      ['КВАРТИРА · ЭТАЖ', '45 · 3'],
-    ];
+  // ── КАДР 3: ДАННЫЕ КЛИЕНТА ──
+  Widget _clientStage(int step) {
     return _panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
             'ДАННЫЕ КЛИЕНТА',
@@ -748,80 +706,114 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
             ),
           ),
           const SizedBox(height: 12),
-          for (final f in fields) ...[
-            Text(
-              f[0],
-              style: const TextStyle(
-                fontSize: 8.5,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.0,
-                color: Color(0xFF7E93AC),
-              ),
+          _TapTarget(
+            k: _tapKeys[2][0],
+            child: _Field(
+              label: 'ИМЯ КЛИЕНТА',
+              value: 'Иванов Иван',
+              active: step == 0,
             ),
-            const SizedBox(height: 5),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-              decoration: BoxDecoration(
-                color: const Color(0xFF0B1524),
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFF1B2C44)),
-              ),
-              child: Text(
-                f[1],
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
+          ),
+          const SizedBox(height: 10),
+          _Field(label: 'НОМЕР ТЕЛЕФОНА', value: '+7 900 000-00-00'),
+          const SizedBox(height: 10),
+          _TapTarget(
+            k: _tapKeys[2][1],
+            child: _Field(
+              label: 'АДРЕС ОБЪЕКТА',
+              value: 'ул. Ленина, 12',
+              active: step == 1,
             ),
-            const SizedBox(height: 10),
-          ],
-          Container(
-            width: double.infinity,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: AppColors.goldGradient,
-              borderRadius: BorderRadius.circular(13),
-            ),
-            child: const Text(
-              'ДАЛЕЕ',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.0,
-                color: AppColors.navy900,
-              ),
-            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: const [
+              Expanded(child: _Field(label: 'КВАРТИРА', value: '45')),
+              SizedBox(width: 10),
+              Expanded(child: _Field(label: 'ЭТАЖ', value: '3')),
+            ],
+          ),
+          const SizedBox(height: 14),
+          _TapTarget(
+            k: _tapKeys[2][2],
+            child: _GoldBtn('ДАЛЕЕ', Icons.arrow_forward_rounded,
+                active: step == 2),
           ),
         ],
       ),
     );
   }
 
-  /// ДЕРЕВО: карточки едут влево-вправо, по линиям бегут искры.
-  Widget _treeStage() {
-    const cols = [
+  // ── КАДР 4: ДЕРЕВО «ЧТО ДЕЛАЕМ» ──
+  /// Карточки едут влево-вправо — дерево можно тянуть пальцем.
+  Widget _treeStage(int step) {
+    const cols = <List<String>>[
       ['ЗАМЕР', 'МОНТАЖ', 'РЕМОНТ', 'РЕКЛАМАЦИИ'],
-      ['ОКНО', 'БАЛКОННЫЙ БЛОК', 'БАЛКОН', 'ЛОДЖИЯ'],
-      ['ДВУХСТВОРЧАТОЕ', 'ТРЁХСТВОРЧАТОЕ', 'ФИГУРНОЕ'],
-      ['ПРОФИЛЬ 70 ММ', 'ПРОФИЛЬ 60 ММ'],
-      ['REHAU', 'VEKA', 'KBE'],
-      ['GRAZIO · 70', 'BLITZ NEW · 60'],
-      ['КИРПИЧКА', 'ПАНЕЛЬКА', 'ХРУЩЁВКА'],
+      [
+        'ОКНО',
+        'БАЛКОННЫЙ БЛОК',
+        'БАЛКОН',
+        'ЛОДЖИЯ',
+        'ДВЕРЬ',
+        'ОТКОСЫ',
+        'ОТЛИВ',
+        'ПОДОКОННИКИ',
+        'ФАСАДНОЕ ОСТЕКЛЕНИЕ',
+      ],
+      ['ПРОФИЛЬ 60 ММ', 'ПРОФИЛЬ 70 ММ'],
+      [
+        'REHAU',
+        'VEKA',
+        'KBE',
+        'SALAMANDER',
+        'NOVOTEX',
+        'ALUPLAST',
+        'МОНБЛАН',
+        'ПРОПЛЕКС',
+        'ПЛАФЕН',
+        'INNOVA D-LINE',
+      ],
+      ['BLITZ NEW · 60', 'GRAZIO · 70', 'DELIGHT · 70', 'INTELIO 80'],
+      [
+        'КИРПИЧКА',
+        'ПАНЕЛЬКА',
+        'ХРУЩЁВКА',
+        'СТАЛИНКА',
+        'ДЕРЕВЯНЫЙ ДОМ',
+        'ИЗ БЛОКА',
+      ],
+      [
+        'ПРОСТО ОКНО',
+        'С ОТЛИВОМ',
+        'С ПОДОКОННИКОМ',
+        'С ОТКОСАМИ',
+        'АБРИС',
+        'ПСУЛ',
+        'ОТМАЗКА',
+        'ОТМАЗКА С ДВУХ СТОРОН',
+      ],
     ];
+
+    /// Куда палец жмёт: (колонка, строка) по шагам.
+    const taps = <List<int>>[
+      [1, 1],
+      [2, 0],
+      [3, 0],
+      [4, 0],
+      [5, 0],
+    ];
+
     return _panel(
       border: AppColors.gold.withOpacity(0.55),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
-            children: [
-              const Icon(Icons.swipe_rounded, size: 15, color: AppColors.gold),
-              const SizedBox(width: 8),
-              const Expanded(
+            children: const [
+              Icon(Icons.swipe_rounded, size: 15, color: AppColors.gold),
+              SizedBox(width: 8),
+              Expanded(
                 child: Text(
                   'ДВИГАЙ ДЕРЕВО ПАЛЬЦЕМ →',
                   style: TextStyle(
@@ -836,81 +828,39 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
           ),
           const SizedBox(height: 10),
           SizedBox(
-            height: 210,
-            child: AnimatedBuilder(
-              animation: _finger,
-              builder: (_, __) {
-                // Дерево само едет влево-вправо — как будто его тянут пальцем.
-                final shift = math.sin(_finger.value * math.pi * 2) * 46;
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        left: -shift,
-                        top: 0,
-                        bottom: 0,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            for (var c = 0; c < cols.length; c++) ...[
-                              if (c > 0)
-                                SizedBox(
-                                  width: 34,
-                                  child: CustomPaint(
-                                    size: const Size(34, 210),
-                                    painter: _BranchPainter(_finger.value),
-                                  ),
-                                ),
-                              SizedBox(
-                                width: 132,
-                                child: Column(
-                                  children: [
-                                    for (var r = 0; r < cols[c].length; r++)
-                                      Container(
-                                        width: 132,
-                                        margin:
-                                            const EdgeInsets.only(bottom: 7),
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 9, vertical: 10),
-                                        decoration: BoxDecoration(
-                                          color: (c <= 2 && r == 0)
-                                              ? const Color(0xFF12233A)
-                                              : const Color(0xFF0B1524),
-                                          borderRadius:
-                                              BorderRadius.circular(11),
-                                          border: Border.all(
-                                            color: (c <= 2 && r == 0)
-                                                ? AppColors.gold
-                                                    .withOpacity(0.80)
-                                                : const Color(0xFF1B2C44),
-                                          ),
-                                        ),
-                                        child: Text(
-                                          cols[c][r],
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 9,
-                                            fontWeight: FontWeight.w800,
-                                            letterSpacing: 0.4,
-                                            color: (c <= 2 && r == 0)
-                                                ? AppColors.gold
-                                                : Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ],
+            height: 196,
+            child: SingleChildScrollView(
+              controller: _treeScroll,
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var c = 0; c < cols.length; c++) ...[
+                    if (c > 0)
+                      SizedBox(
+                        width: 34,
+                        height: 196,
+                        child: CustomPaint(
+                          size: const Size(34, 196),
+                          painter: _BranchPainter(_finger.value),
                         ),
                       ),
-                    ],
-                  ),
-                );
-              },
+                    SizedBox(
+                      width: 132,
+                      child: Column(
+                        children: [
+                          for (var r = 0; r < cols[c].length; r++)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 7),
+                              child: _treeCard(c, r, cols[c][r], taps, step),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ),
           const SizedBox(height: 8),
@@ -924,31 +874,25 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
                   borderRadius: BorderRadius.circular(9),
                   border: Border.all(color: AppColors.gold.withOpacity(0.7)),
                 ),
-                child: const Text(
-                  '☑ С ОТЛИВОМ   ☑ С ПОДОКОННИКОМ',
-                  style: TextStyle(
-                    fontSize: 8.5,
+                child: Text(
+                  step >= 5
+                      ? '☑ С ОТЛИВОМ  ☑ С ПОДОКОННИКОМ  ☑ С ОТКОСАМИ'
+                      : '☐ С ОТЛИВОМ  ☐ С ПОДОКОННИКОМ  ☐ С ОТКОСАМИ',
+                  style: const TextStyle(
+                    fontSize: 8,
                     fontWeight: FontWeight.w800,
                     color: AppColors.gold,
                   ),
                 ),
               ),
               const Spacer(),
-              Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-                decoration: BoxDecoration(
-                  gradient: AppColors.goldGradient,
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: const Text(
-                  'ПОДТВЕРДИТЬ (2)',
-                  style: TextStyle(
-                    fontSize: 9.5,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 0.6,
-                    color: AppColors.navy900,
-                  ),
+              _TapTarget(
+                k: _tapKeys[3][5],
+                child: _GoldBtn(
+                  'ПОДТВЕРДИТЬ (3)',
+                  Icons.check_rounded,
+                  active: step == 5,
+                  compact: true,
                 ),
               ),
             ],
@@ -958,75 +902,177 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
     );
   }
 
-  /// ВИЗУАЛЬНЫЙ ЗАМЕР: чертёж + подсказки свайпов.
-  Widget _visualStage() {
-    return _panel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: const Color(0xFF0B1524),
-              borderRadius: BorderRadius.circular(11),
-              border: Border.all(color: AppColors.gold.withOpacity(0.30)),
-            ),
-            child: const Text(
-              'ОКНО · ДВУХСТВОРЧАТОЕ · ПРОФИЛЬ 70 ММ · REHAU · GRAZIO · 70',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 9,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 0.5,
-                color: Colors.white,
+  /// Карточка дерева. Если это цель нажатия — оборачиваем в ключ.
+  Widget _treeCard(
+      int c, int r, String title, List<List<int>> taps, int step) {
+    var tapIndex = -1;
+    for (var t = 0; t < taps.length; t++) {
+      if (taps[t][0] == c && taps[t][1] == r) tapIndex = t;
+    }
+    final chosen = tapIndex >= 0 && step >= tapIndex;
+    final active = tapIndex >= 0 && step == tapIndex;
+    // Финальный уровень (комплектация) — мультивыбор галочками.
+    final isMulti = c == 6;
+    final checked = isMulti && step >= 5 && (r == 1 || r == 2 || r == 3);
+
+    final card = _TreeCard(
+      title: title,
+      chosen: chosen,
+      active: active,
+      multi: isMulti,
+      checked: checked,
+    );
+    if (tapIndex < 0) return card;
+    return _TapTarget(k: _tapKeys[3][tapIndex], child: card);
+  }
+
+  // ── КАДР 5: ВИЗУАЛЬНЫЙ ЗАМЕР (НАСТОЯЩИЙ ЧЕРТЁЖ) ──
+  Widget _visualStage(int step) {
+    return Stack(
+      children: [
+        _panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B1524),
+                  borderRadius: BorderRadius.circular(11),
+                  border: Border.all(color: AppColors.gold.withOpacity(0.30)),
+                ),
+                child: const Text(
+                  'БАЛКОННЫЙ БЛОК · ПРОФИЛЬ 60 ММ · REHAU · '
+                  'BLITZ NEW · 60 · КИРПИЧКА',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.5,
+                    color: Colors.white,
+                  ),
+                ),
               ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            height: 190,
-            child: AnimatedBuilder(
-              animation: _finger,
-              builder: (_, __) => CustomPaint(
-                size: const Size(double.infinity, 190),
-                painter: _WindowPainter(
-                  t: _finger.value,
-                  widthMm: 1300,
-                  heightMm: 1400,
+              const SizedBox(height: 10),
+              // НАСТОЯЩИЙ чертёж приложения — тот же WindowVisual.
+              _TapTarget(
+                k: _tapKeys[4][0],
+                child: const WindowVisual(
+                  sashes: 1,
+                  arched: false,
+                  selectedGlass: 1,
+                  onGlass: _noGlass,
+                  balcony: true,
+                  doorOnLeft: false,
+                  doorKind: 1,
+                  winParts: 1,
+                  winCellModes: [0],
+                  widthMm: 2000,
+                  heightMm: 2100,
+                  winWidthMm: 1298,
+                  winHeightMm: 1400,
+                  doorWidthMm: 700,
                   glassLabel: '2-КАМ',
                   glassThk: 32,
                 ),
               ),
+              const SizedBox(height: 10),
+              _TapTarget(
+                k: _tapKeys[4][2],
+                child: _GoldBtn('СМЕТА', Icons.calculate_rounded,
+                    active: step == 2),
+              ),
+            ],
+          ),
+        ),
+        // ДИАЛОГ ВВОДА РАЗМЕРА — как в приложении (тап по цифре).
+        if (step == 1)
+          Positioned.fill(
+            child: Container(
+              color: Colors.black.withOpacity(0.72),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.all(18),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(18, 18, 18, 14),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0B1524),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: AppColors.gold.withOpacity(0.45)),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'ШИРИНА',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.3,
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'ВВЕДИ РАЗМЕР В ММ',
+                      style: TextStyle(
+                        fontSize: 9.5,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.0,
+                        color: Color(0xFF7E93AC),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0A1220),
+                        borderRadius: BorderRadius.circular(14),
+                        border:
+                            Border.all(color: AppColors.gold.withOpacity(0.55)),
+                      ),
+                      child: const Text(
+                        '2000  ММ',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    _TapTarget(
+                      k: _tapKeys[4][1],
+                      child: _GoldBtn('ОК', Icons.check_rounded,
+                          active: step == 1),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
-          const SizedBox(height: 8),
-          const Text(
-            'ТАП ПО ЦИФРЕ — ВВОД РАЗМЕРА · СВАЙП ВВЕРХ — КАМЕРНОСТЬ · '
-            'СВАЙП ВНИЗ — ТОЛЩИНА',
-            style: TextStyle(
-              fontSize: 8,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.5,
-              color: Color(0xFF7E93AC),
-            ),
-          ),
-        ],
-      ),
+      ],
     );
   }
 
-  Widget _estimateStage() {
+  // ── КАДР 6: СМЕТА ──
+  Widget _estimateStage(int step) {
     const rows = [
-      ['ПЛОЩАДЬ ИЗДЕЛИЯ', '1,82 м²'],
-      ['ПРОФИЛЬ · REHAU · GRAZIO · 70', 'включено'],
+      ['ПЛОЩАДЬ ИЗДЕЛИЯ', '4,20 м²'],
+      ['ПРОФИЛЬ · REHAU · BLITZ NEW · 60', 'включено'],
       ['СТЕКЛОПАКЕТ 2-КАМ · 32 ММ', 'включено'],
-      ['С ОТЛИВОМ · С ПОДОКОННИКОМ', 'включено'],
+      ['С ОТЛИВОМ · С ПОДОКОННИКОМ · С ОТКОСАМИ', 'включено'],
     ];
     return _panel(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           const Text(
             'СМЕТА',
@@ -1089,7 +1135,7 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
                 ),
                 SizedBox(height: 4),
                 Text(
-                  '38 400 ₽',
+                  '41 900 ₽',
                   style: TextStyle(
                     fontSize: 24,
                     fontWeight: FontWeight.w800,
@@ -1101,35 +1147,23 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
             ),
           ),
           const SizedBox(height: 12),
-          Container(
-            width: double.infinity,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              gradient: AppColors.goldGradient,
-              borderRadius: BorderRadius.circular(13),
-            ),
-            child: const Text(
-              'ЗАМЕРНЫЙ ЛИСТ',
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.0,
-                color: AppColors.navy900,
-              ),
-            ),
+          _TapTarget(
+            k: _tapKeys[5][0],
+            child: _GoldBtn('ЗАМЕРНЫЙ ЛИСТ', Icons.receipt_long_rounded,
+                active: step == 0),
           ),
         ],
       ),
     );
   }
 
-  /// ФИНАЛ: ГОТОВЫЙ ВИЗУАЛЬНЫЙ ЗАМЕР — чертёж с размерами и номером заказа.
-  Widget _resultStage() {
+  // ── КАДР 7: ЗАМЕРНЫЙ ЛИСТ (ЧЕРТЁЖ + ДОПЫ СПИСКОМ) ──
+  Widget _sheetStage(int step) {
     return _panel(
       border: AppColors.gold,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
           Row(
             children: [
@@ -1138,7 +1172,7 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
               const SizedBox(width: 8),
               const Expanded(
                 child: Text(
-                  'ЗАКАЗ · ЗК-0001',
+                  'ЗАМЕРНЫЙ ЛИСТ · ЗАКАЗ ЗК-0001',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -1167,77 +1201,87 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
             ],
           ),
           const SizedBox(height: 10),
-          SizedBox(
-            height: 200,
-            child: AnimatedBuilder(
-              animation: _finger,
-              builder: (_, __) => CustomPaint(
-                size: const Size(double.infinity, 200),
-                painter: _WindowPainter(
-                  t: _finger.value,
-                  widthMm: 1300,
-                  heightMm: 1400,
-                  glassLabel: '2-КАМ',
-                  glassThk: 32,
-                ),
-              ),
-            ),
+          // ЧЕРТЁЖ БАЛКОННОГО БЛОКА — настоящий, из приложения.
+          const WindowVisual(
+            sashes: 1,
+            arched: false,
+            selectedGlass: 1,
+            onGlass: _noGlass,
+            balcony: true,
+            doorOnLeft: false,
+            doorKind: 1,
+            winParts: 1,
+            winCellModes: [0],
+            widthMm: 2000,
+            heightMm: 2100,
+            winWidthMm: 1298,
+            winHeightMm: 1400,
+            doorWidthMm: 700,
+            glassLabel: '2-КАМ',
+            glassThk: 32,
           ),
-          const SizedBox(height: 8),
-          const Text(
-            'ОКНО · ДВУХСТВОРЧАТОЕ · ПРОФИЛЬ 70 ММ · REHAU · GRAZIO · 70 · '
-            'КИРПИЧКА · С ОТЛИВОМ · С ПОДОКОННИКОМ',
-            style: TextStyle(
-              fontSize: 8.5,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.4,
-              color: Color(0xFFC8D4E4),
-            ),
-          ),
+          const SizedBox(height: 10),
+          _kv('КЛИЕНТ', 'Иванов Иван'),
+          _kv('ТЕЛЕФОН', '+7 900 000-00-00'),
+          _kv('АДРЕС', 'ул. Ленина, 12 · кв. 45 · эт. 3'),
+          _kv('ИЗДЕЛИЕ',
+              'ЗАМЕР · БАЛКОННЫЙ БЛОК · ПРОФИЛЬ 60 ММ · REHAU · '
+              'BLITZ NEW · 60 · КИРПИЧКА'),
+          _kv('РАЗМЕРЫ',
+              'ВСЕГО 2000 × 2100 · ОКНО 1298 × 1400 · ДВЕРЬ 700 ММ'),
+          _kv('СТЕКЛОПАКЕТ', '2-КАМ · 32 ММ'),
+          // ДОПЫ — СПИСКОМ, без отрисовки (как просил Босс).
+          _kv('КОМПЛЕКТАЦИЯ', 'С ОТЛИВОМ · С ПОДОКОННИКОМ · С ОТКОСАМИ'),
           const SizedBox(height: 10),
           Row(
             children: [
               Expanded(
-                child: Container(
-                  height: 38,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF0B1524),
-                    borderRadius: BorderRadius.circular(11),
-                    border: Border.all(color: AppColors.gold.withOpacity(0.5)),
-                  ),
-                  child: const Text(
-                    'КОПИРОВАТЬ',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
-                      color: AppColors.gold,
-                    ),
-                  ),
-                ),
+                child: _GhostBtn('КОПИРОВАТЬ', Icons.copy_rounded),
               ),
               const SizedBox(width: 10),
               Expanded(
-                child: Container(
-                  height: 38,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    gradient: AppColors.goldGradient,
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  child: const Text(
-                    'ОТПРАВИТЬ',
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.8,
-                      color: AppColors.navy900,
-                    ),
-                  ),
+                child: _TapTarget(
+                  k: _tapKeys[6][0],
+                  child: _GoldBtn('ОТПРАВИТЬ', Icons.send_rounded,
+                      active: step == 0),
                 ),
               ),
             ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Строка «подпись — значение» в замерном листе.
+  Widget _kv(String k, String v) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 7),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 84,
+            child: Text(
+              k,
+              style: const TextStyle(
+                fontSize: 8.5,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.0,
+                color: Color(0xFF7E93AC),
+              ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              v,
+              style: const TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w700,
+                height: 1.3,
+                color: Colors.white,
+              ),
+            ),
           ),
         ],
       ),
@@ -1329,17 +1373,317 @@ class _IntroGuideScreenState extends State<IntroGuideScreen>
       ),
     );
   }
+}
 
-  /// Позиция пальца: плавный ход по точкам нажатия кадра.
-  Offset _fingerPos(double t, List<Offset> taps) {
-    if (taps.isEmpty) return const Offset(0.5, 0.5);
-    if (taps.length == 1) return taps[0];
-    final segs = taps.length - 1;
-    final raw = t * segs;
-    final i = raw.floor().clamp(0, segs - 1);
-    final f = (raw - i).clamp(0.0, 1.0);
-    final e = Curves.easeInOut.transform(f);
-    return Offset.lerp(taps[i], taps[i + 1], e)!;
+/// Пустой колбэк для чертежа (в инструкции нажимать нечего).
+void _noGlass(int _) {}
+
+/// ═══════════════════════════════════════════════════════════════════
+///  ОБЁРТКА РЕАЛЬНОЙ КНОПКИ — по её ключу палец находит точку нажатия
+/// ═══════════════════════════════════════════════════════════════════
+class _TapTarget extends StatelessWidget {
+  const _TapTarget({required this.k, required this.child});
+  final GlobalKey k;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => KeyedSubtree(key: k, child: child);
+}
+
+/// ═══════════════════════════════════════════════════════════════════
+///  ЗОЛОТАЯ КНОПКА (подсвечивается, когда палец её нажимает)
+/// ═══════════════════════════════════════════════════════════════════
+class _GoldBtn extends StatelessWidget {
+  const _GoldBtn(this.text, this.icon,
+      {this.active = false, this.compact = false});
+  final String text;
+  final IconData icon;
+  final bool active;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      width: compact ? null : double.infinity,
+      height: compact ? 38 : 46,
+      padding: compact
+          ? const EdgeInsets.symmetric(horizontal: 12)
+          : EdgeInsets.zero,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        gradient: AppColors.goldGradient,
+        borderRadius: BorderRadius.circular(compact ? 11 : 13),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.gold.withOpacity(active ? 0.55 : 0.25),
+            blurRadius: active ? 24 : 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            text,
+            style: TextStyle(
+              fontSize: compact ? 9.5 : 12.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.0,
+              color: AppColors.navy900,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Icon(icon, size: compact ? 14 : 17, color: AppColors.navy900),
+        ],
+      ),
+    );
+  }
+}
+
+/// ═══════════════════════════════════════════════════════════════════
+///  ПРОЗРАЧНАЯ КНОПКА (золотая рамка)
+/// ═══════════════════════════════════════════════════════════════════
+class _GhostBtn extends StatelessWidget {
+  const _GhostBtn(this.text, this.icon);
+  final String text;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 46,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: const Color(0xFF0B1524),
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: AppColors.gold.withOpacity(0.5)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 15, color: AppColors.gold),
+          const SizedBox(width: 7),
+          Text(
+            text,
+            style: const TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.8,
+              color: AppColors.gold,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// ═══════════════════════════════════════════════════════════════════
+///  КАРТОЧКА ПАНЕЛИ (главное меню)
+/// ═══════════════════════════════════════════════════════════════════
+class _MenuCard extends StatelessWidget {
+  const _MenuCard({
+    required this.title,
+    required this.sub,
+    this.active = false,
+  });
+  final String title;
+  final String sub;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: active ? const Color(0xFF12233A) : const Color(0xFF0B1524),
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(
+          color: active
+              ? AppColors.gold.withOpacity(0.85)
+              : const Color(0xFF1B2C44),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: AppColors.gold.withOpacity(0.14),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Icon(Icons.arrow_forward_rounded,
+                size: 16, color: AppColors.gold),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 0.4,
+                    color: Colors.white,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  sub,
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF7E93AC),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// ═══════════════════════════════════════════════════════════════════
+///  ПОЛЕ ВВОДА (данные клиента)
+/// ═══════════════════════════════════════════════════════════════════
+class _Field extends StatelessWidget {
+  const _Field({
+    required this.label,
+    required this.value,
+    this.active = false,
+  });
+  final String label;
+  final String value;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 8.5,
+            fontWeight: FontWeight.w800,
+            letterSpacing: 1.0,
+            color: active ? AppColors.gold : const Color(0xFF7E93AC),
+          ),
+        ),
+        const SizedBox(height: 5),
+        AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+          decoration: BoxDecoration(
+            color: const Color(0xFF0B1524),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(
+              color: active
+                  ? AppColors.gold.withOpacity(0.75)
+                  : const Color(0xFF1B2C44),
+            ),
+          ),
+          child: Text(
+            value,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// ═══════════════════════════════════════════════════════════════════
+///  КАРТОЧКА ДЕРЕВА (как в work_tree.dart)
+/// ═══════════════════════════════════════════════════════════════════
+class _TreeCard extends StatelessWidget {
+  const _TreeCard({
+    required this.title,
+    required this.chosen,
+    required this.active,
+    required this.multi,
+    required this.checked,
+  });
+  final String title;
+  final bool chosen;
+  final bool active;
+  final bool multi;
+  final bool checked;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = multi ? checked : chosen;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      width: 132,
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 10),
+      decoration: BoxDecoration(
+        color: on ? const Color(0xFF12233A) : const Color(0xFF0B1524),
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(
+          color: on
+              ? AppColors.gold.withOpacity(active ? 1.0 : 0.80)
+              : const Color(0xFF1B2C44),
+        ),
+        boxShadow: active
+            ? [
+                BoxShadow(
+                  color: AppColors.gold.withOpacity(0.35),
+                  blurRadius: 16,
+                  offset: const Offset(0, 4),
+                ),
+              ]
+            : null,
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.4,
+                color: on ? AppColors.gold : Colors.white,
+              ),
+            ),
+          ),
+          if (multi)
+            Container(
+              width: 15,
+              height: 15,
+              decoration: BoxDecoration(
+                color: checked ? AppColors.gold : Colors.transparent,
+                borderRadius: BorderRadius.circular(5),
+                border: Border.all(
+                  color: checked ? AppColors.gold : const Color(0xFF3D5169),
+                  width: 1.3,
+                ),
+              ),
+              child: checked
+                  ? const Icon(Icons.check_rounded,
+                      size: 11, color: AppColors.navy900)
+                  : null,
+            ),
+        ],
+      ),
+    );
   }
 }
 
@@ -1439,156 +1783,4 @@ class _BranchPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _BranchPainter old) => old.t != t;
-}
-
-/// ═══════════════════════════════════════════════════════════════════
-///  ЧЕРТЁЖ ОКНА: рама, створки, размерные линии, стеклопакет
-/// ═══════════════════════════════════════════════════════════════════
-class _WindowPainter extends CustomPainter {
-  _WindowPainter({
-    required this.t,
-    required this.widthMm,
-    required this.heightMm,
-    required this.glassLabel,
-    required this.glassThk,
-  });
-
-  final double t;
-  final int widthMm;
-  final int heightMm;
-  final String glassLabel;
-  final int glassThk;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    const padL = 40.0;
-    const padT = 30.0;
-    const padR = 16.0;
-    const padB = 26.0;
-
-    final w = size.width - padL - padR;
-    final h = size.height - padT - padB;
-    if (w <= 10 || h <= 10) return;
-
-    final frame = Rect.fromLTWH(padL, padT, w, h);
-
-    // ── рама ──
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(frame, const Radius.circular(6)),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.0
-        ..color = AppColors.gold,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(frame, const Radius.circular(6)),
-      Paint()..color = const Color(0xFF0E1B2C),
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(frame, const Radius.circular(6)),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.0
-        ..color = AppColors.gold,
-    );
-
-    // ── створки: делим пополам ──
-    final midX = frame.left + w / 2;
-    canvas.drawLine(
-      Offset(midX, frame.top),
-      Offset(midX, frame.bottom),
-      Paint()
-        ..strokeWidth = 2.4
-        ..color = AppColors.gold.withOpacity(0.85),
-    );
-
-    // ── стёкла ──
-    final glassPaint = Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [
-          const Color(0xFF2E6FB8).withOpacity(0.30),
-          const Color(0xFF9FB0C6).withOpacity(0.10),
-        ],
-      ).createShader(frame);
-    final g1 = Rect.fromLTRB(frame.left + 5, frame.top + 5, midX - 3, frame.bottom - 5);
-    final g2 = Rect.fromLTRB(midX + 3, frame.top + 5, frame.right - 5, frame.bottom - 5);
-    canvas.drawRect(g1, glassPaint);
-    canvas.drawRect(g2, glassPaint);
-
-    // ── подпись стеклопакета в углу ──
-    _text(canvas, '$glassLabel · $glassThk ММ', Offset(g1.left + 6, g1.top + 6),
-        9, AppColors.goldLight, FontWeight.w800);
-
-    // ── размерная линия ШИРИНА (сверху) ──
-    _dimH(canvas, frame.left, frame.right, frame.top - 14, '$widthMm');
-    // ── размерная линия ВЫСОТА (слева) ──
-    _dimV(canvas, frame.top, frame.bottom, frame.left - 16, '$heightMm');
-
-    // ── бегущая искра по периметру рамы ──
-    final per = Path()
-      ..addRRect(RRect.fromRectAndRadius(frame, const Radius.circular(6)));
-    for (final m in per.computeMetrics()) {
-      final len = m.length;
-      if (len <= 1) continue;
-      final f = t % 1.0;
-      final tan = m.getTangentForOffset(len * f);
-      if (tan == null) continue;
-      canvas.drawCircle(
-        tan.position,
-        5.0,
-        Paint()
-          ..color = AppColors.gold.withOpacity(0.28)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3.4),
-      );
-      canvas.drawCircle(
-        tan.position,
-        2.0,
-        Paint()..color = AppColors.goldLight,
-      );
-    }
-  }
-
-  void _dimH(Canvas canvas, double x1, double x2, double y, String label) {
-    final p = Paint()
-      ..strokeWidth = 1.2
-      ..color = AppColors.gold.withOpacity(0.75);
-    canvas.drawLine(Offset(x1, y), Offset(x2, y), p);
-    canvas.drawLine(Offset(x1, y - 4), Offset(x1, y + 4), p);
-    canvas.drawLine(Offset(x2, y - 4), Offset(x2, y + 4), p);
-    _text(canvas, label, Offset((x1 + x2) / 2 - 12, y - 14), 10, AppColors.gold,
-        FontWeight.w800);
-  }
-
-  void _dimV(Canvas canvas, double y1, double y2, double x, String label) {
-    final p = Paint()
-      ..strokeWidth = 1.2
-      ..color = AppColors.gold.withOpacity(0.75);
-    canvas.drawLine(Offset(x, y1), Offset(x, y2), p);
-    canvas.drawLine(Offset(x - 4, y1), Offset(x + 4, y1), p);
-    canvas.drawLine(Offset(x - 4, y2), Offset(x + 4, y2), p);
-    _text(canvas, label, Offset(x - 34, (y1 + y2) / 2), 10, AppColors.gold,
-        FontWeight.w800);
-  }
-
-  void _text(Canvas canvas, String s, Offset at, double size, Color color,
-      FontWeight weight) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: s,
-        style: TextStyle(
-          fontSize: size,
-          fontWeight: weight,
-          color: color,
-          letterSpacing: 0.5,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(canvas, at);
-  }
-
-  @override
-  bool shouldRepaint(covariant _WindowPainter old) => old.t != t;
 }
