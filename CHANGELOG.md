@@ -13,6 +13,12 @@
 
 ---
 
+## 3.4.130+195 — убрана «Панель замерщика»
+`lib/main.dart`: `onFinish: _openHome` → `_leaveWizard` (pop обратно на заставку), `onBack: _backToSplash` → `_leaveWizard`
+`lib/main.dart`: класс `HomeScreen` + `_HomeScreenState` + `_Reveal`/`_RevealState` → удалены
+`lib/main.dart`: заставка → +`_toolsRow()` (кнопки АРХИВ/ПРАЙС), +`_openArchive()`, +`_openPrice()`
+`pubspec.yaml`: 3.4.129+194 → 3.4.130+195
+
 ## 3.4.129+194 — «доступно обновление» при той же версии
 `lib/update_checker.dart`: `_isNewer()` → сравнение только major.minor.patch, «+сборка» и «v» отброшены; +`_parse()`; версия не разобрана → обновление не показываем
 `pubspec.yaml`: 3.4.128+193 → 3.4.129+194
@@ -31,8 +37,3 @@
 `lib/main.dart`: `import 'wizard_screen.dart'` → удалён
 `lib/main.dart`: меню → `Scaffold(backgroundColor: AppColors.navy900)`, карточки `cardTheme.color` → `Color(0xFF0F1B2D)`, тексты → белый/`0xFF9FB0C6`
 `pubspec.yaml`: 3.4.125+190 → 3.4.126+191
-
-## 3.4.125+190 — замерный лист: чертёж изделия на экране + чистка мёртвого кода
-`lib/measure_sheet.dart`: `build()` → +`_drawingBlock()` (чертёж балконного блока/окна прямо в листе, тот же `WindowVisual`, что в мастере); +метод `_drawingBlock()`
-`lib/auto_demo.dart`: `AutoDemoScreen` + `_Scene`/`_Kind`/`_scenes`/`_DemoBg`/`_BranchPainter` → удалены (мёртвый код, нигде не вызывались); остался только `AutoDemo`
-`pubspec.yaml`: 3.4.124+189 → 3.4.125+190
