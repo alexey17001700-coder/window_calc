@@ -13,6 +13,10 @@
 
 ---
 
+## 3.4.128+193 — удалён мёртвый файл инструкции-заставки
+`lib/intro_guide.dart`: файл → удалён (никто не импортировал: проверены все файлы lib)
+`pubspec.yaml`: 3.4.127+192 → 3.4.128+193
+
 ## 3.4.127+192 — удалён мёртвый старый мастер
 `lib/wizard_screen.dart`: файл → удалён (никто не импортировал: проверены все 22 файла lib)
 `pubspec.yaml`: 3.4.126+191 → 3.4.127+192
@@ -34,9 +38,3 @@
 `lib/onboarding.dart`: `_runAuto()` → палец по `_nextKey` + подсказка на каждом шаге; `_GoldButton` → +`super.key`; `build()` → +`GuideLayer` при `auto`
 `lib/main.dart`: `_openIntro()` → палец жмёт «НАЧАТЬ РАБОТУ» на заставке, затем `_openOnboardingAuto()`
 `pubspec.yaml`: 3.4.123+188 → 3.4.124+189
-
-## 3.4.123+188 — обучение: реальный мастер проходит сам (авто-режим)
-`lib/work_tree.dart`: `WorkTreeView` → +`autoPath`/`autoMulti`, `_runAuto()` (дерево само раскрывает путь и ставит галочки)
-`lib/onboarding.dart`: `OnboardingScreen` → +`auto`, `_runAuto()` (заглушки клиента → дерево → чертёж → смета → лист → меню); `_treeStep()` → `autoPath: [0,1,1,0,0,0]`, `autoMulti: [1,2,3]`
-`lib/main.dart`: `AutoDemoScreen` → `OnboardingScreen(auto: true)` в `_openIntro()`
-`pubspec.yaml`: 3.4.122+187 → 3.4.123+188
