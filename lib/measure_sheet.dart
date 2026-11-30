@@ -790,6 +790,98 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
     );
   }
 
+  // ─────────────────────────── ЧЕРТЁЖ ИЗДЕЛИЯ ───────────────────────────
+  /// ЧЕРТЁЖ прямо в замерном листе — тот же, что уходит в PDF.
+  /// Балконный блок рисуется СВОИМ чертежом (окно + дверь в одной раме).
+  Widget _drawingBlock() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0A1220),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.gold.withOpacity(0.22)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'ЧЕРТЁЖ',
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.5,
+                    color: AppColors.gold,
+                  ),
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.gold.withOpacity(0.14),
+                  borderRadius: BorderRadius.circular(7),
+                  border: Border.all(color: AppColors.gold.withOpacity(0.35)),
+                ),
+                child: Text(
+                  _balcony ? 'БАЛКОННЫЙ БЛОК' : 'ОКНО',
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                    color: AppColors.gold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          IgnorePointer(
+            child: _balcony
+                ? WindowVisual(
+                    sashes: 1,
+                    arched: false,
+                    selectedGlass: 1,
+                    onGlass: (_) {},
+                    balcony: true,
+                    doorOnLeft: widget.doorOnLeft,
+                    doorKind: widget.doorKind,
+                    winParts: widget.winParts,
+                    winCellModes: widget.winCellModes,
+                    winSectionWidths: widget.winSectionWidths,
+                    widthMm: _widthMm,
+                    heightMm: _heightMm,
+                    winWidthMm: _winW,
+                    winHeightMm: _winH,
+                    doorWidthMm: _doorW,
+                    glassLabel: widget.glass.isEmpty ? '' : widget.glass,
+                    glassThk: widget.glassThk,
+                  )
+                : WindowVisual(
+                    sashes: widget.sashModes.isEmpty
+                        ? 1
+                        : widget.sashModes.length,
+                    arched: false,
+                    selectedGlass: 1,
+                    onGlass: (_) {},
+                    sashModes: [
+                      for (final m in widget.sashModes) _modeIndex(m),
+                    ],
+                    sectionWidths: widget.sectionWidths,
+                    widthMm: _widthMm,
+                    heightMm: _heightMm,
+                    glassLabel: widget.glass.isEmpty ? '' : widget.glass,
+                    glassThk: widget.glassThk,
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
   // ─────────────────────────── БЛОК СТРОК ───────────────────────────
   Widget _block(String title, List<(String, String)> rows) {
     return Container(
