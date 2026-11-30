@@ -172,6 +172,12 @@ class _SplashScreenState extends State<SplashScreen>
   Future<void> _boot() async {
     const tick = Duration(milliseconds: 240);
 
+    // Версия сборки — на заставку: сразу видно, старая она или новая.
+    try {
+      final info = await PackageInfo.fromPlatform();
+      _appVersion = info.version;
+    } catch (_) {}
+
     _push('ИНИЦИАЛИЗАЦИЯ ЯДРА', 0.10);
     await Future.delayed(tick);
     _push('ЗАГРУЗКА ПРАЙС-ЛИСТА', 0.24);
