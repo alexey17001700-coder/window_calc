@@ -156,6 +156,43 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         vsync: this, duration: const Duration(milliseconds: 7000))
       ..repeat();
     _shineT = CurvedAnimation(parent: _shine, curve: Curves.easeInOutSine);
+    if (widget.auto) _runAuto();
+  }
+
+  /// АВТО-РЕЖИМ (обучение): мастер проходит САМ, шаг за шагом.
+  /// Поля заполняются заглушками, дерево выбирается само, в конце —
+  /// замерный лист и возврат в главное меню.
+  Future<void> _runAuto() async {
+    // ШАГ 1 — данные клиента (заглушки).
+    await Future.delayed(const Duration(milliseconds: 1400));
+    if (!mounted) return;
+    setState(() {
+      _name.text = 'Иванов Иван';
+      _phone.text = '+7 900 000-00-00';
+      _addr.text = 'ул. Ленина, 12';
+      _flat.text = '45';
+      _floor.text = '3';
+    });
+    await Future.delayed(const Duration(milliseconds: 1200));
+    if (!mounted) return;
+    setState(() => _step = 1);
+    // ШАГ 2 — дерево (WorkTreeView сам пройдёт путь).
+    await Future.delayed(const Duration(milliseconds: 7600));
+    if (!mounted) return;
+    _confirmTree();
+    // ШАГ 4 — визуальный замер.
+    await Future.delayed(const Duration(milliseconds: 2600));
+    if (!mounted) return;
+    setState(() => _step = 4);
+    // ШАГ 5 — смета.
+    await Future.delayed(const Duration(milliseconds: 2600));
+    if (!mounted) return;
+    setState(() => _step = 5);
+    // ШАГ 6 — замерный лист, затем возврат в главное меню.
+    await Future.delayed(const Duration(milliseconds: 4200));
+    if (!mounted) return;
+    _saveRecord();
+    widget.onFinish();
   }
 
   @override
