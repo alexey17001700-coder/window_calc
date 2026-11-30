@@ -249,11 +249,11 @@ class _SplashScreenState extends State<SplashScreen>
                         children: [
                           _logo(),
                           const SizedBox(width: 14),
-                          const Expanded(
+                          Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(
+                                const Text(
                                   'ЗАМЕРЩИК ОКОН',
                                   style: TextStyle(
                                     fontSize: 21,
@@ -262,10 +262,12 @@ class _SplashScreenState extends State<SplashScreen>
                                     color: Colors.white,
                                   ),
                                 ),
-                                SizedBox(height: 3),
+                                const SizedBox(height: 3),
                                 Text(
-                                  'ALMAS · ПРОФЕССИОНАЛЬНЫЙ РАСЧЁТ',
-                                  style: TextStyle(
+                                  _appVersion.isEmpty
+                                      ? 'ALMAS · ПРОФЕССИОНАЛЬНЫЙ РАСЧЁТ'
+                                      : 'ALMAS · СБОРКА $_appVersion',
+                                  style: const TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: 1.5,
