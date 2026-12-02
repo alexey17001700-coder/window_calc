@@ -230,7 +230,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
 
 ---
 
-## §8. КЛЮЧИ ХРАНЕНИЯ (SharedPreferences)
+## §10. КЛЮЧИ ХРАНЕНИЯ (SharedPreferences)
 
 | Ключ | Где | Что |
 |---|---|---|
