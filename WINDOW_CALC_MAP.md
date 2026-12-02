@@ -70,7 +70,7 @@
 | обновление | `UpdateChecker`, `UpdateResult` | update_checker.dart |
 | вспышка экрана | `ScreenFlash` | screen_flash.dart |
 | обучение / палец | `GuideLayer`, `AutoDemo` | guide_layer.dart, auto_demo.dart |
-| адресат / отправка | *уточнить* (см. §7 sheet_recipient) | sheet_recipient.dart |
+| адресат листа | `SheetRecipient` (замерщик/клиент/завод/монтажник) | sheet_recipient.dart |
 
 ---
 
