@@ -774,6 +774,36 @@ class _HistoryViewState extends State<HistoryView> {
           line('СТВОРКИ', r.sashModes.join(' · ')),
           line('РАЗМЕРЫ', sizes.join('\n')),
           line('ИТОГО', r.total > 0 ? money(r.total) : '—'),
+          if (r.duplicateOf.isNotEmpty)
+            line('ДУБЛЬ', 'копия сохранённого замера'),
+          if (widget.onOpen != null)
+            GestureDetector(
+              onTap: () async {
+                flashScreen();
+                await widget.onOpen!(r);
+                if (mounted) _reload();
+              },
+              child: Container(
+                height: 44,
+                margin: const EdgeInsets.only(bottom: 8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0E1B2E),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.gold.withOpacity(0.55)),
+                ),
+                child: const Center(
+                  child: Text(
+                    '📄 ОТКРЫТЬ ЗАМЕР',
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.0,
+                      color: AppColors.gold,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           const SizedBox(height: 6),
           GestureDetector(
             onTap: () {
