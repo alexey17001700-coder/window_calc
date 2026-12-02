@@ -104,7 +104,7 @@
 | Авто-демо | auto_demo.dart | `class AutoDemo` |
 | Визуал листа | sheet_visual.dart | `class SheetVisual` |
 | Настройки прайса | price_settings.dart | `class PriceSettings` |
-| Отправка адресатам | sheet_recipient.dart | *уточнить (этап 3)* |
+| Адресат листа (кому) | sheet_recipient.dart | `enum SheetRecipient` |
 
 ---
 
