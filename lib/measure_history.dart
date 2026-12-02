@@ -334,10 +334,14 @@ class ClientBook {
 ///  ЭКРАН: ИСТОРИЯ ЗАМЕРОВ / БАЗА КЛИЕНТОВ
 /// ═══════════════════════════════════════════════════════════════════
 class HistoryView extends StatefulWidget {
-  const HistoryView({super.key, this.onBack});
+  const HistoryView({super.key, this.onBack, this.onOpen});
 
   /// Возврат (если экран открыт не через Navigator).
   final VoidCallback? onBack;
+
+  /// ОТКРЫТЬ ЗАМЕР ЦЕЛИКОМ — мастер с данными записи (можно поправить).
+  /// Возвращает Future: после закрытия мастера список перечитывается.
+  final Future<void> Function(MeasureRecord)? onOpen;
 
   @override
   State<HistoryView> createState() => _HistoryViewState();
