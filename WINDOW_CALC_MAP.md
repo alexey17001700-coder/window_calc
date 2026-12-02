@@ -248,21 +248,54 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class WindowVisual`, `class _GostPainter`, `class _BalconyPainter`, `void _openingMark(`, `void _dimH(`, `void _door(`.
   ИМПОРТЫ: theme, work_tree.
 
+### ✅ Заполнено — служебные (8 файлов)
+- **auto_demo.dart** — 🔧 UTIL · 🟢 · 24 стр.
+  НАЗНАЧЕНИЕ: флаг «обучение пройдено» (`window_calc_intro_seen`).
+  КЛЮЧЕВЫЕ: `AutoDemo.seen()`, `markSeen()`.
+  ЯКОРЯ: `class AutoDemo`, `static Future<bool> seen()`. ИМПОРТЫ: shared_preferences.
+
+- **order_number.dart** — 🔧 UTIL · 🟢 · 33 стр.
+  НАЗНАЧЕНИЕ: номер заказа «ЗК-0001», счётчик в `window_calc_order_seq`.
+  КЛЮЧЕВЫЕ: `OrderNumber.next()`, `current()`, `format()`, `prefix='ЗК'`.
+  ЯКОРЯ: `class OrderNumber`, `static Future<String> next()`, `static String format(`. ИМПОРТЫ: shared_preferences.
+
+- **price_settings.dart** — 💰 PRICE · 🟢 · 67 стр.
+  НАЗНАЧЕНИЕ: прайс ПО АДРЕСАТУ (себе/клиент/монтажник); завод цен не видит.
+  КЛАССЫ: `PriceOwner` (enum), `PriceOwnerInfo`, `PriceSettings`.
+  КЛЮЧЕВЫЕ: `load()`, `save()`, `reset()`, `storeKey`. ЯКОРЯ: `enum PriceOwner`, `class PriceSettings`, `static Future<PriceBookData> load(`. ИМПОРТЫ: price_estimate, shared_preferences.
+
+- **sheet_recipient.dart** — 📤 SHARE · 🟢 · 80 стр.
+  НАЗНАЧЕНИЕ: кому адресован лист (замерщик/клиент/завод/монтажник) + флаги блоков PDF.
+  КЛАССЫ: `SheetRecipient` (enum), `SheetRecipientInfo`.
+  КЛЮЧЕВЫЕ: `label`, `sheetTitle`, `hint`, `showVisual/showSpec/showRows/showPhotos/showClient/showPrice/showOrder`. ЯКОРЯ: `enum SheetRecipient`, `bool get showPrice`. ИМПОРТЫ: нет.
+
+- **screen_flash.dart** — 🎨 UI · 🟢 · 196 стр.
+  НАЗНАЧЕНИЕ: золотая волна-вспышка от кнопки (глобальный ключ `appFlashKey`).
+  КЛАССЫ: `ScreenFlash`, `ScreenFlashState`.
+  КЛЮЧЕВЫЕ: `flashScreen()`, `flashOriginOf()`, `flashOriginOfKey()`, `fire()`, `_wave()`. ЯКОРЯ: `final GlobalKey<ScreenFlashState> appFlashKey`, `void flashScreen(`, `class ScreenFlash`. ИМПОРТЫ: theme, dart:math.
+
+- **guide_layer.dart** — 🎨 UI · 🟢 · 202 стр.
+  НАЗНАЧЕНИЕ: слой обучения — палец-курсор едет к кнопке + крупная подсказка; прозрачен для касаний.
+  КЛАССЫ: `GuideLayer`, `_GuideLayerState`, `GuideHintAlign` (enum).
+  КЛЮЧЕВЫЕ: `_finger()`, `_fingerBody()`, `_hint()`. ЯКОРЯ: `enum GuideHintAlign`, `class GuideLayer`, `Widget _hint()`. ИМПОРТЫ: theme.
+
+- **update_checker.dart** — ⚙️ CORE · 🟡 · 280 стр.
+  НАЗНАЧЕНИЕ: проверка/скачивание APK с GitHub Releases; «Позже» = `update_skipped_version`.
+  КЛАССЫ: `UpdateResult`, `UpdateChecker`.
+  КЛЮЧЕВЫЕ: `check()`, `isSkipped()`, `markSkipped()`, `showUpdate()`, `getReport()`, `_isNewer()`, `_parse()`, `downloadAndInstall()`, `checkOnStart()`. ЯКОРЯ: `class UpdateChecker`, `static Future<UpdateResult> check()`, `static Future<bool> isSkipped(`, `static Future<String> downloadAndInstall()`. ИМПОРТЫ: dio, http, open_filex, package_info_plus, path_provider, shared_preferences.
+
+- **theme.dart** — 🔧 UTIL · 🟢 · 358 стр.
+  НАЗНАЧЕНИЕ: палитра + темы light/dark + общие UI-элементы. Импортируют 13 файлов — правка задевает почти всё.
+  КЛАССЫ: `AppColors`, `AppTheme`, `AppUi`.
+  КЛЮЧЕВЫЕ: `AppTheme.light()`, `dark()`, `AppUi.sectionTitle()`, `darkPanel()`, `label()`. ЦВЕТА: navy900..500, gold/goldLight/goldDark, bronze, paper, ink, success/danger/info. ЯКОРЯ: `class AppColors`, `class AppTheme`, `static ThemeData light()`, `class AppUi`. ИМПОРТЫ: — (лист).
+
 ### ⏳ Заготовки (заполнить по мере надобности)
 - measure_sizes.dart — 📐 MEASURE · 762 стр.
 - measure_media.dart — 📸 MEDIA · 795 стр.
 - measure_history.dart — 💾 STORE · 804 стр.
 - price_editor.dart — 💰 PRICE · 470 стр.
-- price_settings.dart — 💰 PRICE · 67 стр.
 - viewer3d.dart — 🧊 3D · 740 стр.
 - sheet_visual.dart — 🎨 UI · 480 стр.
-- sheet_recipient.dart — 📤 SHARE · 80 стр.
-- theme.dart — 🔧 UTIL · 358 стр.
-- order_number.dart — 🔧 UTIL · 33 стр.
-- update_checker.dart — ⚙️ CORE · 280 стр.
-- screen_flash.dart — 🎨 UI · 196 стр.
-- guide_layer.dart — 🎨 UI · 202 стр.
-- auto_demo.dart — 🔧 UTIL · 24 стр.
 
 ---
 
