@@ -50,7 +50,7 @@
 |---|---|---|
 | замер (лист) | `MeasureSheetView` | measure_sheet.dart |
 | размер / размеры | `SizeSpec`, `MeasureSizesView` | measure_sizes.dart |
-| сетка | *уточнить* (см. §7 measure_sizes) | measure_sizes.dart |
+| сетка (изделие с размерами) | `SizeSpec`, `MeasureRecord.sizes` | measure_sizes.dart, measure_history.dart |
 | створка | `_SashChip`, `_SashCountChip` | window_visual.dart, onboarding.dart |
 | стеклопакет | `_GlassChip` | window_visual.dart |
 | цена / смета | `Estimate`, `EstimateView` | price_estimate.dart |
