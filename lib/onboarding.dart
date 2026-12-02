@@ -1077,7 +1077,21 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   /// Открыть историю замеров и базу клиентов.
   void _openHistory() {
     Navigator.of(context).push(
-      MaterialPageRoute(builder: (_) => const HistoryView()),
+      MaterialPageRoute(builder: (_) => HistoryView(onOpen: _openDraft)),
+    );
+  }
+
+  /// Открыть сохранённый замер в новом мастере (правки → ДУБЛЬ).
+  Future<void> _openDraft(MeasureRecord r) async {
+    final nav = Navigator.of(context);
+    await nav.push(
+      MaterialPageRoute(
+        builder: (_) => OnboardingScreen(
+          draft: r,
+          onBack: () => nav.maybePop(),
+          onFinish: () => nav.maybePop(),
+        ),
+      ),
     );
   }
 
