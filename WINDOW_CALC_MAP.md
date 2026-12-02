@@ -207,18 +207,54 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class SplashScreen`, `void _openOnboarding(`, `void _leaveWizard()`, `Widget _toolsRow()`.
   ИМПОРТЫ: theme, screen_flash, viewer3d, update_checker, onboarding, auto_demo, guide_layer, measure_history, price_editor.
 
-### ⏳ Заготовки (заполнить на этапе 3 и далее)
-- onboarding.dart — 🧭 NAV · 2474 стр.
-- work_tree.dart — 🧭 NAV · 1037 стр.
-- measure_sheet.dart — 📐 MEASURE · 1520 стр.
+- **onboarding.dart** — 🧭 NAV · 🟡 · 2474 стр.
+  НАЗНАЧЕНИЕ: МАСТЕР ЗАМЕРА, 6 шагов: 0 клиент → 1 дерево → 2 размеры → 3 визуальный замер → 4 смета → 5 замерный лист.
+  КЛАССЫ: `OnboardingScreen`, `_OnboardingScreenState`, `_PremiumField`, `_GoldButton`, `_GhostButton`, `_RoundButton`, `_ShinePainter`, `_PremiumBg`, `_BgPainter`, `_OptChip`, `_MirrorBtn`, `_SashCountChip`, `_SectionWidthRow`, `_StepBtn`, `_DimDialog`, `_HingeSheet`.
+  КЛЮЧЕВЫЕ: `_step`, `_titles`, `_header()`, `_cardClient()`, `_treeStep()`, `_sizesStep()`, `_visualStep()`/`_visualStepOld()`, `_estimateStep()`, `_sheetStep()`, `_confirmTree()`, `_goBack()`, `_openHistory()`, `_glassUp()`/`_glassDown()`, `_bumpSection()`, `_sashControls()`, `_hingeBox()`, `_balconyControls()`, `_pickedBar()`.
+  ИСКАТЬ ЗДЕСЬ: шаги мастера, ввод клиента (имя/тел/адрес), размеры, свайпы стеклопакета, створки, петли, балконный блок, переходы «ДАЛЕЕ»/«НАЗАД».
+  ЯКОРЯ: `class OnboardingScreen`, `int _step = 0;`, `Widget _cardClient()`, `Widget _treeStep()`, `Widget _sizesStep()`, `Widget _visualStepOld()`, `Widget _estimateStep()`, `Widget _sheetStep()`, `void _confirmTree()`, `void _goBack()`.
+  ИМПОРТЫ: theme, screen_flash, measure_history, measure_sizes, measure_sheet, order_number, price_estimate, window_visual, work_tree, guide_layer.
+
+- **work_tree.dart** — 🧭 NAV · 🟢 · 1037 стр.
+  НАЗНАЧЕНИЕ: дерево видов работ (4 ветки: ЗАМЕР, МОНТАЖ, РЕМОНТ, РЕКЛАМАЦИИ) + марки и серии профиля.
+  КЛАССЫ: `WorkNode`, `WorkTreeView`, `_WorkTreeViewState`, `_PressCard`, `_EdgePainter`.
+  КЛЮЧЕВЫЕ: `_select()`, `_kids()`, `_level()`, `_columns()`, `_profileMm()`, `_autoScroll()`, `_runAuto()`, `_card()`, `_appear()`.
+  ДАННЫЕ (const): `workTree`, `glassTypes`, `finishingTypes`, `houseTypes`, `brandNames`, `rehauSeries`, `vekaSeries`, `kbeSeries`, `salamanderSeries`, `novotexSeries`.
+  ИСКАТЬ ЗДЕСЬ: пункты дерева, марки профиля, серии, фильтр ПРОФИЛЬ 60/70, мультивыбор комплектации.
+  ЯКОРЯ: `class WorkNode`, `const List<WorkNode> finishingTypes`, `const List<String> brandNames`, `class WorkTreeView`, `void _select(`, `int _profileMm()`.
+  ИМПОРТЫ: theme, screen_flash.
+
+- **measure_sheet.dart** — 📐 MEASURE · 🟡 · 1520 стр.
+  НАЗНАЧЕНИЕ: ЗАМЕРНЫЙ ЛИСТ — спецификация изделия, чертёж, фото, отправка (PDF / мессенджеры / сервер).
+  КЛАССЫ: `MeasureSheetView`, `_MeasureSheetViewState`, `_SheetGold`, `_SheetGhost`.
+  КЛЮЧЕВЫЕ: `_widthMm`/`_heightMm` (габариты), `_balcony`, `_winW`/`_doorW`, `_glassLine`, `_recipientSheet()`, `_recipientTile()`, `_head()`, `_orderChip()`, `_drawingBlock()`, `_block()`, `_sizesBlock()`, `_sizeItem()`, `_sheetButton()`, `_pdfRow()`, `_sendRow()`, `_snack()`.
+  ИСКАТЬ ЗДЕСЬ: текст листа, строки спецификации, кнопки отправки, выбор адресата, фото, PDF.
+  ЯКОРЯ: `class MeasureSheetView`, `String get _glassLine`, `int get _widthMm`, `bool get _balcony`, `Widget _recipientSheet()`, `Widget _sendRow()`, `Widget _pdfRow()`.
+  ИМПОРТЫ: theme, screen_flash, measure_media, price_estimate, price_settings, sheet_recipient, sheet_visual, window_visual.
+
+- **price_estimate.dart** — 💰 PRICE · 🟢 · 797 стр.
+  НАЗНАЧЕНИЕ: ПРАЙС + расчёт сметы (площадь м², погонные м.п., обработка).
+  КЛАССЫ: `PriceBook`, `PriceBookData`, `EstimateLine`, `Estimate`, `EstimateView`, `_EsGold`, `_EsGhost`.
+  КЛЮЧЕВЫЕ: `kCurrency`, `glassPerM2()`, `seriesMm()`, `Estimate.areaM2`/`total`, `_head()`, `_card()`, `_line()`.
+  ИСКАТЬ ЗДЕСЬ: цены, надбавки (стеклопакет, профиль, марка), расчёт сметы, экран сметы.
+  ЯКОРЯ: `const String kCurrency`, `class PriceBook`, `class PriceBookData`, `class Estimate`, `class EstimateView`, `double glassPerM2(`, `int seriesMm(`.
+  ИМПОРТЫ: theme, screen_flash.
+
+- **window_visual.dart** — 🎨 UI · 🟢 · 1988 стр.
+  НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения.
+  КЛАССЫ: `WindowVisual`, `_WindowVisualState`, `_SashChip`, `_GlassChip`, `_Geo`, `_GostPainter`, `_BalconyGeo`, `_BalconyPainter`.
+  КЛЮЧЕВЫЕ: `_tap()`, `_glassPanel()`, `_sandwichPanel()`, `_openingMark()`, `_hardware()`, `_otkos()`, `_sill()`, `_drip()`, `_dimH()`/`_dimV()`, `_door()`, `_handle()`, `_plankStrip()`, `_windowCells()`.
+  ИСКАТЬ ЗДЕСЬ: рисование окна, створки, стеклопакеты, размерные линии, откосы/подоконник/отлив, балконный блок, дверь.
+  ЯКОРЯ: `class WindowVisual`, `class _GostPainter`, `class _BalconyPainter`, `void _openingMark(`, `void _dimH(`, `void _door(`.
+  ИМПОРТЫ: theme, work_tree.
+
+### ⏳ Заготовки (заполнить по мере надобности)
 - measure_sizes.dart — 📐 MEASURE · 762 стр.
 - measure_media.dart — 📸 MEDIA · 795 стр.
 - measure_history.dart — 💾 STORE · 804 стр.
-- price_estimate.dart — 💰 PRICE · 797 стр.
 - price_editor.dart — 💰 PRICE · 470 стр.
 - price_settings.dart — 💰 PRICE · 67 стр.
 - viewer3d.dart — 🧊 3D · 740 стр.
-- window_visual.dart — 🎨 UI · 1988 стр.
 - sheet_visual.dart — 🎨 UI · 480 стр.
 - sheet_recipient.dart — 📤 SHARE · 80 стр.
 - theme.dart — 🔧 UTIL · 358 стр.
