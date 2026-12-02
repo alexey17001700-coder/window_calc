@@ -235,8 +235,17 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
 | Ключ | Где | Что |
 |---|---|---|
 | `theme_mode` | main.dart:44,58 | тема (dark/light/system) |
-| `update_skipped_version` | update_checker.dart | отложенная версия обновления |
-| *остальные — уточнить (этап 2)* | | |
+| `update_skipped_version` | update_checker.dart:68 | отложенная версия обновления |
+| `window_calc_intro_seen` | auto_demo.dart:10 | флаг «обучение пройдено» |
+| `window_calc_history` | measure_history.dart:135 | история замеров (≤300) |
+| `window_calc_order_seq` | order_number.dart:10 | счётчик номеров заказов |
+| `window_calc_price_measurer` | price_settings.dart:36 | прайс замерщика |
+| `window_calc_price_client` | price_settings.dart:36 | прайс клиента |
+| `window_calc_price_installer` | price_settings.dart:36 | прайс монтажника |
+| `window_calc_photos_<key>` | measure_media.dart:66 | фото замера (≤12) |
+| `window_calc_sync_url` | measure_media.dart:695 | адрес синхронизации |
+| `window_calc_sync_token` | measure_media.dart:696 | токен синхронизации |
+| `window_calc_sync_queue` | measure_media.dart:697 | очередь синхронизации |
 
 ---
 
