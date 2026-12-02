@@ -1055,6 +1055,22 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           kSashModeNames[m.clamp(0, kSashModeNames.length - 1)],
       ],
       total: est.total.round(),
+      glassCam: _glassCam,
+      glassThk: _glassThkSafe,
+      sashIdx: List<int>.from(modes),
+      sashManual: _sashManual,
+      secW: List<double>.from(_secW),
+      hinges: List<int>.from(_hinges),
+      doorHinges: _doorHinges,
+      doorMode: _doorMode,
+      doorOnLeft: _doorOnLeft,
+      doorKind: _doorKind,
+      winParts: _winParts,
+      winCellModes: List<int>.from(_winCellModes),
+      winSecW: List<double>.from(_winSecW),
+      visSizes: Map<String, int>.from(_visSizes),
+      orderNo: _orderNo,
+      duplicateOf: widget.draft?.id ?? '',
     ));
   }
 
