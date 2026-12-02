@@ -153,6 +153,22 @@ class MeasureRecord {
         'heightMm': heightMm,
         'sashModes': sashModes,
         'total': total,
+        'glassCam': glassCam,
+        'glassThk': glassThk,
+        'sashIdx': sashIdx,
+        'sashManual': sashManual,
+        'secW': secW,
+        'hinges': hinges,
+        'doorHinges': doorHinges,
+        'doorMode': doorMode,
+        'doorOnLeft': doorOnLeft,
+        'doorKind': doorKind,
+        'winParts': winParts,
+        'winCellModes': winCellModes,
+        'winSecW': winSecW,
+        'visSizes': visSizes,
+        'orderNo': orderNo,
+        'duplicateOf': duplicateOf,
       };
 
   factory MeasureRecord.fromJson(Map<String, dynamic> j) {
