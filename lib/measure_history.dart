@@ -198,6 +198,33 @@ class MeasureRecord {
       sashModes:
           ((j['sashModes'] as List?) ?? const []).map((e) => '$e').toList(),
       total: (j['total'] as num?)?.toInt() ?? 0,
+      glassCam: (j['glassCam'] as num?)?.toInt() ?? 1,
+      glassThk: (j['glassThk'] as num?)?.toInt() ?? 32,
+      sashIdx: ((j['sashIdx'] as List?) ?? const [])
+          .map((e) => (e as num?)?.toInt() ?? 0)
+          .toList(),
+      sashManual: (j['sashManual'] as num?)?.toInt() ?? 0,
+      secW: ((j['secW'] as List?) ?? const [])
+          .map((e) => (e as num?)?.toDouble() ?? 0)
+          .toList(),
+      hinges: ((j['hinges'] as List?) ?? const [])
+          .map((e) => (e as num?)?.toInt() ?? 0)
+          .toList(),
+      doorHinges: (j['doorHinges'] as num?)?.toInt() ?? 2,
+      doorMode: (j['doorMode'] as num?)?.toInt() ?? 2,
+      doorOnLeft: (j['doorOnLeft'] as bool?) ?? false,
+      doorKind: (j['doorKind'] as num?)?.toInt() ?? 1,
+      winParts: (j['winParts'] as num?)?.toInt() ?? 1,
+      winCellModes: ((j['winCellModes'] as List?) ?? const [0])
+          .map((e) => (e as num?)?.toInt() ?? 0)
+          .toList(),
+      winSecW: ((j['winSecW'] as List?) ?? const [])
+          .map((e) => (e as num?)?.toDouble() ?? 0)
+          .toList(),
+      visSizes: ((j['visSizes'] as Map?) ?? const {})
+          .map((k, v) => MapEntry('$k', (v as num?)?.toInt() ?? 0)),
+      orderNo: (j['orderNo'] ?? '').toString(),
+      duplicateOf: (j['duplicateOf'] ?? '').toString(),
     );
   }
 }
