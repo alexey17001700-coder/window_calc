@@ -325,3 +325,4 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
 | Этап 1 | Скелет, поток, словарь, обратный индекс, карта экранов, карточка main.dart |
 | Этап 2 | Модели данных, карта импортов, ключи хранилища, уточнены «сетка» и «адресат» |
 | Этап 3 | Карточки 5 главных файлов: onboarding, work_tree, measure_sheet, price_estimate, window_visual |
+| Этап 4 | Карточки 8 служебных: auto_demo, order_number, price_settings, sheet_recipient, screen_flash, guide_layer, update_checker, theme |
