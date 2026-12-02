@@ -38,6 +38,22 @@ class MeasureRecord {
     this.heightMm = 0,
     this.sashModes = const [],
     this.total = 0,
+    this.glassCam = 1,
+    this.glassThk = 32,
+    this.sashIdx = const [],
+    this.sashManual = 0,
+    this.secW = const [],
+    this.hinges = const [],
+    this.doorHinges = 2,
+    this.doorMode = 2,
+    this.doorOnLeft = false,
+    this.doorKind = 1,
+    this.winParts = 1,
+    this.winCellModes = const [0],
+    this.winSecW = const [],
+    this.visSizes = const {},
+    this.orderNo = '',
+    this.duplicateOf = '',
   });
 
   final String id;
@@ -55,6 +71,46 @@ class MeasureRecord {
   final int heightMm;
   final List<String> sashModes;
   final int total;
+
+  /// ── ПОЛНЫЙ ЗАМЕР (чтобы открыть запись в мастере и поправить) ──
+  /// Камерность стеклопакета: 0 — 1-КАМ, 1 — 2-КАМ.
+  final int glassCam;
+
+  /// Толщина стеклопакета, ММ (24 / 32 / 40).
+  final int glassThk;
+
+  /// Обозначения створок по индексам kSashModeNames (для мастера).
+  final List<int> sashIdx;
+
+  /// Ручное число створок (0 — по типу изделия).
+  final int sashManual;
+
+  /// Доли ширины секций (пусто — поровну).
+  final List<double> secW;
+
+  /// Число петель на каждой створке.
+  final List<int> hinges;
+
+  /// Петли простой двери ПВХ (2..4) и режим открывания.
+  final int doorHinges;
+  final int doorMode;
+
+  /// Балконный блок: зеркало, вид двери, части окна.
+  final bool doorOnLeft;
+  final int doorKind;
+  final int winParts;
+  final List<int> winCellModes;
+  final List<double> winSecW;
+
+  /// Размеры с чертежа (тап по цифре): ШИРИНА, ВЫСОТА и т.п.
+  final Map<String, int> visSizes;
+
+  /// Номер заказа этого замера («ЗК-0001»).
+  final String orderNo;
+
+  /// id оригинала, если это КОПИЯ (дубль) сохранённого замера.
+  /// Пусто — обычный замер.
+  final String duplicateOf;
 
   String get clientLabel => name.trim().isEmpty ? 'БЕЗ ИМЕНИ' : name.trim();
 
