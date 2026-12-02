@@ -31,8 +31,13 @@ class OnboardingScreen extends StatefulWidget {
     required this.onFinish,
     this.onBack,
     this.auto = false,
+    this.draft,
   });
   final VoidCallback onFinish;
+
+  /// СОХРАНЁННЫЙ ЗАМЕР: если задан — мастер открывается с его данными,
+  /// а правки сохраняются как ДУБЛЬ (оригинал не трогаем).
+  final MeasureRecord? draft;
 
   /// Возврат на главный экран (заставка с проверкой обновлений).
   final VoidCallback? onBack;
