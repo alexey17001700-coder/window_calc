@@ -141,7 +141,59 @@
 
 ---
 
-## §7. КАРТОЧКИ ФАЙЛОВ
+## §7. МОДЕЛИ ДАННЫХ (что летит между файлами)
+
+| Модель | Файл | Поля | Формат |
+|---|---|---|---|
+| `MeasureRecord` | measure_history.dart:24 | id, createdAt, name, phone, addr, flat, floor, path[], multi[], sizes{}, glass, widthMm, heightMm, sashModes[], total | toJson/fromJson |
+| `ClientEntry` | measure_history.dart:183 | name, phone, orders, last, sum | — |
+| `ClientBook` | measure_history.dart:201 | `build(records)` → клиенты | — |
+| `SizeSpec` | measure_sizes.dart:15 | label, hint, minMm, maxMm | const |
+| `PriceBook` | price_estimate.dart:18 | константы цен (₽/м², ₽/м.п.) | const |
+| `PriceBookData` | price_estimate.dart:83 | прайс адресата (18 полей) | toJson/fromJson |
+| `EstimateLine` | price_estimate.dart:189 | title, qty, unit, price, `sum` | — |
+| `Estimate` | price_estimate.dart:209 | widthMm, heightMm, lines[], `areaM2`, `total` | — |
+| `WorkNode` | work_tree.dart:21 | icon, title, children[], mm | const-дерево |
+| `MeasurePhoto` | measure_media.dart:24 | path, takenAt, label | toJson/fromJson |
+| `PriceOwner` (enum) | price_settings.dart:18 | measurer, client, installer | — |
+| `SheetRecipient` (enum) | sheet_recipient.dart | measurer, client, factory, installer + флаги блоков | — |
+| `UpdateResult` | update_checker.dart:11 | currentVersion, latestVersion, hasUpdate, error | — |
+| `OrderNumber` | order_number.dart:9 | `next()`, `current()`, `format()` | prefs |
+
+**Ключевая связка:** `MeasureRecord.sizes` = `{пункт: {поле: мм}}` — из листа замера в историю и смету.
+
+---
+
+## §8. КАРТА ИМПОРТОВ (кто кого вызывает)
+
+```
+main.dart ──► theme, screen_flash, viewer3d, update_checker,
+              onboarding, auto_demo, guide_layer, measure_history, price_editor
+onboarding.dart ──► theme, screen_flash, measure_history, measure_sizes,
+              measure_sheet, order_number, price_estimate, window_visual,
+              work_tree, guide_layer
+measure_sheet.dart ──► theme, screen_flash, measure_media, price_estimate,
+              price_settings, sheet_recipient, sheet_visual, window_visual
+measure_history.dart ──► price_estimate, theme, screen_flash
+price_editor.dart ──► price_estimate, price_settings, theme
+price_settings.dart ──► price_estimate
+window_visual.dart ──► theme, work_tree
+measure_sizes.dart ──► theme, screen_flash
+measure_media.dart ──► theme, screen_flash
+work_tree.dart ──► theme, screen_flash
+price_estimate.dart ──► theme, screen_flash
+screen_flash.dart ──► theme
+guide_layer.dart ──► theme
+viewer3d / sheet_visual / theme ──► только flutter
+auto_demo / order_number ──► shared_preferences
+update_checker ──► dio, http, open_filex, package_info_plus, path_provider, prefs
+```
+
+**Хвосты:** меняю `theme.dart` → задеваю ВСЕ. Меняю `work_tree.dart` → задеваю `window_visual` + `onboarding`.
+
+---
+
+## §9. КАРТОЧКИ ФАЙЛОВ
 
 > Заполняются по этапам. Формат:
 > `НАЗНАЧЕНИЕ · КЛАССЫ · КЛЮЧЕВЫЕ ФУНКЦИИ · ИСКАТЬ ЗДЕСЬ · ЯКОРЯ · ИМПОРТЫ`
