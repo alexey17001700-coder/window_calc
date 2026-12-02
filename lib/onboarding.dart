@@ -178,7 +178,41 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         vsync: this, duration: const Duration(milliseconds: 7000))
       ..repeat();
     _shineT = CurvedAnimation(parent: _shine, curve: Curves.easeInOutSine);
+    if (widget.draft != null) _loadDraft();
     if (widget.auto) _runAuto();
+  }
+
+  /// ОТКРЫТЬ СОХРАНЁННЫЙ ЗАМЕР: заполняем мастер его данными.
+  /// Ничего не выдумываем — показываем ровно то, что было выбрано.
+  void _loadDraft() {
+    final d = widget.draft!;
+    _name.text = d.name;
+    _phone.text = d.phone;
+    _addr.text = d.addr;
+    _flat.text = d.flat;
+    _floor.text = d.floor;
+    _picked = List<String>.from(d.path);
+    _multi = List<String>.from(d.multi);
+    _sizes = {
+      for (final e in d.sizes.entries) e.key: Map<String, int>.from(e.value),
+    };
+    _visSizes = Map<String, int>.from(d.visSizes);
+    _glassCam = d.glassCam;
+    _glassThk = d.glassThk;
+    _sashModes = List<int>.from(d.sashIdx);
+    _sashManual = d.sashManual;
+    _secW = List<double>.from(d.secW);
+    _hinges = List<int>.from(d.hinges);
+    _doorHinges = d.doorHinges;
+    _doorMode = d.doorMode;
+    _doorOnLeft = d.doorOnLeft;
+    _doorKind = d.doorKind;
+    _winParts = d.winParts;
+    _winCellModes = List<int>.from(d.winCellModes);
+    _winSecW = List<double>.from(d.winSecW);
+    _orderNo = d.orderNo;
+    // Сразу показываем ЗАМЕРНЫЙ ЛИСТ — весь замер как он был.
+    _step = 5;
   }
 
   /// АВТО-РЕЖИМ (обучение): мастер проходит САМ, шаг за шагом.
