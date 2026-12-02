@@ -13,6 +13,16 @@
 
 ---
 
+## 3.4.137+202 — сохранённый замер открывается целиком и дублируется
+`lib/measure_history.dart`: `MeasureRecord` → +17 полей (glassCam, glassThk, sashIdx, sashManual, secW, hinges, doorHinges, doorMode, doorOnLeft, doorKind, winParts, winCellModes, winSecW, visSizes, orderNo, duplicateOf) — раньше хранилось только 15 полей, лист не восстанавливался
+`lib/measure_history.dart`: `toJson()` / `fromJson()` → +17 полей с дефолтами (старые записи не ломаются)
+`lib/measure_history.dart`: `HistoryView` → +`onOpen`; в раскрытой карточке +кнопка «📄 ОТКРЫТЬ ЗАМЕР» и блок «ДУБЛЬ», если запись — копия
+`lib/onboarding.dart`: `OnboardingScreen` → +параметр `draft`; `_loadDraft()` заполняет мастер из записи и открывает шаг 5 (ЗАМЕРНЫЙ ЛИСТ)
+`lib/onboarding.dart`: `_saveRecord()` → пишет 17 новых полей + `duplicateOf: widget.draft?.id`
+`lib/onboarding.dart`: +`_openHistory()` / `_openDraft()` — открытие записи в новом мастере
+`lib/main.dart`: `_openArchive()` → передаёт `onOpen: _openDraft`; +`_openDraft()`
+`pubspec.yaml`: 3.4.136+201 → 3.4.137+202
+
 ## 3.4.136+201 — диалог обновления возвращён: один раз на версию
 `lib/main.dart`: `_boot()` → восстановлен показ диалога, но только если версия не отложена (`UpdateChecker.isSkipped`)
 `lib/update_checker.dart`: +`isSkipped()` / `markSkipped()`, ключ `update_skipped_version` в shared_preferences
