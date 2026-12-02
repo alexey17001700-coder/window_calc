@@ -808,7 +808,27 @@ class _SplashScreenState extends State<SplashScreen>
     _flashKey.currentState?.fire();
     final nav = appNavigatorKey.currentState;
     if (nav == null) return;
-    nav.push(MaterialPageRoute(builder: (_) => const HistoryView()));
+    nav.push(MaterialPageRoute(builder: (_) => HistoryView(onOpen: _openDraft)));
+  }
+
+  /// Открыть сохранённый замер в мастере. Правки сохраняются как ДУБЛЬ —
+  /// оригинальная запись остаётся нетронутой.
+  Future<void> _openDraft(MeasureRecord r) async {
+    final nav = appNavigatorKey.currentState;
+    if (nav == null) return;
+    await nav.push(
+      PageRouteBuilder(
+        transitionDuration: const Duration(milliseconds: 420),
+        pageBuilder: (_, a, __) => FadeTransition(
+          opacity: a,
+          child: OnboardingScreen(
+            draft: r,
+            onBack: _leaveWizard,
+            onFinish: _leaveWizard,
+          ),
+        ),
+      ),
+    );
   }
 
   /// Настройки прайса — без промежуточной панели.
