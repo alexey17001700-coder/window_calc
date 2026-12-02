@@ -249,7 +249,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
 
 ---
 
-## §9. ИСТОРИЯ КАРТЫ
+## §11. ИСТОРИЯ КАРТЫ
 
 | Дата/этап | Что сделано |
 |---|---|
