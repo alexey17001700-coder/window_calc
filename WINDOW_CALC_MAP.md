@@ -207,7 +207,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class SplashScreen`, `void _openOnboarding(`, `void _leaveWizard()`, `Widget _toolsRow()`.
   ИМПОРТЫ: theme, screen_flash, viewer3d, update_checker, onboarding, auto_demo, guide_layer, measure_history, price_editor.
 
-### ⏳ Заготовки (заполнить на этапах 3–10)
+### ⏳ Заготовки (заполнить на этапе 3 и далее)
 - onboarding.dart — 🧭 NAV · 2474 стр.
 - work_tree.dart — 🧭 NAV · 1037 стр.
 - measure_sheet.dart — 📐 MEASURE · 1520 стр.
