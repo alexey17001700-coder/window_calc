@@ -289,13 +289,60 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   КЛАССЫ: `AppColors`, `AppTheme`, `AppUi`.
   КЛЮЧЕВЫЕ: `AppTheme.light()`, `dark()`, `AppUi.sectionTitle()`, `darkPanel()`, `label()`. ЦВЕТА: navy900..500, gold/goldLight/goldDark, bronze, paper, ink, success/danger/info. ЯКОРЯ: `class AppColors`, `class AppTheme`, `static ThemeData light()`, `class AppUi`. ИМПОРТЫ: — (лист).
 
+### ✅ Заполнено — замеры, медиа, история (3 файла)
+- **measure_sizes.dart** — 📐 MEASURE · 🟢 · 762 стр.
+  НАЗНАЧЕНИЕ: экран ввода РАЗМЕРОВ — по одному окну на КАЖДЫЙ пункт комплектации; единица ММ/СМ выбирается ЯВНО (не угадывается).
+  КЛАССЫ: `SizeSpec`, `MeasureSizesView`, `_MeasureSizesViewState`, `_SizeField`, `_SizeFieldState`, `_SizeGold`, `_SizeGoldState`, `_SizeGhost`, `_SizeGhostState`.
+  КЛЮЧЕВЫЕ: `mmFrom()`, `parseToMm()`, `detectedUnit()`, `sizeError()`, `_toggleUnit()`, `_collect()`, `_next()`, `_back()`.
+  ДАННЫЕ: `const Map<String,List<SizeSpec>> sizeSpecs` (ПРОСТО ОКНО, С ОТЛИВОМ, С ПОДОКОННИКОМ, С ОТКОСАМИ, АБРИС, ПСУЛ, ОТМАЗКА, ОТМАЗКА С ДВУХ СТОРОН); `kUnitMm='ММ'`, `kUnitCm='СМ'`.
+  ИСКАТЬ ЗДЕСЬ: поля размеров по пунктам, разбор ММ/СМ, проверка допуска (min/max), экран размеров.
+  ЯКОРЯ: `class SizeSpec`, `const Map<String, List<SizeSpec>> sizeSpecs`, `int? mmFrom(`, `String? sizeError(`, `class MeasureSizesView`, `void _next()`, `void _collect(`.
+  ИМПОРТЫ: theme, screen_flash.
+
+- **measure_media.dart** — 📸 MEDIA · 🟢 · 795 стр.
+  НАЗНАЧЕНИЕ: фото проёма + сборка A4-листа в HTML (печать→PDF) + отправка на сервер ОЧЕРЕДЬЮ (не теряет замер без сети).
+  КЛАССЫ: `MeasurePhoto`, `PhotoStore`, `MeasureMediaPanel`, `_MeasureMediaPanelState`, `SheetExport`, `MeasureSync`.
+  КЛЮЧЕВЫЕ: `PhotoStore.load/add/remove/clear/asBase64` (maxPhotos=12, ключ `window_calc_photos_`); `SheetExport.html/save/share/copyPath`; `MeasureSync.url/token/pending/enqueue/push/flush` (ключи `window_calc_sync_url/token/queue`).
+  ИСКАТЬ ЗДЕСЬ: фото проёма, копирование снимков, HTML-лист, PDF, отправка на сервер, очередь синхронизации.
+  ЯКОРЯ: `class MeasurePhoto`, `class PhotoStore`, `class MeasureMediaPanel`, `class SheetExport`, `class MeasureSync`, `static String html(`, `static Future<int> flush()`.
+  ИМПОРТЫ: image_picker, path_provider, share_plus, shared_preferences, theme, screen_flash.
+
+- **measure_history.dart** — 💾 STORE · 🟢 · 804 стр.
+  НАЗНАЧЕНИЕ: история замеров + база клиентов (локально, ключ `window_calc_history`).
+  КЛАССЫ: `MeasureRecord`, `MeasureHistory`, `ClientEntry`, `ClientBook`, `HistoryView`, `_HistoryViewState`.
+  КЛЮЧЕВЫЕ: `MeasureHistory.load/add/remove/clear` (maxRecords=300); `ClientBook.build()`; `MeasureRecord.toJson/fromJson`, `clientLabel/sizeLabel/addressLabel/titleLabel/dateLabel`; `stamp()`.
+  ДАННЫЕ: `MeasureRecord` — id, createdAt, name, phone, addr, flat, floor, path, multi, sizes (`{пункт:{поле:мм}}`), glass, widthMm, heightMm, sashModes, total.
+  ИСКАТЬ ЗДЕСЬ: сохранение замера, список истории, база клиентов, поиск по адресу/имени.
+  ЯКОРЯ: `class MeasureRecord`, `class MeasureHistory`, `class ClientBook`, `class HistoryView`, `static Future<List<MeasureRecord>> add(`, `static List<ClientEntry> build(`.
+  ИМПОРТЫ: price_estimate, theme, screen_flash, shared_preferences.
+
+### ✅ Заполнено — цены, 3D, визуал листа (3 файла)
+- **price_editor.dart** — 💰 PRICE · 🟢 · 470 стр.
+  НАЗНАЧЕНИЕ: экран НАСТРОЙКИ ПРАЙСА — 3 вкладки по адресатам (себе/клиент/монтажник); завод цен не видит.
+  КЛАССЫ: `PriceEditorScreen`, `_Field`, `_Group`, `_PriceForm`, `_PriceFormState`.
+  КЛЮЧЕВЫЕ: `_groupsFor()` (все поля прайса), `_fill()`, `_snack()`.
+  ИСКАТЬ ЗДЕСЬ: ввод цен, разделы прайса (изделие ₽/м², стеклопакет, профиль, комплектация ₽/м.п., монтаж/доставка), сохранение прайса.
+  ЯКОРЯ: `class PriceEditorScreen`, `List<_Group> _groupsFor()`, `class _PriceForm`, `void _fill(`.
+  ИМПОРТЫ: price_estimate, price_settings, theme.
+
+- **viewer3d.dart** — 🧊 3D · 🟢 · 740 стр.
+  НАЗНАЧЕНИЕ: программный 3D-рендерер окна (без WebView/WebGL) — чистая математика + CustomPainter, офлайн.
+  КЛАССЫ: `_V3` (вектор), `_Prim`, `_Place`, `_Draw`, `_ScenePainter` (CustomPainter), `Viewer3D`, `_Viewer3DState`.
+  КЛЮЧЕВЫЕ: `_box()`, `_prism()`, `_cone()`, `_buildWindow()`, `_scalePrims()`, `_buildTools()`, `_rotX/_rotY/_rotZ`.
+  ИСКАТЬ ЗДЕСЬ: 3D-сцена, окно из ПВХ, стеклопакеты, ручка/петли, инструменты на орбитах, сортировка по глубине.
+  ЯКОРЯ: `class _V3`, `class _ScenePainter`, `class Viewer3D`, `void _buildWindow(`, `void _buildTools(`.
+  ИМПОРТЫ: dart:math, flutter/material.
+
+- **sheet_visual.dart** — 🎨 UI · 🟢 · 480 стр.
+  НАЗНАЧЕНИЕ: ЧЕРТЁЖ изделия в SVG для A4-листа (PDF) — ГОСТ-стиль, вектор (линии тонкие на любом масштабе).
+  КЛАССЫ: `SheetVisual` (все методы `static`).
+  КЛЮЧЕВЫЕ: `svg()`, `balconySvg()`, `_norm()`, `_glassRect()`, `_sandwichRect()`, `_corner()`, `_chip()`, `_chipRight()`, `_dimH()/_dimV()`, `_extV()/_extH()`, `_arrow()/_arrowV()`.
+  ИСКАТЬ ЗДЕСЬ: SVG-чертёж, стена/проём/рама, створки Г/П/ПО/О, размерные линии, балконный блок.
+  ЯКОРЯ: `class SheetVisual`, `static String svg(`, `static String balconySvg(`, `static void _dimH(`.
+  ИМПОРТЫ: dart:math.
+
 ### ⏳ Заготовки (заполнить по мере надобности)
-- measure_sizes.dart — 📐 MEASURE · 762 стр.
-- measure_media.dart — 📸 MEDIA · 795 стр.
-- measure_history.dart — 💾 STORE · 804 стр.
-- price_editor.dart — 💰 PRICE · 470 стр.
-- viewer3d.dart — 🧊 3D · 740 стр.
-- sheet_visual.dart — 🎨 UI · 480 стр.
+— (все 20 файлов lib/ задокументированы)
 
 ---
 
