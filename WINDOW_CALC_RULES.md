@@ -88,6 +88,21 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 > Подтверждено словом Босса: «сборка прошла успешно». Сам прогон я не читал.
 > Предыдущая зелёная — 3.4.95+160 (планка 2 мм). Откат по умолчанию — на 3.4.96+161.
 
+### ✅ ПОДТВЕРЖДЕНО Боссом: автообновление с нашего сервера (Vivo) работает
+- ФАКТ: «всё сработало, приложение обновилось» (слово Босса, 3.4.145+210).
+- ЦЕПОЧКА (рабочая): GitHub Actions → `curl POST /api/upload_apk` (Bearer-токен)
+  → `/root/apk/latest.apk` + `version.json` → Caddy :8443 → приложение читает
+  `/apk/version.json`, сравнивает версию, качает APK, ставит через `open_filex`.
+- ЗАВИСИМОСТЬ ОТ ПУБЛИЧНЫХ GITHUB RELEASES УБРАНА ПОЛНОСТЬЮ.
+- ФАЙЛЫ (без изменений кода в этой записи): `main.ts` (маршрут `/api/upload_apk`,
+  стр. 2377–2474), `.github/workflows/build.yml` (шаг «Upload to server (HTTP)»),
+  `lib/update_checker.dart` (HTTP на `/apk/version.json`).
+- СЕКРЕТ: `APK_UPLOAD_TOKEN` — в `/root/.env` (с `export`) И в GitHub Secrets
+  репо `window_calc`. В коде токена НЕТ (только `Deno.env.get`).
+- ИНФРА: Caddy раздаёт `/root/apk` (`handle_path /apk/*` + `file_server`),
+  проксирует `/api/*` на Deno. В `SERVER_DIAGNOSTICS.md` §7 токен добавлен.
+- ОТКАТ: ⬅ 3.4.145+210 (код Dart/сервера не менялся — только документация).
+
 ### 3.4.145+210 — поднята версия для пересборки (повторная проверка HTTP-загрузки APK)
 - ФАЙЛЫ: `pubspec.yaml` — 3.4.144+209 → 3.4.145+210. Кода не менял.
 - КАК: Босс вписал `APK_UPLOAD_TOKEN` в `/root/.env` (с `export`), перезапустил
