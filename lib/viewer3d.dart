@@ -674,6 +674,8 @@ class _ScenePainter extends CustomPainter {
             ..color = pr.color.withOpacity(pr.alpha * it.fog)
             ..strokeWidth = pr.stroke
             ..strokeCap = StrokeCap.round
+            ..maskFilter =
+                pr.blur > 0 ? MaskFilter.blur(BlurStyle.normal, pr.blur) : null
             ..blendMode = pr.glow ? BlendMode.plus : BlendMode.srcOver,
         );
         continue;
