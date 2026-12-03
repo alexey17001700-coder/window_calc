@@ -242,8 +242,7 @@ class UpdateChecker {
       // Даем установщику время открыться и закрываем текущее приложение
       await Future.delayed(const Duration(seconds: 1));
       if (Platform.isAndroid) {
-        SystemNavigator.pop(); // Закрывает текущую activity
-        // Если SystemNavigator.pop() не убивает процесс полностью, можно использовать exit(0);
+        exit(0); // Жесткое закрытие приложения
       }
 
       return 'Установщик открыт (${(size / 1024 / 1024).toStringAsFixed(1)} МБ)';
