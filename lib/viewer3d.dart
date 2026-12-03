@@ -597,7 +597,8 @@ class _ScenePainter extends CustomPainter {
   final double yaw;
   final double pitch;
   final List<_Prim> prims;
-  _ScenePainter(this.yaw, this.pitch, this.prims);
+  final double time;
+  _ScenePainter(this.yaw, this.pitch, this.prims, this.time);
 
   @override
   void paint(Canvas canvas, Size size) {
