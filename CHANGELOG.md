@@ -41,10 +41,7 @@
 `lib/onboarding.dart`: балконный блок → +`onWinCellTap`, крутит `_winCellModes[i]` по `kSashModeNames.length` (глухая → поворотная → ПО → откидная)
 `pubspec.yaml`: 3.4.138+203 → 3.4.139+204
 
-## 3.4.138+203 — убрана рамка стены вокруг изделия на чертеже
-`lib/window_visual.dart`: `paint()` обычного окна → `canvas.drawRect(g.wall, _line(_ink, 1.2))` удалён (рамка вокруг изделия пересекалась с выносными линиями размеров)
-`lib/window_visual.dart`: `paint()` балконного блока → `canvas.drawRect(g.wall, _line(_ink, 1.2))` удалён
-`pubspec.yaml`: 3.4.137+202 → 3.4.138+203
+
 
 
 
