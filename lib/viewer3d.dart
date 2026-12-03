@@ -584,6 +584,27 @@ Color _shade(Color c, double k) => Color.fromARGB(
       (c.blue * k).clamp(0, 255).round(),
     );
 
+/// Рисует текстовую подпись с заданной прозрачностью (для «бегающих»
+/// размеров окна). Использует TextPainter — как и требовалось.
+void _drawLabel(
+    Canvas canvas, Offset pos, String text, double opacity, Color color) {
+  final op = opacity.clamp(0.0, 1.0);
+  final tp = TextPainter(
+    text: TextSpan(
+      text: text,
+      style: TextStyle(
+        color: color.withOpacity(op),
+        fontSize: 13,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.5,
+        shadows: [Shadow(color: color.withOpacity(op * 0.8), blurRadius: 8)],
+      ),
+    ),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  tp.paint(canvas, pos - Offset(tp.width / 2, tp.height / 2));
+}
+
 class _Draw {
   final List<Offset> pts;
   final _Prim pr;
