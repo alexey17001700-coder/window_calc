@@ -58,6 +58,7 @@ class _Prim {
   final double stroke;
   final bool glow;
   final bool glass;
+  final double blur;
   _Prim(
     this.pts,
     this.color, {
@@ -66,6 +67,7 @@ class _Prim {
     this.stroke = 1,
     this.glow = false,
     this.glass = false,
+    this.blur = 0,
   });
 }
 
