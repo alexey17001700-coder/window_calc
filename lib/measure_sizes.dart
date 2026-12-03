@@ -277,6 +277,257 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
     }
   }
 
+  // ═══ ГОЛОСОВОЙ ЗАМЕР: логика ═══════════════════════════════════
+
+  /// Микрофон: старт/стоп прослушивания.
+  Future<void> _onVoice() async {
+    flashScreen(flashOriginOf(context));
+    if (_listening) {
+      await _voice.stopListening();
+    } else {
+      setState(() {
+        _heard = '';
+        _voiceError = null;
+      });
+      await _voice.startListening();
+    }
+  }
+
+  /// Пришёл фрагмент распознавания — разбираем.
+  void _applyVoice(String text) {
+    final res = DimensionParser.parse(text);
+    if (res == null) return;
+    setState(() => _pending = res);
+    if (res is ParsedDimension) _insert(res);
+  }
+
+  /// Вставка значения в поле с анимацией подсветки.
+  void _insert(ParsedDimension d) {
+    final item = widget.items[_i];
+    final spec = _specFor(item, d.field);
+    if (spec == null) return;
+    final c = _ctrl(item, spec.label);
+    if (c.text == d.value.toString()) return; // уже такое — не дублируем
+    _undo.add(_UndoEntry(item, spec.label, c.text));
+    setState(() {
+      c.text = d.value.toString();
+      _pending = null;
+      _heard = '';
+      _justInserted = spec.label;
+    });
+    _pulseTimer?.cancel();
+    _pulseTimer = Timer(const Duration(milliseconds: 700), () {
+      if (mounted) setState(() => _justInserted = null);
+    });
+  }
+
+  /// Найти поле пункта по распознанному имени.
+  SizeSpec? _specFor(String item, DimField f) {
+    for (final s in _specs(item)) {
+      if (s.label.contains(f.label)) return s;
+    }
+    return null;
+  }
+
+  /// Отменить последнюю голосовую вставку.
+  void _undoLast() {
+    if (_undo.isEmpty) return;
+    final e = _undo.removeLast();
+    final c = _ctrl(e.item, e.field);
+    setState(() {
+      c.text = e.value;
+      _pending = null;
+    });
+  }
+
+  /// Показывать ли карточку распознавания.
+  bool _voiceVisible() =>
+      _listening ||
+      _heard.isNotEmpty ||
+      _pending != null ||
+      _voiceError != null;
+
+  /// Кнопка-микрофон в шапке карточки.
+  Widget _micButton() {
+    return GestureDetector(
+      onTap: _onVoice,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          gradient: _listening ? AppColors.goldGradient : null,
+          color: _listening ? null : AppColors.gold.withOpacity(0.14),
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: AppColors.gold.withOpacity(0.50)),
+        ),
+        child: Icon(
+          _listening ? Icons.stop_rounded : Icons.mic_rounded,
+          size: 20,
+          color: _listening ? AppColors.navy900 : AppColors.gold,
+        ),
+      ),
+    );
+  }
+
+  /// Карточка распознавания поверх UI.
+  Widget _voiceCard() {
+    final amb = _pending is ParseAmbiguity ? _pending as ParseAmbiguity : null;
+    final dim = _pending is ParsedDimension ? _pending as ParsedDimension : null;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF10233A), Color(0xFF0A1420)],
+        ),
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: AppColors.gold.withOpacity(0.45)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.50),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(
+                _listening ? Icons.graphic_eq_rounded : Icons.mic_none_rounded,
+                size: 16,
+                color: AppColors.gold,
+              ),
+              const SizedBox(width: 8),
+              Text(
+                _listening
+                    ? 'СЛУШАЮ…'
+                    : (_voiceError != null ? 'ОШИБКА' : 'РАСПОЗНАНО'),
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.3,
+                  color: AppColors.gold,
+                ),
+              ),
+            ],
+          ),
+          if (_heard.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              _heard,
+              style: const TextStyle(fontSize: 12, color: Colors.white70),
+            ),
+          ],
+          if (_voiceError != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              _voiceError!,
+              style: const TextStyle(fontSize: 11, color: Color(0xFFE06A6A)),
+            ),
+          ],
+          if (dim != null) ...[
+            const SizedBox(height: 8),
+            Text(
+              '${dim.field.label} = ${dim.value}',
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+              ),
+            ),
+          ],
+          if (amb != null) ...[
+            const SizedBox(height: 8),
+            const Text(
+              'УТОЧНИ ПОЛЕ:',
+              style: TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.2,
+                color: Color(0xFF7E93AC),
+              ),
+            ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final o in amb.options)
+                  GestureDetector(
+                    onTap: () {
+                      flashScreen(flashOriginOf(context));
+                      _insert(o);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: AppColors.gold.withOpacity(0.14),
+                        borderRadius: BorderRadius.circular(9),
+                        border:
+                            Border.all(color: AppColors.gold.withOpacity(0.50)),
+                      ),
+                      child: Text(
+                        '${o.field.label} ${o.value}',
+                        style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.gold,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ],
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              GestureDetector(
+                onTap: () {
+                  flashScreen(flashOriginOf(context));
+                  _undoLast();
+                },
+                child: const Text(
+                  'ОТМЕНИТЬ ПОСЛЕДНЕЕ',
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.1,
+                    color: Color(0xFF7E93AC),
+                  ),
+                ),
+              ),
+              const Spacer(),
+              GestureDetector(
+                onTap: () => setState(() {
+                  _pending = null;
+                  _heard = '';
+                  _voiceError = null;
+                }),
+                child: const Text(
+                  'СКРЫТЬ',
+                  style: TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.1,
+                    color: Color(0xFF7E93AC),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.items.isEmpty) {
