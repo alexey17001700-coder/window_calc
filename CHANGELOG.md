@@ -13,6 +13,10 @@
 
 ---
 
+## 3.4.149+214 — фикс «разборки» 3D-инструментов на запчасти в полёте
+`lib/viewer3d.dart`: `_box`/`_prism`/`_cone` — `pl.apply(v) + c` → `pl == null ? v + c : pl.apply(v + c)` (поворот применялся только к локальной вершине, смещение детали `c` не вращалось → детали разлетались)
+`pubspec.yaml`: 3.4.148+213 → 3.4.149+214
+
 ## 3.4.148+213 — жёсткое закрытие приложения при установке (exit(0))
 `lib/update_checker.dart`: блок после `OpenFilex.open` — `SystemNavigator.pop()` → `exit(0)` (Android); убран неиспользуемый импорт `package:flutter/services.dart`
 `pubspec.yaml`: 3.4.147+212 → 3.4.148+213
