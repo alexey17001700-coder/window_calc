@@ -32,7 +32,3 @@
 ## 3.4.148+213 — жёсткое закрытие приложения при установке (exit(0))
 `lib/update_checker.dart`: блок после `OpenFilex.open` — `SystemNavigator.pop()` → `exit(0)` (Android); убран неиспользуемый импорт `package:flutter/services.dart`
 `pubspec.yaml`: 3.4.147+212 → 3.4.148+213
-
-## 3.4.147+212 — приложение закрывается само при открытии установщика APK
-`lib/update_checker.dart`: +импорт `package:flutter/services.dart`; после `OpenFilex.open(savePath)` — задержка 1 сек и `SystemNavigator.pop()` (Android) — старое приложение больше не висит в фоне
-`pubspec.yaml`: 3.4.146+211 → 3.4.147+212
