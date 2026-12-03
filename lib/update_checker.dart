@@ -241,9 +241,7 @@ class UpdateChecker {
 
       // Даем установщику время открыться и закрываем текущее приложение
       await Future.delayed(const Duration(seconds: 1));
-      if (Platform.isAndroid) {
-        exit(0); // Жесткое закрытие приложения
-      }
+      await FlutterExitApp.exitApp(iosForceExit: true);
 
       return 'Установщик открыт (${(size / 1024 / 1024).toStringAsFixed(1)} МБ)';
     } catch (e) {
