@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.154+219 — фикс сборки: конфликт web (package_info_plus ↔ speech_to_text)
+`pubspec.yaml`: `package_info_plus: 5.0.1` → `^9.0.1` (5.0.1 требует `web <0.5.0`, а `speech_to_text 7.x` — `web ^1.0.0` → version solving failed); 3.4.153+218 → 3.4.154+219
+
 ## 3.4.153+218 — голосовой замер: распознавание речи + парсер размеров
 `pubspec.yaml`: +`speech_to_text: ^7.0.0` в `dependencies`; 3.4.152+217 → 3.4.153+218
 `lib/services/voice_input_service.dart`: НОВЫЙ — `VoiceInputService` (singleton), `init()` (RECORD_AUDIO), `startListening()`/`stopListening()`, стримы `speechFragments` (partialResults, ru_RU) и `voiceEvents` (`VoiceState` idle/listening/error)
