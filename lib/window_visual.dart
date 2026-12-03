@@ -1543,8 +1543,7 @@ class _BalconyPainter extends CustomPainter {
     canvas.drawRRect(sheet, Paint()..color = _paper);
     canvas.drawRRect(sheet, _line(const Color(0xFFC9D4E2), 1));
 
-    // ── СТЕНА (чистый контур, без штриховки) ──
-    canvas.drawRect(g.wall, _line(_ink, 1.2));
+    // ── СТЕНА: рамка вокруг изделия убрана (v3.4.138) ──
 
     // ── ПРОСТЕНОК ПОД ОКНОМ (стена, не стекло) ──
     canvas.drawRect(g.voidRect, _line(_ink, 1.1));
