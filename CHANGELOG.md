@@ -13,6 +13,11 @@
 
 ---
 
+## 3.4.140+205 — размеры больше не выходят за лист визуализации
+`lib/window_visual.dart`: `_geo()` → wall ширина `s.width - 62` → `s.width - 90`, высота `s.height - 70` → `s.height - 84` (правый размер стоял на `wall.right + 17` = `s.width - 1`, засечки ±4 и подпись уходили за край)
+`lib/window_visual.dart`: `_balconyGeo()` → те же поля (правый размер двери/окна и нижние размеры уходили за лист)
+`pubspec.yaml`: 3.4.139+204 → 3.4.140+205
+
 ## 3.4.139+204 — балконный блок: тап по окну меняет обозначение створки
 `lib/window_visual.dart`: конструктор `_BalconyVisual` → +параметр `onWinCellTap`; +поле `final ValueChanged<int>? onWinCellTap`
 `lib/window_visual.dart`: `onTapUp` балкона → тап по оконной части считает попадание через `_winCellHit` и вызывает `onWinCellTap(ci)` (раньше только `onWinTap` — смена стеклопакета)
