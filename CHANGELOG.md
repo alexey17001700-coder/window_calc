@@ -13,6 +13,14 @@
 
 ---
 
+## 3.4.141+206 — автообновление переведено на наш сервер (Vivo · Caddy)
+`lib/update_checker.dart`: перезаписан — GitHub API `api.github.com/repos/.../releases/latest` → `https://shtab-boss.duckdns.org:8443/apk/version.json`
+`lib/update_checker.dart`: `UpdateResult` → +поле `apkUrl`; `check()` разбирает JSON `{"version","url"}` (было: regex по `tag_name`)
+`lib/update_checker.dart`: `downloadAndInstall()` → качает по `url` из version.json, запасной `.../apk/latest.apk` (было: `browser_download_url` из Release)
+`lib/update_checker.dart`: `getReport()` → отчёт по нашему серверу; +константы `baseUrl` / `versionUrl` / `defaultApkUrl`
+`.github/workflows/build.yml`: шаги «Remove old release/tag» и «Create Release» (`softprops/action-gh-release`) удалены → +«Prepare upload (APK + version.json)» и «Upload to server (SCP)» (`appleboy/scp-action` → `/root/apk`)
+`pubspec.yaml`: 3.4.140+205 → 3.4.141+206
+
 ## 3.4.140+205 — размеры больше не выходят за лист визуализации
 `lib/window_visual.dart`: `_geo()` → wall ширина `s.width - 62` → `s.width - 90`, высота `s.height - 70` → `s.height - 84` (правый размер стоял на `wall.right + 17` = `s.width - 1`, засечки ±4 и подпись уходили за край)
 `lib/window_visual.dart`: `_balconyGeo()` → те же поля (правый размер двери/окна и нижние размеры уходили за лист)
