@@ -531,6 +531,50 @@ void _buildTools(List<_Prim> out, double t) {
   }
 }
 
+// ═══════════════════════════ ЛАЗЕРНЫЙ УРОВЕНЬ ═══════════════════════════
+
+/// Лазерный уровень — маленький 3D-кубик, летящий по ГОРИЗОНТАЛЬНОЙ орбите
+/// вокруг окна (в плоскости XZ, y = 0). От прибора к четырём углам окна
+/// идут полупрозрачные светящиеся лучи (MaskFilter.blur + BlendMode.plus).
+///
+/// Работает на том же времени `t`, что и вращение окна/инструментов, —
+/// никаких кнопок и кликов, всё автоматически.
+void _buildLaser(List<_Prim> out, double t) {
+  final a = t * 0.52; // фаза по горизонтальной орбите
+  final pos = _orbit(1.22, 0.0, 0.0, 0.0, a); // строго горизонтальный круг
+  final pl = _Place(pos, ry: a * 1.3, rz: 0.35);
+
+  const laserBody = Color(0xFF2B3038); // тёмный корпус прибора
+  const laserEye = Color(0xFF39FF88); // зелёный излучатель
+  const beamCol = Color(0xFF39FF88); // цвет лучей
+
+  // корпус прибора
+  _box(out, const _V3(0, 0, 0), const _V3(0.100, 0.086, 0.086), laserBody,
+      pl: pl);
+  // светящееся «окно» излучателя (смотрит к окну)
+  _box(out, const _V3(0, 0, -0.050), const _V3(0.052, 0.044, 0.014), laserEye,
+      pl: pl);
+  // ножки-опоры
+  for (final x in const [-0.032, 0.032]) {
+    _box(out, _V3(x, -0.056, 0), const _V3(0.016, 0.030, 0.016), laserBody,
+        pl: pl);
+  }
+
+  // ── ЛУЧИ к углам окна ────────────────────────────────────────────
+  final wx = _W * _winScale;
+  final wy = _H * _winScale;
+  final corners = <_V3>[
+    _V3(-wx, wy, 0),
+    _V3(wx, wy, 0),
+    _V3(wx, -wy, 0),
+    _V3(-wx, -wy, 0),
+  ];
+  for (final c in corners) {
+    out.add(_Prim([pos, c], beamCol,
+        alpha: 0.42, fill: false, stroke: 1.6, glow: true, blur: 5.0));
+  }
+}
+
 // ═══════════════════════════ ОТРИСОВКА ═══════════════════════════
 
 Color _shade(Color c, double k) => Color.fromARGB(
