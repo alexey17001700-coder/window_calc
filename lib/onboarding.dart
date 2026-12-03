@@ -914,6 +914,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   onGlassSwipeDown: _glassDown,
                   onWinTap: () => setState(
                       () => _glassCam = _glassCam == 0 ? 1 : 0),
+                  // ТАП ПО ЧАСТИ ОКНА балконного блока — смена обозначения
+                  // створки (глухая → поворотная → ПО → откидная), как у окна.
+                  onWinCellTap: (i) => setState(() {
+                    final m = List<int>.from(_winCellModes);
+                    while (m.length < _winParts.clamp(1, 2)) {
+                      m.add(0);
+                    }
+                    m[i] = (m[i] + 1) % kSashModeNames.length;
+                    _winCellModes = m;
+                  }),
                   onDoorTap: () => setState(
                       () => _doorKind = (_doorKind + 1) % _doorKindNames.length),
                   onDimTap: _askDim,
