@@ -238,6 +238,14 @@ class UpdateChecker {
       if (result.type != ResultType.done) {
         return 'Открыть установщик не удалось: ${result.message}';
       }
+
+      // Даем установщику время открыться и закрываем текущее приложение
+      await Future.delayed(const Duration(seconds: 1));
+      if (Platform.isAndroid) {
+        SystemNavigator.pop(); // Закрывает текущую activity
+        // Если SystemNavigator.pop() не убивает процесс полностью, можно использовать exit(0);
+      }
+
       return 'Установщик открыт (${(size / 1024 / 1024).toStringAsFixed(1)} МБ)';
     } catch (e) {
       return 'Ошибка: $e';
