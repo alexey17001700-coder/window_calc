@@ -657,13 +657,24 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
                       const SizedBox(height: 16),
                       for (var k = 0; k < specs.length; k++) ...[
                         if (k > 0) const SizedBox(height: 12),
-                        _SizeField(
-                          spec: specs[k],
-                          controller: _ctrl(item, specs[k].label),
-                          unit: _unitOf(item, specs[k].label),
-                          onToggleUnit: () =>
-                              _toggleUnit(item, specs[k].label),
-                          onChanged: () => setState(() {}),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 450),
+                          curve: Curves.easeOut,
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: _justInserted == specs[k].label
+                                ? AppColors.gold.withOpacity(0.16)
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: _SizeField(
+                            spec: specs[k],
+                            controller: _ctrl(item, specs[k].label),
+                            unit: _unitOf(item, specs[k].label),
+                            onToggleUnit: () =>
+                                _toggleUnit(item, specs[k].label),
+                            onChanged: () => setState(() {}),
+                          ),
                         ),
                       ],
                     ],
