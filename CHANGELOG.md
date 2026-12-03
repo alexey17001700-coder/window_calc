@@ -36,6 +36,4 @@
 `pubspec.yaml`: +`flutter_exit_app: ^1.2.0` в `dependencies`; 3.4.149+214 → 3.4.150+215
 `lib/update_checker.dart`: +импорт `package:flutter_exit_app/flutter_exit_app.dart`; после `OpenFilex.open` — `exit(0)` → `await FlutterExitApp.exitApp(iosForceExit: true)`
 
-## 3.4.149+214 — фикс «разборки» 3D-инструментов на запчасти в полёте
-`lib/viewer3d.dart`: `_box`/`_prism`/`_cone` — `pl.apply(v) + c` → `pl == null ? v + c : pl.apply(v + c)` (поворот применялся только к локальной вершине, смещение детали `c` не вращалось → детали разлетались)
-`pubspec.yaml`: 3.4.148+213 → 3.4.149+214
+
