@@ -88,6 +88,33 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 > Подтверждено словом Босса: «сборка прошла успешно». Сам прогон я не читал.
 > Предыдущая зелёная — 3.4.95+160 (планка 2 мм). Откат по умолчанию — на 3.4.96+161.
 
+### 3.4.141+206 — автообновление переведено на наш сервер (Vivo · Caddy)
+- ФАЙЛЫ: `lib/update_checker.dart` — перезаписан целиком: GitHub API
+  (`api.github.com/repos/$owner/$repo/releases/latest`) → наш сервер
+  `https://shtab-boss.duckdns.org:8443/apk/version.json`; `UpdateResult`
+  +поле `apkUrl`; `check()` разбирает JSON `{"version","url"}` (было: regex
+  по `tag_name`); `downloadAndInstall()` качает по `url` из version.json,
+  запасной `.../apk/latest.apk` (было: `browser_download_url` из Release);
+  `getReport()` — отчёт по нашему серверу; +константы `baseUrl` / `versionUrl`
+  / `defaultApkUrl`; убран неиспользуемый импорт `dio`.
+  `.github/workflows/build.yml` — шаги «Remove old release/tag» и
+  «Create Release» (`softprops/action-gh-release`) УДАЛЕНЫ → +шаг
+  «Prepare upload (APK + version.json)» (копирует APK в `upload/latest.apk`,
+  пишет `upload/version.json` с версией из pubspec) и +шаг «Upload to server
+  (SCP)» (`appleboy/scp-action@master`, `source: upload/*`, `target: /root/apk`,
+  `strip_components: 1`). `pubspec.yaml` — 3.4.140+205 → 3.4.141+206.
+- КАК: приложение больше не зависит от публичных GitHub Releases. Проверка
+  версии — GET на наш `version.json`, сравнение major.minor.patch (логика
+  `_isNewer` / `_parse` не менялась), диалог «Доступно обновление», скачивание
+  APK по ссылке `url` и запуск установки через `open_filex`. Публичный API
+  класса сохранён без изменений (`check`, `isSkipped`, `markSkipped`,
+  `showUpdate`, `getReport`, `downloadAndInstall`, `checkOnStart`) — вызовы
+  в `lib/main.dart` (стр. 192, 225, 228, 900, 916) не ломаются.
+- СЕКРЕТЫ (добавляет Босс): `SERVER_HOST`, `SERVER_USER`, `SERVER_SSH_KEY`,
+  `SERVER_PORT`.
+- СБОРКА: ⏳ идёт — после коммита не проверяю, жду слова Босса.
+- ОТКАТ: ⬅ **3.4.140+205** (или **3.4.96+161** — последняя зелёная).
+
 ### 3.4.140+205 — размеры больше не выходят за лист визуализации
 - ФАЙЛЫ: `lib/window_visual.dart` — `_geo()` и `_balconyGeo()`: wall ширина
   `s.width - 62` → `s.width - 90`, высота `s.height - 70` → `s.height - 84`.
