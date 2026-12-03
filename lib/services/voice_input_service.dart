@@ -1,5 +1,5 @@
 /// ═══════════════════════════════════════════════════════════════════
-///  ГОЛОСОВОЙ ВВОД  ·  v3.4.153
+///  ГОЛОСОВОЙ ВВОД  ·  v3.4.154
 ///  Офлайн-распознавание речи замерщика (speech_to_text).
 ///  TTS НЕ делаем — только распознавание.
 ///  Singleton: VoiceInputService.instance (стиль проекта — без Provider).
@@ -41,6 +41,10 @@ class VoiceInputService {
 
   bool _ready = false;
 
+  /// true, если текущая попытка идёт через on-device движок.
+  /// Нужен для отката на распознавание через интернет.
+  bool _onDeviceAttempt = false;
+
   /// Частичные результаты распознавания (текст целиком, не дельта).
   Stream<String> get speechFragments => _fragments.stream;
 
@@ -72,7 +76,8 @@ class VoiceInputService {
     }
   }
 
-  /// Начать слушать (локаль ru_RU, частичные результаты).
+  /// Начать слушать.
+  /// Сначала пробуем on-device (офлайн), при отказе — через интернет.
   Future<void> startListening() async {
     if (!_ready && !await init()) return;
 
@@ -84,18 +89,42 @@ class VoiceInputService {
       return;
     }
 
+    _onDeviceAttempt = true;
+    await _listen(onDevice: true);
+  }
+
+  /// Один запуск listen с выбором движка (on-device / через сеть).
+  /// cancelOnError: true — при ошибке движок сам останавливается,
+  /// pauseFor 3 сек — пауза замерщика не обрывает сессию.
+  Future<void> _listen({required bool onDevice}) async {
     _events.add(const VoiceEvent(VoiceState.listening));
     await _speech.listen(
       onResult: _onResult,
-      listenOptions: SpeechListenOptions(partialResults: true),
+      listenOptions: SpeechListenOptions(
+        partialResults: true,
+        onDevice: onDevice,
+        cancelOnError: true,
+      ),
       localeId: 'ru_RU',
       listenFor: const Duration(seconds: 30),
-      pauseFor: const Duration(seconds: 4),
+      pauseFor: const Duration(seconds: 3),
     );
+  }
+
+  /// Откат на распознавание через интернет — работу не блокируем.
+  Future<void> _fallbackToNetwork() async {
+    if (!_onDeviceAttempt) return;
+    _onDeviceAttempt = false;
+    _events.add(const VoiceEvent(
+      VoiceState.listening,
+      'ON-DEVICE НЕДОСТУПЕН — РАСПОЗНАВАНИЕ ЧЕРЕЗ ИНТЕРНЕТ',
+    ));
+    await _listen(onDevice: false);
   }
 
   /// Остановить прослушивание.
   Future<void> stopListening() async {
+    _onDeviceAttempt = false;
     await _speech.stop();
     _events.add(const VoiceEvent(VoiceState.idle));
   }
@@ -106,12 +135,26 @@ class VoiceInputService {
   }
 
   void _onStatus(String status) {
+    // on-device движок не поднялся → перезапуск через интернет
+    if (status == 'notAvailable') {
+      if (_onDeviceAttempt) {
+        unawaited(_fallbackToNetwork());
+        return;
+      }
+    }
     if (status == 'done' || status == 'notListening') {
+      _onDeviceAttempt = false;
       _events.add(const VoiceEvent(VoiceState.idle));
     }
   }
 
   void _onError(SpeechRecognitionError e) {
+    // Пока идёт попытка on-device — любую ошибку трактуем как «движка нет»
+    // и молча переходим на сеть, чтобы не блокировать замерщика.
+    if (_onDeviceAttempt) {
+      unawaited(_fallbackToNetwork());
+      return;
+    }
     _events.add(VoiceEvent(VoiceState.error, 'ОШИБКА: ${e.errorMsg}'));
   }
 
