@@ -652,6 +652,8 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
                           ),
                         ],
                       ),
+                      const SizedBox(width: 8),
+                      _micButton(),
                       const SizedBox(height: 16),
                       for (var k = 0; k < specs.length; k++) ...[
                         if (k > 0) const SizedBox(height: 12),
