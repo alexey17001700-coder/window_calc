@@ -1427,8 +1427,8 @@ _BalconyGeo _balconyGeo(
   final wall = Rect.fromLTWH(
     44,
     30,
-    math.max(20, s.width - 62),
-    math.max(20, s.height - 70),
+    math.max(20, s.width - 90),
+    math.max(20, s.height - 84),
   );
   final opening = wall.deflate(11);
   final winW = opening.width * winFrac;
