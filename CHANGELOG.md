@@ -13,6 +13,11 @@
 
 ---
 
+## 3.4.143+208 — загрузка APK переведена с SSH на HTTP (curl → /api/upload_apk)
+`main.ts` (digital-agency): +маршрут `POST /api/upload_apk` — проверка `Authorization: Bearer <APK_UPLOAD_TOKEN>`, `req.formData()`, запись `/root/apk/latest.apk` и `/root/apk/version.json`; токен в переменной окружения, в код не вписан
+`.github/workflows/build.yml`: шаг «Upload to server (SCP)» (`appleboy/scp-action`) удалён → +шаг «Upload to server (HTTP)» (`curl -X POST` на `https://shtab-boss.duckdns.org:8443/api/upload_apk`, секрет `APK_UPLOAD_TOKEN`)
+`pubspec.yaml`: 3.4.142+207 → 3.4.143+208
+
 ## 3.4.142+207 — поднята версия для пересборки (проверка автообновления с сервера)
 `pubspec.yaml`: 3.4.141+206 → 3.4.142+207
 
