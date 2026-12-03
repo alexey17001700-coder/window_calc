@@ -13,6 +13,11 @@
 
 ---
 
+## 3.4.138+203 — убрана рамка стены вокруг изделия на чертеже
+`lib/window_visual.dart`: `paint()` обычного окна → `canvas.drawRect(g.wall, _line(_ink, 1.2))` удалён (рамка вокруг изделия пересекалась с выносными линиями размеров)
+`lib/window_visual.dart`: `paint()` балконного блока → `canvas.drawRect(g.wall, _line(_ink, 1.2))` удалён
+`pubspec.yaml`: 3.4.137+202 → 3.4.138+203
+
 ## 3.4.137+202 — сохранённый замер открывается целиком и дублируется
 `lib/measure_history.dart`: `MeasureRecord` → +17 полей (glassCam, glassThk, sashIdx, sashManual, secW, hinges, doorHinges, doorMode, doorOnLeft, doorKind, winParts, winCellModes, winSecW, visSizes, orderNo, duplicateOf) — раньше хранилось только 15 полей, лист не восстанавливался
 `lib/measure_history.dart`: `toJson()` / `fromJson()` → +17 полей с дефолтами (старые записи не ломаются)
