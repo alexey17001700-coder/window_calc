@@ -886,8 +886,8 @@ class _GostPainter extends CustomPainter {
       _line(const Color(0xFFC9D4E2), 1),
     );
 
-    // ── СТЕНА (чистый контур, без штриховки) ──
-    canvas.drawRect(g.wall, _line(_ink, 1.2));
+    // ── СТЕНА: рамка вокруг изделия убрана (v3.4.138) ──
+    //    (лишняя, пересекалась с выносными линиями размеров)
 
     // ── ПРОЁМ ──
     final openPath = _openPath(g.opening, arched);
