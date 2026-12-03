@@ -88,6 +88,19 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 > Подтверждено словом Босса: «сборка прошла успешно». Сам прогон я не читал.
 > Предыдущая зелёная — 3.4.95+160 (планка 2 мм). Откат по умолчанию — на 3.4.96+161.
 
+### 3.4.143+208 — загрузка APK переведена с SSH на HTTP (curl → /api/upload_apk)
+- ФАЙЛЫ: `main.ts` (репо digital-agency) — +маршрут `POST /api/upload_apk`
+  (Bearer-токен из переменной `APK_UPLOAD_TOKEN`, `req.formData()`, пишет
+  `/root/apk/latest.apk` и `/root/apk/version.json`; токен в код НЕ вписан —
+  только через окружение). `.github/workflows/build.yml` — шаг «Upload to
+  server (SCP)» (`appleboy/scp-action`) УДАЛЁН → +шаг «Upload to server (HTTP)»
+  (`curl -X POST` на `https://shtab-boss.duckdns.org:8443/api/upload_apk`,
+  секрет `APK_UPLOAD_TOKEN`). `pubspec.yaml` — 3.4.142+207 → 3.4.143+208.
+- КАК: Босс добавил секрет `APK_UPLOAD_TOKEN` в GitHub и токен в `/root/.env`
+  на сервере, версия поднята → прогон Actions должен залить APK на Vivo по HTTP.
+- СБОРКА: ⏳ идёт — после коммита не проверяю, жду слова Босса.
+- ОТКАТ: ⬅ 3.4.142+207 (или 3.4.96+161 — последняя зелёная).
+
 ### 3.4.142+207 — поднята версия для пересборки (проверка автообновления с сервера)
 - ФАЙЛЫ: `pubspec.yaml` — 3.4.141+206 → 3.4.142+207. Кода не менял.
 - КАК: версия поднята, чтобы GitHub Actions пересобрал APK и залил его
