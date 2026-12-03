@@ -115,7 +115,10 @@ void _box(
     _V3(-hx, -hy, -hz), _V3(hx, -hy, -hz), _V3(-hx, hy, -hz), _V3(hx, hy, -hz),
     _V3(-hx, -hy, hz), _V3(hx, -hy, hz), _V3(-hx, hy, hz), _V3(hx, hy, hz),
   ];
-  final p = local.map((v) => (pl == null ? v : pl.apply(v)) + c).toList();
+  // ВАЖНО: поворачиваем деталь ЦЕЛИКОМ — (вершина + смещение c), а не только
+  // вершину. Иначе смещение c не вращается и детали инструмента разлетаются
+  // («рулетка разбирается на запчасти»).
+  final p = local.map((v) => pl == null ? v + c : pl.apply(v + c)).toList();
   if (wire) {
     for (final e in _boxEdges) {
       out.add(_Prim([p[e[0]], p[e[1]]], col,
