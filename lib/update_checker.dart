@@ -1,5 +1,5 @@
+import 'dart:convert';
 import 'dart:io';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:open_filex/open_filex.dart';
@@ -14,17 +14,29 @@ class UpdateResult {
     this.latestVersion,
     this.hasUpdate = false,
     this.error,
+    this.apkUrl,
   });
 
   final String currentVersion;
   final String? latestVersion;
   final bool hasUpdate;
   final String? error;
+
+  /// Прямая ссылка на APK, полученная с нашего сервера.
+  final String? apkUrl;
 }
 
+/// Проверка обновлений через НАШ сервер (Vivo, Caddy на порту 8443).
+/// Публичные GitHub Releases больше не используются.
 class UpdateChecker {
-  static const String owner = 'alexey17001700-coder';
-  static const String repo = 'window_calc';
+  /// База раздачи APK на нашем сервере.
+  static const String baseUrl = 'https://shtab-boss.duckdns.org:8443/apk';
+
+  /// Файл с версией: {"version": "3.4.77", "url": ".../latest.apk"}
+  static const String versionUrl = '$baseUrl/version.json';
+
+  /// Запасная ссылка, если в version.json нет поля url.
+  static const String defaultApkUrl = '$baseUrl/latest.apk';
 
   /// Тихая проверка: возвращает результат, ничего не показывает.
   static Future<UpdateResult> check() async {
@@ -35,32 +47,36 @@ class UpdateChecker {
     } catch (_) {}
 
     try {
-      final url = Uri.parse(
-          'https://api.github.com/repos/$owner/$repo/releases/latest');
-      final resp = await http.get(url, headers: {
-        'Accept': 'application/vnd.github+json',
-      }).timeout(const Duration(seconds: 12));
+      final resp = await http
+          .get(Uri.parse(versionUrl))
+          .timeout(const Duration(seconds: 12));
 
       if (resp.statusCode != 200) {
         return UpdateResult(
-            currentVersion: current, error: 'GitHub ${resp.statusCode}');
+            currentVersion: current, error: 'Сервер ${resp.statusCode}');
       }
 
-      final match =
-          RegExp(r'"tag_name"\s*:\s*"v?([^"]+)"').firstMatch(resp.body);
-      if (match == null) {
-        return UpdateResult(currentVersion: current, error: 'нет тега релиза');
+      final data = jsonDecode(resp.body);
+      if (data is! Map) {
+        return UpdateResult(currentVersion: current, error: 'неверный JSON');
       }
 
-      final tag = match.group(1) ?? '';
-      final latest = tag.split('+').first;
+      final raw = (data['version'] ?? '').toString().trim();
+      if (raw.isEmpty) {
+        return UpdateResult(currentVersion: current, error: 'нет поля version');
+      }
+
+      final latest = raw.split('+').first.replaceFirst(RegExp(r'^v'), '');
+      final url = (data['url'] ?? '').toString().trim();
+
       return UpdateResult(
         currentVersion: current,
         latestVersion: latest,
         hasUpdate: _isNewer(latest, current),
+        apkUrl: url.isEmpty ? defaultApkUrl : url,
       );
     } catch (_) {
-      return UpdateResult(currentVersion: current, error: 'сеть недоступна');
+      return UpdateResult(currentVersion: current, error: 'сервер недоступен');
     }
   }
 
@@ -107,22 +123,24 @@ class UpdateChecker {
 
     String? latestVersion;
     try {
-      final url = Uri.parse(
-          'https://api.github.com/repos/$owner/$repo/releases/latest');
-      sb.writeln('Запрос: $url');
-      final resp = await http.get(url, headers: {
-        'Accept': 'application/vnd.github+json',
-      });
+      sb.writeln('Запрос: $versionUrl');
+      final resp =
+          await http.get(Uri.parse(versionUrl)).timeout(const Duration(seconds: 12));
       sb.writeln('HTTP статус: ${resp.statusCode}');
       if (resp.statusCode == 200) {
-        final data = resp.body;
-        final match = RegExp(r'"tag_name"\s*:\s*"v?([^"]+)"').firstMatch(data);
-        if (match != null) {
-          final tag = match.group(1) ?? '';
-          latestVersion = tag.split('+').first;
-          sb.writeln('Последняя на GitHub: $latestVersion');
+        final data = jsonDecode(resp.body);
+        if (data is Map) {
+          final raw = (data['version'] ?? '').toString().trim();
+          if (raw.isNotEmpty) {
+            latestVersion = raw.split('+').first.replaceFirst(RegExp(r'^v'), '');
+            sb.writeln('Последняя на сервере: $latestVersion');
+          } else {
+            sb.writeln('Не найдено поле version в ответе');
+          }
+          final u = (data['url'] ?? '').toString().trim();
+          sb.writeln('Ссылка на APK: ${u.isEmpty ? defaultApkUrl : u}');
         } else {
-          sb.writeln('Не найден tag_name в ответе');
+          sb.writeln('Ответ не является JSON-объектом');
         }
       }
     } catch (e) {
@@ -172,60 +190,57 @@ class UpdateChecker {
     return out;
   }
 
-  /// Скачивает и открывает APK последнего релиза
+  /// Скачивает и открывает APK с нашего сервера
   static Future<String> downloadAndInstall() async {
-  try {
-    // 1. Получаем точный URL из GitHub API
-    final apiUrl = Uri.parse(
-        'https://api.github.com/repos/$owner/$repo/releases/latest');
-    final resp = await http.get(apiUrl, headers: {
-      'Accept': 'application/vnd.github+json',
-    });
-    if (resp.statusCode != 200) {
-      return 'GitHub API: ${resp.statusCode}';
-    }
+    try {
+      // 1. Берём точный URL из version.json (если не получилось — latest.apk)
+      String apkUrl = defaultApkUrl;
+      try {
+        final resp = await http
+            .get(Uri.parse(versionUrl))
+            .timeout(const Duration(seconds: 12));
+        if (resp.statusCode == 200) {
+          final data = jsonDecode(resp.body);
+          if (data is Map) {
+            final u = (data['url'] ?? '').toString().trim();
+            if (u.isNotEmpty) apkUrl = u;
+          }
+        }
+      } catch (_) {}
 
-    final body = resp.body;
-    final match = RegExp(
-            r'"browser_download_url"\s*:\s*"([^"]+app-release\.apk)"')
-        .firstMatch(body);
-    if (match == null) {
-      return 'APK не найден в Release';
-    }
-    final apkUrl = match.group(1)!;
+      // 2. Сохраняем в постоянную папку приложения
+      final dir = await getApplicationDocumentsDirectory();
+      final savePath = '${dir.path}/update.apk';
 
-    // 2. Сохраняем в постоянную папку приложения
-    final dir = await getApplicationDocumentsDirectory();
-    final savePath = '${dir.path}/update.apk';
+      // 3. Скачиваем через http stream
+      final client = http.Client();
+      final request = http.Request('GET', Uri.parse(apkUrl));
+      final streamed = await client.send(request);
+      if (streamed.statusCode != 200) {
+        client.close();
+        return 'Ошибка скачивания: ${streamed.statusCode}';
+      }
+      final file = File(savePath);
+      final sink = file.openWrite();
+      await streamed.stream.pipe(sink);
+      await sink.close();
+      client.close();
 
-    // 3. Скачиваем через http stream
-    final client = http.Client();
-    final request = http.Request('GET', Uri.parse(apkUrl));
-    final streamed = await client.send(request);
-    if (streamed.statusCode != 200) {
-      return 'Ошибка скачивания: ${streamed.statusCode}';
-    }
-    final file = File(savePath);
-    final sink = file.openWrite();
-    await streamed.stream.pipe(sink);
-    await sink.close();
-    client.close();
+      // 4. Проверка размера
+      final size = await file.length();
+      if (size < 1000000) {
+        return 'Файл недокачался: $size байт';
+      }
 
-    // 4. Проверка размера
-    final size = await file.length();
-    if (size < 1000000) {
-      return 'Файл недокачался: ${size} байт';
+      // 5. Открываем установщик
+      final result = await OpenFilex.open(savePath);
+      if (result.type != ResultType.done) {
+        return 'Открыть установщик не удалось: ${result.message}';
+      }
+      return 'Установщик открыт (${(size / 1024 / 1024).toStringAsFixed(1)} МБ)';
+    } catch (e) {
+      return 'Ошибка: $e';
     }
-
-    // 5. Открываем установщик
-    final result = await OpenFilex.open(savePath);
-    if (result.type != ResultType.done) {
-      return 'Открыть установщик не удалось: ${result.message}';
-    }
-    return 'Установщик открыт (${(size / 1024 / 1024).toStringAsFixed(1)} МБ)';
-  } catch (e) {
-    return 'Ошибка: $e';
-  }
   }
 
   /// Проверка при запуске (совместимость): тихо проверяет и показывает диалог.
