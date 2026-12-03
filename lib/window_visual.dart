@@ -276,8 +276,16 @@ class _WindowVisualState extends State<WindowVisual> {
                     HapticFeedback.selectionClick();
                     widget.onDimTap?.call(f);
                   } else if (g.winOuter.inflate(3).contains(p)) {
+                    // ТАП ПО ОКОННОЙ ЧАСТИ — смена обозначения створки
+                    // (глухая → поворотная → ПО → откидная), как у окна.
+                    // Если обработчик не задан — прежнее: смена стеклопакета.
+                    final ci = _winCellHit(size, p);
                     HapticFeedback.selectionClick();
-                    widget.onWinTap?.call();
+                    if (ci >= 0 && widget.onWinCellTap != null) {
+                      widget.onWinCellTap!.call(ci);
+                    } else {
+                      widget.onWinTap?.call();
+                    }
                   } else if (g.doorOuter.inflate(3).contains(p)) {
                     HapticFeedback.selectionClick();
                     widget.onDoorTap?.call();
