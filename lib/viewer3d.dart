@@ -724,11 +724,22 @@ class _ScenePainter extends CustomPainter {
         );
       }
     }
+
+    // ── Динамические размеры окна (цифры пульсируют) ────────────────
+    final wx = _W * _winScale;
+    final wy = _H * _winScale;
+    final wmm = (_W * 1000).round(); // 1300 мм
+    final hmm = (_H * 1000).round(); // 1400 мм
+    final pulse = 0.55 + 0.45 * math.sin(time * 2.0);
+    _drawLabel(canvas, proj(rot(_V3(0, wy + 0.18, 0))), '$wmm мм', pulse,
+        const Color(0xFF39FF88));
+    _drawLabel(canvas, proj(rot(_V3(wx + 0.22, 0, 0))), '$hmm мм', pulse,
+        const Color(0xFF39FF88));
   }
 
   @override
   bool shouldRepaint(covariant _ScenePainter old) =>
-      old.yaw != yaw || old.pitch != pitch;
+      old.yaw != yaw || old.pitch != pitch || old.time != time;
 }
 
 // ═══════════════════════════ ВИДЖЕТ ═══════════════════════════
