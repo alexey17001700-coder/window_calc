@@ -1,9 +1,177 @@
 # Ошибка сборки window_calc
 
-Прогон: 47199094691
-Дата: 2026-12-03 20:44 UTC
+Прогон: 47199957394
+Дата: 2026-12-03 21:00 UTC
 
 ```
+
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build completed with 3 failures.
+
+1: Task failed with an exception.
+-----------
+* Where:
+Build file '/home/runner/.pub-cache/hosted/pub.dev/package_info_plus-9.0.1/android/build.gradle' line: 30
+
+* What went wrong:
+A problem occurred evaluating project ':package_info_plus'.
+> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+A problem occurred configuring project ':package_info_plus'.
+> Failed to notify project evaluation listener.
+   > Cannot invoke method substring() on null object
+   > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Failed to query the value of property 'buildFlowServiceProperty'.
+> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@771fd4aa of type BuildFlowService.Parameters
+   > A problem occurred configuring project ':package_info_plus'.
+      > Failed to notify project evaluation listener.
+         > Cannot invoke method substring() on null object
+         > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 2m 44s
+Running Gradle task 'assembleRelease'...                          165.4s
+Gradle task assembleRelease failed with exit code 1
+
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build completed with 3 failures.
+
+1: Task failed with an exception.
+-----------
+* Where:
+Build file '/home/runner/.pub-cache/hosted/pub.dev/package_info_plus-9.0.1/android/build.gradle' line: 30
+
+* What went wrong:
+A problem occurred evaluating project ':package_info_plus'.
+> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+A problem occurred configuring project ':package_info_plus'.
+> Failed to notify project evaluation listener.
+   > Cannot invoke method substring() on null object
+   > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Failed to query the value of property 'buildFlowServiceProperty'.
+> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@70fa87ee of type BuildFlowService.Parameters
+   > A problem occurred configuring project ':package_info_plus'.
+      > Failed to notify project evaluation listener.
+         > Cannot invoke method substring() on null object
+         > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 2m 32s
+Running Gradle task 'assembleRelease'...                          152.9s
+Gradle task assembleRelease failed with exit code 1
+
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build completed with 3 failures.
+
+1: Task failed with an exception.
+-----------
+* Where:
+Build file '/home/runner/.pub-cache/hosted/pub.dev/package_info_plus-9.0.1/android/build.gradle' line: 30
+
+* What went wrong:
+A problem occurred evaluating project ':package_info_plus'.
+> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+A problem occurred configuring project ':package_info_plus'.
+> Failed to notify project evaluation listener.
+   > Cannot invoke method substring() on null object
+   > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Failed to query the value of property 'buildFlowServiceProperty'.
+> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@2839420f of type BuildFlowService.Parameters
+   > A problem occurred configuring project ':package_info_plus'.
+      > Failed to notify project evaluation listener.
+         > Cannot invoke method substring() on null object
+         > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 2m 22s
+Running Gradle task 'assembleRelease'...                          142.7s
+Gradle task assembleRelease failed with exit code 1
 
   ╔════════════════════════════════════════════════════════════════════════════╗
   ║                 Welcome to Flutter! - https://flutter.dev                  ║
@@ -35,14 +203,78 @@
   ╚════════════════════════════════════════════════════════════════════════════╝
 
 Resolving dependencies...
-The current Dart SDK version is 3.5.0.
-
-Because package_info_plus ^5.0.1 depends on web >=0.3.0 <0.5.0 and speech_to_text >=7.0.0-beta.2 <7.5.0-beta.1 depends on web ^1.0.0, package_info_plus ^5.0.1 is incompatible with speech_to_text >=7.0.0-beta.2 <7.5.0-beta.1.
-And because speech_to_text >=7.5.0-beta.1 requires SDK version >=3.12.0 <4.0.0, package_info_plus ^5.0.1 is incompatible with speech_to_text >=7.0.0-beta.2.
-So, because window_calc depends on both package_info_plus 5.0.1 and speech_to_text ^7.0.0, version solving failed.
-
-
-You can try one of the following suggestions to make the pubspec resolve:
-* Try upgrading your constraint on package_info_plus: flutter pub add package_info_plus:^9.0.1
-* Consider downgrading your constraint on speech_to_text: flutter pub add speech_to_text:^6.6.2
+Downloading packages...
++ async 2.13.1
++ characters 1.3.0 (1.4.1 available)
++ clock 1.1.3
++ collection 1.18.0 (1.19.1 available)
++ cross_file 0.3.4+2 (0.4.0 available)
++ crypto 3.0.8
++ dio 5.4.0 (5.11.1 available)
++ ffi 2.1.3 (2.2.0 available)
++ file 7.0.1
++ file_selector_linux 0.9.3+2 (0.9.4+1 available)
++ file_selector_macos 0.9.4+2 (0.9.5+2 available)
++ file_selector_platform_interface 2.6.2 (2.7.0 available)
++ file_selector_windows 0.9.3+4 (0.9.3+6 available)
++ fixnum 1.1.1
++ flutter 0.0.0 from sdk flutter
++ flutter_exit_app 2.1.2
++ flutter_plugin_android_lifecycle 2.0.26 (2.0.35 available)
++ flutter_web_plugins 0.0.0 from sdk flutter
++ http 1.1.0 (1.6.0 available)
++ http_parser 4.0.2 (4.1.2 available)
++ image_picker 1.0.7 (1.2.4 available)
++ image_picker_android 0.8.12+21 (0.8.13+25 available)
++ image_picker_for_web 3.0.6 (3.1.1 available)
++ image_picker_ios 0.8.12+2 (0.8.13+16 available)
++ image_picker_linux 0.2.1+2 (0.2.2 available)
++ image_picker_macos 0.2.1+2 (0.2.2+1 available)
++ image_picker_platform_interface 2.10.1 (2.11.2 available)
++ image_picker_windows 0.2.1+1 (0.2.2 available)
++ json_annotation 4.9.0 (4.12.0 available)
++ material_color_utilities 0.11.1 (0.13.1 available)
++ meta 1.15.0 (1.19.0 available)
++ mime 1.0.6 (2.1.0 available)
++ open_filex 4.3.4 (5.0.0 available)
++ package_info_plus 9.0.1 (10.2.2 available)
++ package_info_plus_platform_interface 3.2.1 (4.1.0 available)
++ path 1.9.1
++ path_provider 2.1.1 (2.1.6 available)
++ path_provider_android 2.2.15 (2.3.1 available)
++ path_provider_foundation 2.4.1 (2.6.0 available)
++ path_provider_linux 2.2.1 (2.2.2 available)
++ path_provider_platform_interface 2.1.2 (2.1.3 available)
++ path_provider_windows 2.3.0
++ platform 3.1.6 (3.2.0 available)
++ plugin_platform_interface 2.1.8
++ share_plus 7.2.2 (13.3.1 available)
++ share_plus_platform_interface 3.4.0 (7.2.0 available)
++ shared_preferences 2.2.2 (2.5.6 available)
++ shared_preferences_android 2.4.7 (2.5.5 available)
++ shared_preferences_foundation 2.5.4 (2.6.2 available)
++ shared_preferences_linux 2.4.1
++ shared_preferences_platform_interface 2.4.1 (2.4.2 available)
++ shared_preferences_web 2.4.3
++ shared_preferences_windows 2.4.1
++ sky_engine 0.0.99 from sdk flutter
++ source_span 1.10.2
++ speech_to_text 7.4.0 (7.5.0 available)
++ speech_to_text_platform_interface 2.5.0
++ speech_to_text_windows 1.0.1
++ string_scanner 1.4.1
++ term_glyph 1.2.2
++ typed_data 1.4.0
++ url_launcher_linux 3.2.1 (3.2.3 available)
++ url_launcher_platform_interface 2.3.2
++ url_launcher_web 2.3.3 (2.4.3 available)
++ url_launcher_windows 3.1.4 (3.1.6 available)
++ uuid 4.6.0
++ vector_math 2.1.4 (2.4.4 available)
++ web 1.1.1 (1.1.2 available)
++ win32 5.10.1 (6.4.0 available)
++ xdg_directories 1.1.0
+Changed 70 dependencies!
+46 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
 ```
