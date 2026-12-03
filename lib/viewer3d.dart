@@ -810,12 +810,14 @@ class _Viewer3DState extends State<Viewer3D>
         // только движущиеся инструменты.
         final prims = List<_Prim>.of(_windowPrims);
         _buildTools(prims, t);
+        _buildLaser(prims, t);
         return RepaintBoundary(
           child: CustomPaint(
             painter: _ScenePainter(
               t * 0.55 + math.sin(t * 1.7) * 0.18,
               0.17 + math.sin(t * 0.9) * 0.05,
               prims,
+              t,
             ),
             size: Size.infinite,
           ),
