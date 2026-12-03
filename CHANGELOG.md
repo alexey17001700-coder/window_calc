@@ -13,6 +13,10 @@
 
 ---
 
+## 3.4.152+217 — фикс сборки (версия flutter_exit_app) + лог pub get
+`pubspec.yaml`: `flutter_exit_app: ^1.2.0` → `^2.1.2` (старая версия не резолвится → падал `flutter pub get`); 3.4.151+216 → 3.4.152+217
+`.github/workflows/build.yml`: стр. 23 `flutter pub get` → `flutter pub get 2>&1 | tee /tmp/pubget.log`; стр. 118 `cat /tmp/build_*.log` → `cat /tmp/build_*.log /tmp/pubget.log`
+
 ## 3.4.151+216 — лазерный уровень в 3D-заставке + динамические размеры
 `lib/viewer3d.dart`: +`_buildLaser()` — кубик-лазер летит по горизонтальной орбите (плоскость XZ, r=1.22), 4 луча к углам окна (`MaskFilter.blur` + `BlendMode.plus`); +`_drawLabel()` (TextPainter) — пульсирующие «1300 мм» / «1400 мм»; `_Prim` +поле `blur`; `_ScenePainter` +поле `time`
 `pubspec.yaml`: 3.4.150+215 → 3.4.151+216
