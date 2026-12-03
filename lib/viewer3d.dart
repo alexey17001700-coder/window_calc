@@ -402,6 +402,7 @@ void _scalePrims(List<_Prim> list, double s) {
       stroke: p.stroke,
       glow: p.glow,
       glass: p.glass,
+      blur: p.blur,
     );
   }
 }
