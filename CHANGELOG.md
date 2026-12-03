@@ -40,13 +40,6 @@
 `lib/window_visual.dart`: `_balconyGeo()` → те же поля (правый размер двери/окна и нижние размеры уходили за лист)
 `pubspec.yaml`: 3.4.139+204 → 3.4.140+205
 
-## 3.4.139+204 — балконный блок: тап по окну меняет обозначение створки
-`lib/window_visual.dart`: конструктор `_BalconyVisual` → +параметр `onWinCellTap`; +поле `final ValueChanged<int>? onWinCellTap`
-`lib/window_visual.dart`: `onTapUp` балкона → тап по оконной части считает попадание через `_winCellHit` и вызывает `onWinCellTap(ci)` (раньше только `onWinTap` — смена стеклопакета)
-`lib/window_visual.dart`: +метод `_winCellHit(size, p)` — номер части окна по `_sashRects`
-`lib/onboarding.dart`: балконный блок → +`onWinCellTap`, крутит `_winCellModes[i]` по `kSashModeNames.length` (глухая → поворотная → ПО → откидная)
-`pubspec.yaml`: 3.4.138+203 → 3.4.139+204
-
 
 
 
