@@ -13,6 +13,13 @@
 
 ---
 
+## 3.4.139+204 — балконный блок: тап по окну меняет обозначение створки
+`lib/window_visual.dart`: конструктор `_BalconyVisual` → +параметр `onWinCellTap`; +поле `final ValueChanged<int>? onWinCellTap`
+`lib/window_visual.dart`: `onTapUp` балкона → тап по оконной части считает попадание через `_winCellHit` и вызывает `onWinCellTap(ci)` (раньше только `onWinTap` — смена стеклопакета)
+`lib/window_visual.dart`: +метод `_winCellHit(size, p)` — номер части окна по `_sashRects`
+`lib/onboarding.dart`: балконный блок → +`onWinCellTap`, крутит `_winCellModes[i]` по `kSashModeNames.length` (глухая → поворотная → ПО → откидная)
+`pubspec.yaml`: 3.4.138+203 → 3.4.139+204
+
 ## 3.4.138+203 — убрана рамка стены вокруг изделия на чертеже
 `lib/window_visual.dart`: `paint()` обычного окна → `canvas.drawRect(g.wall, _line(_ink, 1.2))` удалён (рамка вокруг изделия пересекалась с выносными линиями размеров)
 `lib/window_visual.dart`: `paint()` балконного блока → `canvas.drawRect(g.wall, _line(_ink, 1.2))` удалён
