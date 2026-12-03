@@ -115,7 +115,7 @@ jobs:
             echo "Дата: $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo ""
             echo '```'
-            cat /tmp/build_*.log 2>/dev/null | tail -n 400 || echo "лог не найден"
+            cat /tmp/build_*.log /tmp/pubget.log 2>/dev/null | tail -n 400 || echo "лог не найден"
             echo '```'
           } > BUILD_ERROR.md
           git config user.name "github-actions[bot]"
