@@ -152,7 +152,8 @@ void _prism(
     a0.add(_V3(-len / 2, y, z));
     a1.add(_V3(len / 2, y, z));
   }
-  _V3 w(_V3 v) => (pl == null ? v : pl.apply(v)) + c;
+  // Поворот применяем к (v + c) — деталь вращается вокруг центра инструмента.
+  _V3 w(_V3 v) => pl == null ? v + c : pl.apply(v + c);
   for (var i = 0; i < sides; i++) {
     final j = (i + 1) % sides;
     out.add(_Prim([w(a0[i]), w(a0[j])], col,
