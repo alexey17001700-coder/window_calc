@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.142+207 — поднята версия для пересборки (проверка автообновления с сервера)
+`pubspec.yaml`: 3.4.141+206 → 3.4.142+207
+
 ## 3.4.141+206 — автообновление переведено на наш сервер (Vivo · Caddy)
 `lib/update_checker.dart`: перезаписан — GitHub API `api.github.com/repos/.../releases/latest` → `https://shtab-boss.duckdns.org:8443/apk/version.json`
 `lib/update_checker.dart`: `UpdateResult` → +поле `apkUrl`; `check()` разбирает JSON `{"version","url"}` (было: regex по `tag_name`)
