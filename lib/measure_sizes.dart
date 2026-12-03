@@ -1,7 +1,20 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import 'services/voice_input_service.dart';
 import 'theme.dart';
 import 'screen_flash.dart';
+import 'utils/dimension_parser.dart';
+
+/// Запись для отмены последней голосовой вставки.
+class _UndoEntry {
+  const _UndoEntry(this.item, this.field, this.value);
+
+  final String item;
+  final String field;
+  final String value;
+}
 
 /// ═══════════════════════════════════════════════════════════════════
 ///  ШАГ «РАЗМЕРЫ»  ·  v3.4.26
