@@ -193,7 +193,8 @@ void _cone(
     ring.add(_V3(-len / 2, math.cos(ang) * r, math.sin(ang) * r));
   }
   final apex = _V3(len / 2, 0, 0);
-  _V3 w(_V3 v) => (pl == null ? v : pl.apply(v)) + c;
+  // Поворот применяем к (v + c) — деталь вращается вокруг центра инструмента.
+  _V3 w(_V3 v) => pl == null ? v + c : pl.apply(v + c);
   for (var i = 0; i < sides; i++) {
     final j = (i + 1) % sides;
     out.add(_Prim([w(ring[i]), w(ring[j])], col,
