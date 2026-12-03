@@ -88,6 +88,18 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 > Подтверждено словом Босса: «сборка прошла успешно». Сам прогон я не читал.
 > Предыдущая зелёная — 3.4.95+160 (планка 2 мм). Откат по умолчанию — на 3.4.96+161.
 
+### 3.4.139+204 — балконный блок: тап по окну меняет обозначение створки
+- ФАЙЛЫ: `lib/window_visual.dart` — конструктор `_BalconyVisual` +параметр
+  `onWinCellTap`; +поле `final ValueChanged<int>? onWinCellTap`; `onTapUp` балкона
+  → тап по оконной части через `_winCellHit` вызывает `onWinCellTap(ci)`;
+  +метод `_winCellHit(size, p)`. `lib/onboarding.dart` — балконный блок
+  +`onWinCellTap`, крутит `_winCellModes[i]` по `kSashModeNames.length`.
+  `pubspec.yaml` — 3.4.138+203 → 3.4.139+204.
+- КАК: тап по окну балконного блока → обозначение створки меняется по кругу
+  (глухая → поворотная → ПО → откидная), как у обычного окна. Стеклопакет —
+  свайпом вверх/вниз (без изменений).
+- ОТКАТ: 3.4.138+203 (или 3.4.96+161 — последняя зелёная).
+
 ### 3.4.137+202 — сохранённый замер открывается целиком и дублируется
 - ФАЙЛЫ: `lib/measure_history.dart` — `MeasureRecord` +17 полей (glassCam,
   glassThk, sashIdx, sashManual, secW, hinges, doorHinges, doorMode, doorOnLeft,
