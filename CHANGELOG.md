@@ -33,9 +33,7 @@
 `lib/measure_sizes.dart`: +кнопка-микрофон в шапке, +карточка распознавания («СЛУШАЮ…»), +анимированная вставка (`AnimatedContainer`), +выбор варианта при `ParseAmbiguity`, +«ОТМЕНИТЬ ПОСЛЕДНЕЕ»
 `.github/workflows/build.yml`: стр. 56 в `Add permissions` +`RECORD_AUDIO`
 
-## 3.4.152+217 — фикс сборки (версия flutter_exit_app) + лог pub get
-`pubspec.yaml`: `flutter_exit_app: ^1.2.0` → `^2.1.2` (старая версия не резолвится → падал `flutter pub get`); 3.4.151+216 → 3.4.152+217
-`.github/workflows/build.yml`: стр. 23 `flutter pub get` → `flutter pub get 2>&1 | tee /tmp/pubget.log`; стр. 118 `cat /tmp/build_*.log` → `cat /tmp/build_*.log /tmp/pubget.log`
+
 
 
 
