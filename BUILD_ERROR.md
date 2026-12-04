@@ -1,182 +1,93 @@
 # Ошибка сборки window_calc
 
-Прогон: 47258647153
-Дата: 2026-12-04 03:33 UTC
+Прогон: 47276576475
+Дата: 2026-12-04 05:59 UTC
 
 ```
 
 Running Gradle task 'assembleRelease'...                        
-Your project is configured with Android NDK 23.1.7779620, but the following plugin(s) depend on a different Android NDK version:
-- flutter_exit_app requires Android NDK 27.0.12077973
-- flutter_plugin_android_lifecycle requires Android NDK 27.0.12077973
-- image_picker_android requires Android NDK 27.0.12077973
-- open_filex requires Android NDK 27.0.12077973
-- package_info_plus requires Android NDK 27.0.12077973
-- path_provider_android requires Android NDK 27.0.12077973
-- share_plus requires Android NDK 27.0.12077973
-- shared_preferences_android requires Android NDK 27.0.12077973
-- speech_to_text requires Android NDK 27.0.12077973
-Fix this issue by using the highest Android NDK version (they are backward compatible).
-Add the following to /home/runner/work/window_calc/window_calc/android/app/build.gradle:
-
-    android {
-        ndkVersion = "27.0.12077973"
-        ...
-    }
+Checking the license for package Android SDK Platform 33 in /usr/local/lib/android/sdk/licenses
+License for package Android SDK Platform 33 accepted.
+Preparing "Install Android SDK Platform 33 (revision 3)".
+"Install Android SDK Platform 33 (revision 3)" ready.
+Installing Android SDK Platform 33 in /usr/local/lib/android/sdk/platforms/android-33
+"Install Android SDK Platform 33 (revision 3)" complete.
+"Install Android SDK Platform 33 (revision 3)" finished.
+lib/services/voice_input_service.dart:151:17: Error: Type 'SpeechRecognitionError' not found.
+  void _onError(SpeechRecognitionError e) {
+                ^^^^^^^^^^^^^^^^^^^^^^
+lib/services/voice_input_service.dart:151:17: Error: 'SpeechRecognitionError' isn't a type.
+  void _onError(SpeechRecognitionError e) {
+                ^^^^^^^^^^^^^^^^^^^^^^
+Target kernel_snapshot_program failed: Exception
 
 
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
-* Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
+FAILURE: Build failed with an exception.
 
 * What went wrong:
-A problem occurred evaluating project ':speech_to_text'.
-> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
+Execution failed for task ':app:compileFlutterBuildRelease'.
+> Process 'command '/opt/hostedtoolcache/flutter/stable-3.24.0-x64/flutter/bin/flutter'' finished with non-zero exit value 1
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
-==============================================================================
 
-2: Task failed with an exception.
------------
-* Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
-
-* What went wrong:
-A problem occurred evaluating project ':speech_to_text'.
-> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 2m 54s
-Running Gradle task 'assembleRelease'...                          175.2s
+BUILD FAILED in 2m 53s
+Running Gradle task 'assembleRelease'...                          174.1s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
-Your project is configured with Android NDK 23.1.7779620, but the following plugin(s) depend on a different Android NDK version:
-- flutter_exit_app requires Android NDK 27.0.12077973
-- flutter_plugin_android_lifecycle requires Android NDK 27.0.12077973
-- image_picker_android requires Android NDK 27.0.12077973
-- open_filex requires Android NDK 27.0.12077973
-- package_info_plus requires Android NDK 27.0.12077973
-- path_provider_android requires Android NDK 27.0.12077973
-- share_plus requires Android NDK 27.0.12077973
-- shared_preferences_android requires Android NDK 27.0.12077973
-- speech_to_text requires Android NDK 27.0.12077973
-Fix this issue by using the highest Android NDK version (they are backward compatible).
-Add the following to /home/runner/work/window_calc/window_calc/android/app/build.gradle:
-
-    android {
-        ndkVersion = "27.0.12077973"
-        ...
-    }
+lib/services/voice_input_service.dart:151:17: Error: Type 'SpeechRecognitionError' not found.
+  void _onError(SpeechRecognitionError e) {
+                ^^^^^^^^^^^^^^^^^^^^^^
+lib/services/voice_input_service.dart:151:17: Error: 'SpeechRecognitionError' isn't a type.
+  void _onError(SpeechRecognitionError e) {
+                ^^^^^^^^^^^^^^^^^^^^^^
+Target kernel_snapshot_program failed: Exception
 
 
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
-* Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
+FAILURE: Build failed with an exception.
 
 * What went wrong:
-A problem occurred evaluating project ':speech_to_text'.
-> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
+Execution failed for task ':app:compileFlutterBuildRelease'.
+> Process 'command '/opt/hostedtoolcache/flutter/stable-3.24.0-x64/flutter/bin/flutter'' finished with non-zero exit value 1
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
-==============================================================================
 
-2: Task failed with an exception.
------------
-* Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
-
-* What went wrong:
-A problem occurred evaluating project ':speech_to_text'.
-> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 2m 35s
-Running Gradle task 'assembleRelease'...                          155.8s
+BUILD FAILED in 2m 25s
+Running Gradle task 'assembleRelease'...                          146.4s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
-Your project is configured with Android NDK 23.1.7779620, but the following plugin(s) depend on a different Android NDK version:
-- flutter_exit_app requires Android NDK 27.0.12077973
-- flutter_plugin_android_lifecycle requires Android NDK 27.0.12077973
-- image_picker_android requires Android NDK 27.0.12077973
-- open_filex requires Android NDK 27.0.12077973
-- package_info_plus requires Android NDK 27.0.12077973
-- path_provider_android requires Android NDK 27.0.12077973
-- share_plus requires Android NDK 27.0.12077973
-- shared_preferences_android requires Android NDK 27.0.12077973
-- speech_to_text requires Android NDK 27.0.12077973
-Fix this issue by using the highest Android NDK version (they are backward compatible).
-Add the following to /home/runner/work/window_calc/window_calc/android/app/build.gradle:
-
-    android {
-        ndkVersion = "27.0.12077973"
-        ...
-    }
+lib/services/voice_input_service.dart:151:17: Error: Type 'SpeechRecognitionError' not found.
+  void _onError(SpeechRecognitionError e) {
+                ^^^^^^^^^^^^^^^^^^^^^^
+lib/services/voice_input_service.dart:151:17: Error: 'SpeechRecognitionError' isn't a type.
+  void _onError(SpeechRecognitionError e) {
+                ^^^^^^^^^^^^^^^^^^^^^^
+Target kernel_snapshot_program failed: Exception
 
 
-FAILURE: Build completed with 2 failures.
-
-1: Task failed with an exception.
------------
-* Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
+FAILURE: Build failed with an exception.
 
 * What went wrong:
-A problem occurred evaluating project ':speech_to_text'.
-> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
+Execution failed for task ':app:compileFlutterBuildRelease'.
+> Process 'command '/opt/hostedtoolcache/flutter/stable-3.24.0-x64/flutter/bin/flutter'' finished with non-zero exit value 1
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
 > Run with --info or --debug option to get more log output.
 > Run with --scan to get full insights.
 > Get more help at https://help.gradle.org.
-==============================================================================
 
-2: Task failed with an exception.
------------
-* Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
-
-* What went wrong:
-A problem occurred evaluating project ':speech_to_text'.
-> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 2m 31s
-Running Gradle task 'assembleRelease'...                          152.5s
+BUILD FAILED in 2m 24s
+Running Gradle task 'assembleRelease'...                          145.4s
 Gradle task assembleRelease failed with exit code 1
 
   ╔════════════════════════════════════════════════════════════════════════════╗
