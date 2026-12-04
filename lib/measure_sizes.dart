@@ -167,27 +167,7 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    _fragSub = _voice.speechFragments.listen((t) {
-      if (!mounted) return;
-      setState(() => _heard = t);
-      _applyVoice(t);
-    });
-    _evSub = _voice.voiceEvents.listen((e) {
-      if (!mounted) return;
-      setState(() {
-        _listening = e.state == VoiceState.listening;
-        _voiceError = e.state == VoiceState.error ? e.message : null;
-      });
-    });
-  }
-
-  @override
   void dispose() {
-    _fragSub?.cancel();
-    _evSub?.cancel();
-    _pulseTimer?.cancel();
     for (final c in _c.values) {
       c.dispose();
     }
