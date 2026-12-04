@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.158+223 — фикс сборки: тип SpeechRecognitionError не резолвится (speech_to_text 7.4.0)
+`lib/services/voice_input_service.dart`: `_onError(SpeechRecognitionError e)` → `_onError(dynamic e)` (пакет не экспортирует тип → Dart падал: `voice_input_service.dart:151: Type 'SpeechRecognitionError' not found`); `e.errorMsg` читается через try/catch; 3.4.157+222 → 3.4.158+223
+
 ## 3.4.157+222 — фикс сборки: NDK 27 для плагинов (flutter.ndkVersion = null)
 `.github/workflows/build.yml`: шаг `Set Android SDK levels` +`sed` для `ndkVersion` в `android/app/build.gradle` → `"27.0.12077973"`; шаг `Patch plugin Gradle files` — в sed-цикл плагинов +`s/flutter\.ndkVersion/"27.0.12077973"/g`, в map `project.ext.flutter` +поле `ndkVersion` (было: `flutter.ndkVersion` = null → Gradle падал на `speech_to_text-7.4.0/android/build.gradle:17`: `setNdkVersion ... parameter <set-?> is null`); 3.4.156+221 → 3.4.157+222
 
@@ -24,19 +27,3 @@
 
 ## 3.4.154+219 — фикс сборки: конфликт web (package_info_plus ↔ speech_to_text)
 `pubspec.yaml`: `package_info_plus: 5.0.1` → `^9.0.1` (5.0.1 требует `web <0.5.0`, а `speech_to_text 7.x` — `web ^1.0.0` → version solving failed); 3.4.153+218 → 3.4.154+219
-
-## 3.4.153+218 — голосовой замер: распознавание речи + парсер размеров
-`pubspec.yaml`: +`speech_to_text: ^7.0.0` в `dependencies`; 3.4.152+217 → 3.4.153+218
-`lib/services/voice_input_service.dart`: НОВЫЙ — `VoiceInputService` (singleton), `init()` (RECORD_AUDIO), `startListening()`/`stopListening()`, стримы `speechFragments` (partialResults, ru_RU) и `voiceEvents` (`VoiceState` idle/listening/error)
-`lib/utils/dimension_parser.dart`: НОВЫЙ — `DimensionParser.parse()` (чистый Dart): ключевые слова полей, числа цифрами и словами («один триста»→1300), «метр»→×100, «с половиной»→+0.5, триггер «замер» обязателен; выход `ParsedDimension` / `ParseAmbiguity`
-`test/dimension_parser_test.dart`: НОВЫЙ — 36 юнит-тестов
-`lib/measure_sizes.dart`: +кнопка-микрофон в шапке, +карточка распознавания («СЛУШАЮ…»), +анимированная вставка (`AnimatedContainer`), +выбор варианта при `ParseAmbiguity`, +«ОТМЕНИТЬ ПОСЛЕДНЕЕ»
-`.github/workflows/build.yml`: стр. 56 в `Add permissions` +`RECORD_AUDIO`
-
-
-
-
-
-
-
-
