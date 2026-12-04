@@ -3,15 +3,6 @@ import 'package:flutter/material.dart';
 import 'theme.dart';
 import 'screen_flash.dart';
 
-/// Запись для отмены последней голосовой вставки.
-class _UndoEntry {
-  const _UndoEntry(this.item, this.field, this.value);
-
-  final String item;
-  final String field;
-  final String value;
-}
-
 /// ═══════════════════════════════════════════════════════════════════
 ///  ШАГ «РАЗМЕРЫ»  ·  v3.4.26
 ///  По одному экрану на КАЖДЫЙ отмеченный пункт комплектации.
