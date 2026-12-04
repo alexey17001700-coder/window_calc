@@ -36,6 +36,31 @@ jobs:
           sed -i 's/targetSdkVersion .*/targetSdkVersion 35/' android/app/build.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
           grep -nE 'compileSdk|minSdk|targetSdk' android/app/build.gradle
+      - name: Patch plugin Gradle files (Flutter 3.24 compat)
+        run: |
+          # speech_to_text 7.x использует flutter.compileSdkVersion, которого нет
+          # в Flutter 3.24 → Gradle падал: "Could not get unknown property 'flutter'".
+          # 1) Подставляем числа напрямую в build.gradle всех плагинов.
+          for f in "$HOME"/.pub-cache/hosted/pub.dev/*/android/build.gradle; do
+            sed -i 's/flutter\.compileSdkVersion/36/g; s/flutter\.minSdkVersion/23/g; s/flutter\.targetSdkVersion/35/g' "$f"
+          done
+          # 2) Страховка: даём плагинам (кроме :app) объект flutter с нужными полями.
+          cat >> android/build.gradle <<'EOF'
+
+          subprojects { project ->
+              if (project.name != 'app') {
+                  project.ext.flutter = [
+                      compileSdkVersion: 36,
+                      minSdkVersion: 23,
+                      targetSdkVersion: 35,
+                      versionCode: 1,
+                      versionName: "1.0"
+                  ]
+              }
+          }
+          EOF
+          echo "--- остатки flutter.* в плагинах (должно быть пусто) ---"
+          grep -rn "flutter\.compileSdkVersion\|flutter\.minSdkVersion\|flutter\.targetSdkVersion" "$HOME"/.pub-cache/hosted/pub.dev/*/android/build.gradle || echo "чисто"
       - name: Modernize Android toolchain (AGP + Gradle)
         run: |
           # compileSdk 36 требует AGP 8.6+ и Gradle 8.7+.
