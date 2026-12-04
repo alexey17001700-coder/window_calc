@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.155+220 — фикс сборки: package_info_plus 9.x несовместим с Flutter 3.24
+`pubspec.yaml`: `package_info_plus: ^9.0.1` → `^8.1.0` (9.x требует Flutter 3.27+, а в build.yml Flutter 3.24.0 → Gradle падал на `package_info_plus-9.0.1/android/build.gradle:30`: `Could not get unknown property 'flutter'`); 3.4.154+219 → 3.4.155+220
+
 ## 3.4.154+219 — фикс сборки: конфликт web (package_info_plus ↔ speech_to_text)
 `pubspec.yaml`: `package_info_plus: 5.0.1` → `^9.0.1` (5.0.1 требует `web <0.5.0`, а `speech_to_text 7.x` — `web ^1.0.0` → version solving failed); 3.4.153+218 → 3.4.154+219
 
