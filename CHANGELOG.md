@@ -13,9 +13,6 @@
 
 ---
 
-## 3.4.156+221 — фикс сборки: speech_to_text 7.x несовместим с Flutter 3.24
-`.github/workflows/build.yml`: +шаг `Patch plugin Gradle files` (после `Set Android SDK levels`) — в `~/.pub-cache/.../*/android/build.gradle` заменяет `flutter.compileSdkVersion`→36, `flutter.minSdkVersion`→23, `flutter.targetSdkVersion`→35 + добавляет плагинам объект `flutter` через `subprojects` в `android/build.gradle` (в Flutter 3.24 у плагинов нет `flutter` → Gradle падал на `speech_to_text-7.4.0/android/build.gradle:16`: `Could not get unknown property 'flutter'`); 3.4.155+220 → 3.4.156+221
-
 ## 3.4.155+220 — фикс сборки: package_info_plus 9.x несовместим с Flutter 3.24
 `pubspec.yaml`: `package_info_plus: ^9.0.1` → `^8.1.0` (9.x требует Flutter 3.27+, а в build.yml Flutter 3.24.0 → Gradle падал на `package_info_plus-9.0.1/android/build.gradle:30`: `Could not get unknown property 'flutter'`); 3.4.154+219 → 3.4.155+220
 
@@ -34,9 +31,7 @@
 `pubspec.yaml`: `flutter_exit_app: ^1.2.0` → `^2.1.2` (старая версия не резолвится → падал `flutter pub get`); 3.4.151+216 → 3.4.152+217
 `.github/workflows/build.yml`: стр. 23 `flutter pub get` → `flutter pub get 2>&1 | tee /tmp/pubget.log`; стр. 118 `cat /tmp/build_*.log` → `cat /tmp/build_*.log /tmp/pubget.log`
 
-## 3.4.151+216 — лазерный уровень в 3D-заставке + динамические размеры
-`lib/viewer3d.dart`: +`_buildLaser()` — кубик-лазер летит по горизонтальной орбите (плоскость XZ, r=1.22), 4 луча к углам окна (`MaskFilter.blur` + `BlendMode.plus`); +`_drawLabel()` (TextPainter) — пульсирующие «1300 мм» / «1400 мм»; `_Prim` +поле `blur`; `_ScenePainter` +поле `time`
-`pubspec.yaml`: 3.4.150+215 → 3.4.151+216
+
 
 
 
