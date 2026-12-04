@@ -1,7 +1,7 @@
 # Ошибка сборки window_calc
 
-Прогон: 47199957394
-Дата: 2026-12-03 21:00 UTC
+Прогон: 47255318821
+Дата: 2026-12-04 03:06 UTC
 
 ```
 
@@ -12,10 +12,10 @@ FAILURE: Build completed with 3 failures.
 1: Task failed with an exception.
 -----------
 * Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/package_info_plus-9.0.1/android/build.gradle' line: 30
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 16
 
 * What went wrong:
-A problem occurred evaluating project ':package_info_plus'.
+A problem occurred evaluating project ':speech_to_text'.
 > Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
 
 * Try:
@@ -28,7 +28,7 @@ A problem occurred evaluating project ':package_info_plus'.
 2: Task failed with an exception.
 -----------
 * What went wrong:
-A problem occurred configuring project ':package_info_plus'.
+A problem occurred configuring project ':speech_to_text'.
 > Failed to notify project evaluation listener.
    > Cannot invoke method substring() on null object
    > compileSdkVersion is not specified. Please add it to build.gradle
@@ -44,8 +44,8 @@ A problem occurred configuring project ':package_info_plus'.
 -----------
 * What went wrong:
 Failed to query the value of property 'buildFlowServiceProperty'.
-> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@771fd4aa of type BuildFlowService.Parameters
-   > A problem occurred configuring project ':package_info_plus'.
+> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@2c78eb28 of type BuildFlowService.Parameters
+   > A problem occurred configuring project ':speech_to_text'.
       > Failed to notify project evaluation listener.
          > Cannot invoke method substring() on null object
          > compileSdkVersion is not specified. Please add it to build.gradle
@@ -57,8 +57,8 @@ Failed to query the value of property 'buildFlowServiceProperty'.
 > Get more help at https://help.gradle.org.
 ==============================================================================
 
-BUILD FAILED in 2m 44s
-Running Gradle task 'assembleRelease'...                          165.4s
+BUILD FAILED in 2m 41s
+Running Gradle task 'assembleRelease'...                          162.1s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
@@ -68,10 +68,10 @@ FAILURE: Build completed with 3 failures.
 1: Task failed with an exception.
 -----------
 * Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/package_info_plus-9.0.1/android/build.gradle' line: 30
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 16
 
 * What went wrong:
-A problem occurred evaluating project ':package_info_plus'.
+A problem occurred evaluating project ':speech_to_text'.
 > Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
 
 * Try:
@@ -84,7 +84,7 @@ A problem occurred evaluating project ':package_info_plus'.
 2: Task failed with an exception.
 -----------
 * What went wrong:
-A problem occurred configuring project ':package_info_plus'.
+A problem occurred configuring project ':speech_to_text'.
 > Failed to notify project evaluation listener.
    > Cannot invoke method substring() on null object
    > compileSdkVersion is not specified. Please add it to build.gradle
@@ -100,64 +100,8 @@ A problem occurred configuring project ':package_info_plus'.
 -----------
 * What went wrong:
 Failed to query the value of property 'buildFlowServiceProperty'.
-> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@70fa87ee of type BuildFlowService.Parameters
-   > A problem occurred configuring project ':package_info_plus'.
-      > Failed to notify project evaluation listener.
-         > Cannot invoke method substring() on null object
-         > compileSdkVersion is not specified. Please add it to build.gradle
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 2m 32s
-Running Gradle task 'assembleRelease'...                          152.9s
-Gradle task assembleRelease failed with exit code 1
-
-Running Gradle task 'assembleRelease'...                        
-
-FAILURE: Build completed with 3 failures.
-
-1: Task failed with an exception.
------------
-* Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/package_info_plus-9.0.1/android/build.gradle' line: 30
-
-* What went wrong:
-A problem occurred evaluating project ':package_info_plus'.
-> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-2: Task failed with an exception.
------------
-* What went wrong:
-A problem occurred configuring project ':package_info_plus'.
-> Failed to notify project evaluation listener.
-   > Cannot invoke method substring() on null object
-   > compileSdkVersion is not specified. Please add it to build.gradle
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-3: Task failed with an exception.
------------
-* What went wrong:
-Failed to query the value of property 'buildFlowServiceProperty'.
-> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@2839420f of type BuildFlowService.Parameters
-   > A problem occurred configuring project ':package_info_plus'.
+> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@429a1c06 of type BuildFlowService.Parameters
+   > A problem occurred configuring project ':speech_to_text'.
       > Failed to notify project evaluation listener.
          > Cannot invoke method substring() on null object
          > compileSdkVersion is not specified. Please add it to build.gradle
@@ -170,7 +114,63 @@ Failed to query the value of property 'buildFlowServiceProperty'.
 ==============================================================================
 
 BUILD FAILED in 2m 22s
-Running Gradle task 'assembleRelease'...                          142.7s
+Running Gradle task 'assembleRelease'...                          143.2s
+Gradle task assembleRelease failed with exit code 1
+
+Running Gradle task 'assembleRelease'...                        
+
+FAILURE: Build completed with 3 failures.
+
+1: Task failed with an exception.
+-----------
+* Where:
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 16
+
+* What went wrong:
+A problem occurred evaluating project ':speech_to_text'.
+> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+2: Task failed with an exception.
+-----------
+* What went wrong:
+A problem occurred configuring project ':speech_to_text'.
+> Failed to notify project evaluation listener.
+   > Cannot invoke method substring() on null object
+   > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+3: Task failed with an exception.
+-----------
+* What went wrong:
+Failed to query the value of property 'buildFlowServiceProperty'.
+> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@66c99722 of type BuildFlowService.Parameters
+   > A problem occurred configuring project ':speech_to_text'.
+      > Failed to notify project evaluation listener.
+         > Cannot invoke method substring() on null object
+         > compileSdkVersion is not specified. Please add it to build.gradle
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+==============================================================================
+
+BUILD FAILED in 2m 19s
+Running Gradle task 'assembleRelease'...                          140.3s
 Gradle task assembleRelease failed with exit code 1
 
   ╔════════════════════════════════════════════════════════════════════════════╗
@@ -237,7 +237,7 @@ Downloading packages...
 + meta 1.15.0 (1.19.0 available)
 + mime 1.0.6 (2.1.0 available)
 + open_filex 4.3.4 (5.0.0 available)
-+ package_info_plus 9.0.1 (10.2.2 available)
++ package_info_plus 8.3.1 (10.2.2 available)
 + package_info_plus_platform_interface 3.2.1 (4.1.0 available)
 + path 1.9.1
 + path_provider 2.1.1 (2.1.6 available)
@@ -268,7 +268,7 @@ Downloading packages...
 + url_launcher_linux 3.2.1 (3.2.3 available)
 + url_launcher_platform_interface 2.3.2
 + url_launcher_web 2.3.3 (2.4.3 available)
-+ url_launcher_windows 3.1.4 (3.1.6 available)
++ url_launcher_windows 3.1.4 (3.1.7 available)
 + uuid 4.6.0
 + vector_math 2.1.4 (2.4.4 available)
 + web 1.1.1 (1.1.2 available)
