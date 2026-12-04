@@ -35,8 +35,6 @@
 `lib/viewer3d.dart`: +`_buildLaser()` — кубик-лазер летит по горизонтальной орбите (плоскость XZ, r=1.22), 4 луча к углам окна (`MaskFilter.blur` + `BlendMode.plus`); +`_drawLabel()` (TextPainter) — пульсирующие «1300 мм» / «1400 мм»; `_Prim` +поле `blur`; `_ScenePainter` +поле `time`
 `pubspec.yaml`: 3.4.150+215 → 3.4.151+216
 
-## 3.4.150+215 — закрытие приложения плагином flutter_exit_app
-`pubspec.yaml`: +`flutter_exit_app: ^1.2.0` в `dependencies`; 3.4.149+214 → 3.4.150+215
-`lib/update_checker.dart`: +импорт `package:flutter_exit_app/flutter_exit_app.dart`; после `OpenFilex.open` — `exit(0)` → `await FlutterExitApp.exitApp(iosForceExit: true)`
+
 
 
