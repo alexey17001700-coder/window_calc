@@ -1,22 +1,40 @@
 # Ошибка сборки window_calc
 
-Прогон: 47255318821
-Дата: 2026-12-04 03:06 UTC
+Прогон: 47258647153
+Дата: 2026-12-04 03:33 UTC
 
 ```
 
 Running Gradle task 'assembleRelease'...                        
+Your project is configured with Android NDK 23.1.7779620, but the following plugin(s) depend on a different Android NDK version:
+- flutter_exit_app requires Android NDK 27.0.12077973
+- flutter_plugin_android_lifecycle requires Android NDK 27.0.12077973
+- image_picker_android requires Android NDK 27.0.12077973
+- open_filex requires Android NDK 27.0.12077973
+- package_info_plus requires Android NDK 27.0.12077973
+- path_provider_android requires Android NDK 27.0.12077973
+- share_plus requires Android NDK 27.0.12077973
+- shared_preferences_android requires Android NDK 27.0.12077973
+- speech_to_text requires Android NDK 27.0.12077973
+Fix this issue by using the highest Android NDK version (they are backward compatible).
+Add the following to /home/runner/work/window_calc/window_calc/android/app/build.gradle:
 
-FAILURE: Build completed with 3 failures.
+    android {
+        ndkVersion = "27.0.12077973"
+        ...
+    }
+
+
+FAILURE: Build completed with 2 failures.
 
 1: Task failed with an exception.
 -----------
 * Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 16
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
 
 * What went wrong:
 A problem occurred evaluating project ':speech_to_text'.
-> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
+> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -27,11 +45,12 @@ A problem occurred evaluating project ':speech_to_text'.
 
 2: Task failed with an exception.
 -----------
+* Where:
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
+
 * What went wrong:
-A problem occurred configuring project ':speech_to_text'.
-> Failed to notify project evaluation listener.
-   > Cannot invoke method substring() on null object
-   > compileSdkVersion is not specified. Please add it to build.gradle
+A problem occurred evaluating project ':speech_to_text'.
+> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -40,39 +59,40 @@ A problem occurred configuring project ':speech_to_text'.
 > Get more help at https://help.gradle.org.
 ==============================================================================
 
-3: Task failed with an exception.
------------
-* What went wrong:
-Failed to query the value of property 'buildFlowServiceProperty'.
-> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@2c78eb28 of type BuildFlowService.Parameters
-   > A problem occurred configuring project ':speech_to_text'.
-      > Failed to notify project evaluation listener.
-         > Cannot invoke method substring() on null object
-         > compileSdkVersion is not specified. Please add it to build.gradle
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 2m 41s
-Running Gradle task 'assembleRelease'...                          162.1s
+BUILD FAILED in 2m 54s
+Running Gradle task 'assembleRelease'...                          175.2s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
+Your project is configured with Android NDK 23.1.7779620, but the following plugin(s) depend on a different Android NDK version:
+- flutter_exit_app requires Android NDK 27.0.12077973
+- flutter_plugin_android_lifecycle requires Android NDK 27.0.12077973
+- image_picker_android requires Android NDK 27.0.12077973
+- open_filex requires Android NDK 27.0.12077973
+- package_info_plus requires Android NDK 27.0.12077973
+- path_provider_android requires Android NDK 27.0.12077973
+- share_plus requires Android NDK 27.0.12077973
+- shared_preferences_android requires Android NDK 27.0.12077973
+- speech_to_text requires Android NDK 27.0.12077973
+Fix this issue by using the highest Android NDK version (they are backward compatible).
+Add the following to /home/runner/work/window_calc/window_calc/android/app/build.gradle:
 
-FAILURE: Build completed with 3 failures.
+    android {
+        ndkVersion = "27.0.12077973"
+        ...
+    }
+
+
+FAILURE: Build completed with 2 failures.
 
 1: Task failed with an exception.
 -----------
 * Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 16
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
 
 * What went wrong:
 A problem occurred evaluating project ':speech_to_text'.
-> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
+> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -83,11 +103,12 @@ A problem occurred evaluating project ':speech_to_text'.
 
 2: Task failed with an exception.
 -----------
+* Where:
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
+
 * What went wrong:
-A problem occurred configuring project ':speech_to_text'.
-> Failed to notify project evaluation listener.
-   > Cannot invoke method substring() on null object
-   > compileSdkVersion is not specified. Please add it to build.gradle
+A problem occurred evaluating project ':speech_to_text'.
+> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -96,39 +117,40 @@ A problem occurred configuring project ':speech_to_text'.
 > Get more help at https://help.gradle.org.
 ==============================================================================
 
-3: Task failed with an exception.
------------
-* What went wrong:
-Failed to query the value of property 'buildFlowServiceProperty'.
-> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@429a1c06 of type BuildFlowService.Parameters
-   > A problem occurred configuring project ':speech_to_text'.
-      > Failed to notify project evaluation listener.
-         > Cannot invoke method substring() on null object
-         > compileSdkVersion is not specified. Please add it to build.gradle
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 2m 22s
-Running Gradle task 'assembleRelease'...                          143.2s
+BUILD FAILED in 2m 35s
+Running Gradle task 'assembleRelease'...                          155.8s
 Gradle task assembleRelease failed with exit code 1
 
 Running Gradle task 'assembleRelease'...                        
+Your project is configured with Android NDK 23.1.7779620, but the following plugin(s) depend on a different Android NDK version:
+- flutter_exit_app requires Android NDK 27.0.12077973
+- flutter_plugin_android_lifecycle requires Android NDK 27.0.12077973
+- image_picker_android requires Android NDK 27.0.12077973
+- open_filex requires Android NDK 27.0.12077973
+- package_info_plus requires Android NDK 27.0.12077973
+- path_provider_android requires Android NDK 27.0.12077973
+- share_plus requires Android NDK 27.0.12077973
+- shared_preferences_android requires Android NDK 27.0.12077973
+- speech_to_text requires Android NDK 27.0.12077973
+Fix this issue by using the highest Android NDK version (they are backward compatible).
+Add the following to /home/runner/work/window_calc/window_calc/android/app/build.gradle:
 
-FAILURE: Build completed with 3 failures.
+    android {
+        ndkVersion = "27.0.12077973"
+        ...
+    }
+
+
+FAILURE: Build completed with 2 failures.
 
 1: Task failed with an exception.
 -----------
 * Where:
-Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 16
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
 
 * What went wrong:
 A problem occurred evaluating project ':speech_to_text'.
-> Could not get unknown property 'flutter' for extension 'android' of type com.android.build.gradle.LibraryExtension.
+> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -139,11 +161,12 @@ A problem occurred evaluating project ':speech_to_text'.
 
 2: Task failed with an exception.
 -----------
+* Where:
+Build file '/home/runner/.pub-cache/hosted/pub.dev/speech_to_text-7.4.0/android/build.gradle' line: 17
+
 * What went wrong:
-A problem occurred configuring project ':speech_to_text'.
-> Failed to notify project evaluation listener.
-   > Cannot invoke method substring() on null object
-   > compileSdkVersion is not specified. Please add it to build.gradle
+A problem occurred evaluating project ':speech_to_text'.
+> Parameter specified as non-null is null: method com.android.build.gradle.LibraryExtension.setNdkVersion, parameter <set-?>
 
 * Try:
 > Run with --stacktrace option to get the stack trace.
@@ -152,25 +175,8 @@ A problem occurred configuring project ':speech_to_text'.
 > Get more help at https://help.gradle.org.
 ==============================================================================
 
-3: Task failed with an exception.
------------
-* What went wrong:
-Failed to query the value of property 'buildFlowServiceProperty'.
-> Could not isolate value org.jetbrains.kotlin.gradle.plugin.statistics.BuildFlowService$Parameters_Decorated@66c99722 of type BuildFlowService.Parameters
-   > A problem occurred configuring project ':speech_to_text'.
-      > Failed to notify project evaluation listener.
-         > Cannot invoke method substring() on null object
-         > compileSdkVersion is not specified. Please add it to build.gradle
-
-* Try:
-> Run with --stacktrace option to get the stack trace.
-> Run with --info or --debug option to get more log output.
-> Run with --scan to get full insights.
-> Get more help at https://help.gradle.org.
-==============================================================================
-
-BUILD FAILED in 2m 19s
-Running Gradle task 'assembleRelease'...                          140.3s
+BUILD FAILED in 2m 31s
+Running Gradle task 'assembleRelease'...                          152.5s
 Gradle task assembleRelease failed with exit code 1
 
   ╔════════════════════════════════════════════════════════════════════════════╗
