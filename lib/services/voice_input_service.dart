@@ -148,14 +148,22 @@ class VoiceInputService {
     }
   }
 
-  void _onError(SpeechRecognitionError e) {
+  void _onError(dynamic e) {
     // Пока идёт попытка on-device — любую ошибку трактуем как «движка нет»
     // и молча переходим на сеть, чтобы не блокировать замерщика.
     if (_onDeviceAttempt) {
       unawaited(_fallbackToNetwork());
       return;
     }
-    _events.add(VoiceEvent(VoiceState.error, 'ОШИБКА: ${e.errorMsg}'));
+    // speech_to_text 7.4.0 не экспортирует тип SpeechRecognitionError через
+    // публичные импорты → параметр dynamic; errorMsg читаем безопасно.
+    String msg;
+    try {
+      msg = '${e.errorMsg}';
+    } catch (_) {
+      msg = '$e';
+    }
+    _events.add(VoiceEvent(VoiceState.error, 'ОШИБКА: $msg'));
   }
 
   void dispose() {
