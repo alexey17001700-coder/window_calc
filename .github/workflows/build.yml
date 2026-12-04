@@ -34,11 +34,8 @@ jobs:
           sed -i 's/compileSdkVersion .*/compileSdkVersion 36/' android/app/build.gradle
           sed -i 's/minSdkVersion .*/minSdkVersion 23/' android/app/build.gradle
           sed -i 's/targetSdkVersion .*/targetSdkVersion 35/' android/app/build.gradle
-          # NDK: плагины требуют 27.0.12077973, у Flutter 3.24 дефолт 23.1.7779620.
-          # Без этого Gradle падает: "Your project is configured with Android NDK 23.1.7779620".
-          sed -i 's|ndkVersion = .*|ndkVersion = "27.0.12077973"|' android/app/build.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
-          grep -nE 'compileSdk|minSdk|targetSdk|ndkVersion' android/app/build.gradle
+          grep -nE 'compileSdk|minSdk|targetSdk' android/app/build.gradle
       - name: Patch plugin Gradle files (Flutter 3.24 compat)
         run: |
           # speech_to_text 7.x использует flutter.compileSdkVersion и flutter.ndkVersion,
