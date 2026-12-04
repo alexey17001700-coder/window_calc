@@ -1,11 +1,7 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
-import 'services/voice_input_service.dart';
 import 'theme.dart';
 import 'screen_flash.dart';
-import 'utils/dimension_parser.dart';
 
 /// Запись для отмены последней голосовой вставки.
 class _UndoEntry {
