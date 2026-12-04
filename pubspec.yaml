@@ -18,7 +18,6 @@ dependencies:
   open_filex: 4.3.4
   dio: 5.4.0
   flutter_exit_app: ^2.1.2
-  speech_to_text: ^7.0.0
 
 flutter:
   uses-material-design: true
