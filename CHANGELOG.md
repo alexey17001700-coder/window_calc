@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.159+224 — удалена голосовая функция (распознавание речи)
+УДАЛЕНЫ файлы: `lib/services/voice_input_service.dart`, `lib/utils/dimension_parser.dart`, `test/dimension_parser_test.dart`; `lib/measure_sizes.dart` — убраны импорты голоса, класс `_UndoEntry`, поля `_voice/_fragSub/_evSub/_listening/_heard/_voiceError/_pending/_justInserted/_pulseTimer/_undo`, `initState`, методы `_onVoice/_applyVoice/_insert/_specFor/_undoLast/_voiceVisible/_micButton/_voiceCard`, вызовы `_micButton()`/`_voiceCard()` в `build`; `pubspec.yaml` — `speech_to_text: ^7.0.0` удалён, 3.4.158+223 → 3.4.159+224
+
 ## 3.4.158+223 — фикс сборки: тип SpeechRecognitionError не резолвится (speech_to_text 7.4.0)
 `lib/services/voice_input_service.dart`: `_onError(SpeechRecognitionError e)` → `_onError(dynamic e)` (пакет не экспортирует тип → Dart падал: `voice_input_service.dart:151: Type 'SpeechRecognitionError' not found`); `e.errorMsg` читается через try/catch; 3.4.157+222 → 3.4.158+223
 
