@@ -149,18 +149,6 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
   /// Итог в миллиметрах: пункт → поле → мм.
   final Map<String, Map<String, int>> _mm = {};
 
-  // ─── ГОЛОСОВОЙ ЗАМЕР ───────────────────────────────────────────
-  final VoiceInputService _voice = VoiceInputService.instance;
-  StreamSubscription<String>? _fragSub;
-  StreamSubscription<VoiceEvent>? _evSub;
-  bool _listening = false;
-  String _heard = '';
-  String? _voiceError;
-  Object? _pending; // ParsedDimension | ParseAmbiguity
-  String? _justInserted;
-  Timer? _pulseTimer;
-  final List<_UndoEntry> _undo = [];
-
   List<SizeSpec> _specs(String item) => sizeSpecs[item] ?? _fallback;
 
   TextEditingController _ctrl(String item, String field) =>
