@@ -378,7 +378,6 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
             ),
           ),
         ),
-        if (_voiceVisible()) _voiceCard(),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
           child: Row(
