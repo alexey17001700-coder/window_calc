@@ -140,11 +140,6 @@ jobs:
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           echo "version=$VERSION" >> $GITHUB_OUTPUT
-      - name: Upload to Artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
       - name: Prepare upload (APK + version.json)
         run: |
           # GitHub Release УБРАН — обновления раздаёт наш сервер (Caddy, порт 8443).
