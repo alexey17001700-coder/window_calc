@@ -763,7 +763,12 @@ class _HistoryViewState extends State<HistoryView> {
           .where((e) => e.value > 0)
           .map((e) => '${e.key}: ${e.value} ММ')
           .join(', ');
-      if (f.isNotEmpty) sizes.add('$item — $f');
+      final meta = (r.extraMeta[item] ?? const <String, String>{})
+          .entries
+          .map((e) => '${e.key}: ${e.value}')
+          .join(', ');
+      final line = [if (f.isNotEmpty) f, if (meta.isNotEmpty) meta].join(', ');
+      if (line.isNotEmpty) sizes.add('$item — $line');
     });
 
     return Container(
