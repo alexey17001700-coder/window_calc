@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.170+235 — ФИКС: APK качается свежий (cache-busting против кэша сервера)
+`lib/update_checker.dart` — в `downloadAndInstall()` к URL APK добавляется метка времени (`?t=<ms>`) и заголовки `Cache-Control: no-cache` / `Pragma: no-cache`: сервер/CDN мог отдавать закэшированный СТАРЫЙ APK — установка проходила, а версия не менялась; `pubspec.yaml` — 3.4.169+234 → 3.4.170+235
+
 ## 3.4.169+234 — ФИКС: обновление APK больше не срывается (убрано жёсткое закрытие приложения)
 `lib/update_checker.dart` — удалён `FlutterExitApp.exitApp(iosForceExit: true)` и `Future.delayed(1с)` после открытия установщика: content-URI (FileProvider) живёт в процессе приложения, и `exit(0)` обрывал доступ установщика к APK — установка молча срывалась, версия не менялась; удалён неиспользуемый импорт `package:flutter_exit_app/flutter_exit_app.dart`; `pubspec.yaml` — 3.4.168+233 → 3.4.169+234
 
