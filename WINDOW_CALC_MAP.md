@@ -242,6 +242,15 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `const String kCurrency`, `class PriceBook`, `class PriceBookData`, `class Estimate`, `class EstimateView`, `double glassPerM2(`, `int seriesMm(`.
   ИМПОРТЫ: theme, screen_flash.
 
+- **window_extras.dart** — 🧩 EXTRAS · 🟢 · 826 стр.
+  НАЗНАЧЕНИЕ: БЛОК ДОПОВ под чертежом на визуалке — поля ввода по выбранным пунктам (отлив, подоконник, абрис, ПСУЛ).
+  КЛАССЫ: `ExtrasBlock`, `_ExtrasBlockState`.
+  КЛЮЧЕВЫЕ: `extraKindOf()`, `_sync()` (дефолты), `_report()`/`_reportMeta()`/`_reportRollLen()`, `_touch()`, `_metaOf()`, `_abrisRolls()`/`_psulRolls()` (÷ бухта, `.ceil()`).
+  КОНСТАНТЫ: `kRalPopular` (20 RAL), `kBaseColors` (белый/коричневый/серый), `kAbrisRollMs` (21/24 м), `kPsulRollMs` (6/7 м), `kAbrisWidths` (100/150/200).
+  ИСКАТЬ ЗДЕСЬ: поля допов под чертежом, цвет/RAL отлива, класс подоконника, бухты ПСУЛ/абрис, авто-рулоны.
+  ЯКОРЯ: `class ExtrasBlock`, `ExtraKind? extraKindOf(`, `void _report()`, `int _abrisRolls()`.
+  ИМПОРТЫ: theme, measure_sizes.
+
 - **window_visual.dart** — 🎨 UI · 🟢 · 1988 стр.
   НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения.
   КЛАССЫ: `WindowVisual`, `_WindowVisualState`, `_SashChip`, `_GlassChip`, `_Geo`, `_GostPainter`, `_BalconyGeo`, `_BalconyPainter`.
