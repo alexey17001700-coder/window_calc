@@ -543,19 +543,27 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
           ),
           const SizedBox(height: 10),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              _numField('ПСУЛ|ШТ', 'РУЛОНОВ, ШТ'),
-              const Padding(
-                padding: EdgeInsets.only(left: 8, bottom: 10),
-                child: Text('ШТ',
-                    style: TextStyle(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        color: Color(0xFF7E93AC))),
-              ),
+              const Text('БУХТА',
+                  style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.1,
+                      color: Color(0xFF7E93AC))),
+              const SizedBox(width: 8),
+              for (final m in kPsulRollMs) ...[
+                _chip('$m м', _psulRollLen() == m,
+                    () => _touch(() => _psulRoll['ПСУЛ'] = m)),
+                const SizedBox(width: 6),
+              ],
             ],
           ),
+          const SizedBox(height: 6),
+          Text('РУЛОНОВ: ${_psulRolls()} шт · ${_psulMeters()} м',
+              style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.gold)),
         ];
     }
     return const [];
