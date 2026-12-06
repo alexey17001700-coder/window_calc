@@ -67,6 +67,7 @@ class MeasureRecord {
   final List<String> path;
   final List<String> multi;
   final Map<String, Map<String, int>> sizes;
+  final Map<String, Map<String, String>> extraMeta;
   final String glass;
   final int widthMm;
   final int heightMm;
