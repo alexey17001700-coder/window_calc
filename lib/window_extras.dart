@@ -160,9 +160,9 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   List<String> _fieldsOf(String kind) {
     switch (kind) {
       case 'ОТЛИВ':
-        return const ['ГЛУБИНА', 'ДЛИНА'];
+        return const ['ГЛУБИНА', 'ДЛИНА', 'КОЛ-ВО'];
       case 'ПОДОКОННИК':
-        return const ['ГЛУБИНА', 'ДЛИНА'];
+        return const ['ГЛУБИНА', 'ДЛИНА', 'КОЛ-ВО'];
       case 'АБРИС':
         return const ['ДЛИНА'];
       case 'ОТКОСЫ':
