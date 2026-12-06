@@ -432,7 +432,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
               const SizedBox(width: 8),
               for (final w in kAbrisWidths) ...[
                 _chip('$w', (_abrisW['АБРИС'] ?? kAbrisWidths.first) == w,
-                    () => setState(() => _abrisW['АБРИС'] = w)),
+                    () => _touch(() => _abrisW['АБРИС'] = w)),
                 const SizedBox(width: 6),
               ],
             ],
