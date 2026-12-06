@@ -192,9 +192,13 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   int _defaultOf(String kind, String field) {
     switch (kind) {
       case 'ОТЛИВ':
-        return field == 'ГЛУБИНА' ? 100 : widget._baseW + 200;
+        if (field == 'ГЛУБИНА') return 200;
+        if (field == 'КОЛ-ВО') return _isBalcony ? 2 : 1;
+        return widget._baseW + 200;
       case 'ПОДОКОННИК':
-        return field == 'ГЛУБИНА' ? 350 : widget.widthMm + 200;
+        if (field == 'ГЛУБИНА') return _sillDepthMm();
+        if (field == 'КОЛ-ВО') return _isBalcony ? 4 : 1;
+        return widget._baseW + 200;
       case 'АБРИС':
         return widget.widthMm + 2 * widget.heightMm;
       case 'ОТКОСЫ':
