@@ -1288,6 +1288,8 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
       profile: widget.profile,
       brand: widget.brand,
       series: widget.series,
+      psuRolls: _rollsFromMeta('ПСУЛ'),
+      abrisRolls: _rollsFromMeta('АБРИС'),
       book: book,
     );
     return e.isEmpty ? null : e;
