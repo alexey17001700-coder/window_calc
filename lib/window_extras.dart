@@ -490,6 +490,12 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
           const SizedBox(height: 10),
           Row(
             children: [
+              _numField('ОТЛИВ|КОЛ-ВО', 'КОЛ-ВО, ШТ'),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
               const Text('ЦВЕТ',
                   style: TextStyle(
                       fontSize: 9,
