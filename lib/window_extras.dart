@@ -226,6 +226,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         break;
       case 'ПСУЛ':
         m['РАСШИРЕНИЕ'] = _psul[kind] ?? kPsulRollM.keys.first;
+        m['РУЛОНОВ'] = '${_intOf('ПСУЛ|ШТ')} шт';
         m['МЕТРОВ'] = '${_psulMeters()} м';
         break;
     }
