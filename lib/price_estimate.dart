@@ -123,6 +123,8 @@ class PriceBookData {
   final double ebbPerM;
   final double slopePerM;
   final double psuPerM;
+  final double psuPerRoll;
+  final double abrisPerRoll;
   final double strippingPerM2;
   final double installPerM2;
   final double installMin;
