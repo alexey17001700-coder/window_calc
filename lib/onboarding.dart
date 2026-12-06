@@ -951,6 +951,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     m.forEach((k, v) => merged[k] = v);
                     _sizes = merged;
                   }),
+                  onMeta: (m) => setState(() => _extraMeta = m),
                 ),
               ],
             ),
