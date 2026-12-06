@@ -400,10 +400,10 @@ Estimate buildEstimate({
               bk.slopePerM));
           break;
         case 'ПСУЛ':
-          // Цена ТОЛЬКО за рулон (6 м). Рулоны не заданы — считаем из длины
-          // (верх + 2 бока, без низа).
+          // Цена ТОЛЬКО за рулон (бухта 6/7 м). Рулоны не заданы — считаем из
+          // длины (верх + 2 бока, без низа) по ВЫБРАННОЙ бухте.
           final psuLen = (w + 0.2) + 2 * (h + 0.2);
-          final psuR = psuRolls > 0 ? psuRolls : (psuLen / 6.0).ceil();
+          final psuR = psuRolls > 0 ? psuRolls : (psuLen / psuRollM).ceil();
           lines.add(EstimateLine('ПСУЛ · рулон',
               (psuR < 1 ? 1 : psuR).toDouble(), 'рул.', bk.psuPerRoll));
           break;
