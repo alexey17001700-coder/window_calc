@@ -406,10 +406,13 @@ Estimate buildEstimate({
               'Отлив · $ebbN шт', ebbAr, 'м²', bk.ebbPerM));
           break;
         case 'С ПОДОКОННИКОМ':
-          // Подоконник: длина = ширина + 200 мм (запас). ЦЕНА ЗА М²:
-          // площадь = длина × глубина × количество.
+          // ДЛИНА — СУММАРНАЯ из интерфейса. У ББ 4 подоконника:
+          // 2 от окна + 2 от низа двери. Фолбэк: (ширина окна + 200) × кол-во.
+          // ЦЕНА ЗА М²: площадь = суммарная длина × глубина.
           final sillN = sillQty < 1 ? 1 : sillQty;
-          final sillLen = (w + 0.2) * sillN;
+          final wwS = winWidthMm > 0 ? winWidthMm / 1000.0 : w;
+          final sillLen =
+              sillLenMm > 0 ? sillLenMm / 1000.0 : (wwS + 0.2) * sillN;
           final sillAr = _round2(sillLen * (sillDepthMm / 1000.0));
           lines.add(EstimateLine(
               'Подоконник · $sillN шт', sillAr, 'м²', bk.sillPerM));
