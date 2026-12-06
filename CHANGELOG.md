@@ -28,8 +28,6 @@
 ## 3.4.161+226 — цвет/RAL/класс/расширения допов уходят в замерный лист и историю
 `lib/window_extras.dart` — +`onMeta` (колбэк наверх), `_metaOf()` (ОТЛИВ→ЦВЕТ, ПОДОКОННИК→КЛАСС, АБРИС→ШИРИНА/РУЛОНОВ, ПСУЛ→РАСШИРЕНИЕ/МЕТРОВ), `_reportMeta()`, `_touch()` (5 мест смены → сразу наверх); `lib/onboarding.dart` — +поле `_extraMeta`, `onMeta: (m) => setState(...)`, `extraMeta: _extraMeta` в замерный лист и историю; `lib/measure_sheet.dart` — +параметр `extraMeta`, `_sizesLine()` склеивает размеры+мета, `_sizeItem()` +строка мета; `lib/measure_history.dart` — +поле `extraMeta`, `toJson`/`fromJson`, строка «РАЗМЕРЫ» в карточке +мета; `pubspec.yaml` — 3.4.160+225 → 3.4.161+226
 
-## 3.4.160+225 — блок допов под чертежом на визуалке
-НОВЫЙ `lib/window_extras.dart`: константы `kRalPopular` (20 RAL), `kBaseColors` (БЕЛЫЙ/КОРИЧНЕВЫЙ/СЕРЫЙ), `kPsulRollM` (15×30 / 10×20, рулон 6 м), `kAbrisWidths` (100/150/200), `kAbrisRollM` (21 м), функция `extraKindOf`, виджет `ExtrasBlock`; `lib/onboarding.dart` — +импорт `window_extras.dart`, в `_visualStepOld()` после `WindowVisual` +`ExtrasBlock` (ОТЛИВ: глубина×длина+цвет 3 кнопки/RAL; ПОДОКОННИК: глубина×длина+БЮДЖЕТ/ДОРОГОЙ; АБРИС: ширина 100/150/200×длина+рулоны ÷21; ПСУЛ: 15×30/10×20+шт, метры = шт×6); `pubspec.yaml` — 3.4.159+224 → 3.4.160+225
 
 
 
