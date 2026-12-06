@@ -999,6 +999,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       series: _series,
       psuRolls: _extraRolls['ПСУЛ'] ?? 0,
       abrisRolls: _extraRolls['АБРИС'] ?? 0,
+      psuRollM: _extraRollLen['ПСУЛ'] ?? 6,
+      abrisRollM: _extraRollLen['АБРИС'] ?? 21,
     );
     return EstimateView(
       estimate: estimate,
