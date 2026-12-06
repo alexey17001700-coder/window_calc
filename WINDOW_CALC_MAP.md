@@ -238,6 +238,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   КЛАССЫ: `PriceBook`, `PriceBookData`, `EstimateLine`, `Estimate`, `EstimateView`, `_EsGold`, `_EsGhost`.
   КЛЮЧЕВЫЕ: `kCurrency`, `glassPerM2()`, `seriesMm()`, `Estimate.areaM2`/`total`, `_head()`, `_card()`, `_line()`.
   ИСКАТЬ ЗДЕСЬ: цены, надбавки (стеклопакет, профиль, марка), расчёт сметы, экран сметы.
+  ЛОГИКА: ОТКОСЫ = (ширина+200) + 2×(высота+200) — верх + 2 бока, без низа. ПСУЛ/АБРИС — цена ТОЛЬКО за рулон: длина ÷ метраж бухты (`.ceil()`), бухта приходит параметрами `psuRollM` (6/7) и `abrisRollM` (21/24). АБРИС = ширина + 2×высота.
   ЯКОРЯ: `const String kCurrency`, `class PriceBook`, `class PriceBookData`, `class Estimate`, `class EstimateView`, `double glassPerM2(`, `int seriesMm(`.
   ИМПОРТЫ: theme, screen_flash.
 
