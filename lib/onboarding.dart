@@ -102,6 +102,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   /// метры) — уходят в замерный лист и историю.
   Map<String, Map<String, String>> _extraMeta = const {};
 
+  /// Число рулонов по допам (ПСУЛ, АБРИС) — для сметы (цена за рулон).
+  Map<String, int> _extraRolls = const {};
+
   /// Размеры, введённые ТАПОМ ПО ЦИФРЕ прямо на чертеже (ММ).
   /// Ключ — имя поля: ШИРИНА, ВЫСОТА, ШИРИНА ОКНА, ВЫСОТА ОКНА,
   /// ШИРИНА ДВЕРИ.
