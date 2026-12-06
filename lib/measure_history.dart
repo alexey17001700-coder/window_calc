@@ -150,6 +150,7 @@ class MeasureRecord {
         'path': path,
         'multi': multi,
         'sizes': sizes,
+        'extraMeta': extraMeta,
         'glass': glass,
         'widthMm': widthMm,
         'heightMm': heightMm,
