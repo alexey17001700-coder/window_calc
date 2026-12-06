@@ -391,7 +391,10 @@ Estimate buildEstimate({
           lines.add(EstimateLine('Подоконник', w, 'м.п.', bk.sillPerM));
           break;
         case 'С ОТКОСАМИ':
-          lines.add(EstimateLine('Откосы (периметр)', perim, 'м.п.',
+          // Откосы: ВЕРХ (общая ширина) + 2 БОКА (выс. двери / макс. высота).
+          // Низ НЕ считается. Запас по 100 мм с каждой стороны.
+          final slopeLen = _round2((w + 0.2) + 2 * (h + 0.2));
+          lines.add(EstimateLine('Откосы (верх + 2 бока)', slopeLen, 'м.п.',
               bk.slopePerM));
           break;
         case 'ПСУЛ':
