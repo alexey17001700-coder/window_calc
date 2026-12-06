@@ -104,6 +104,8 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   final Map<String, String> _psul = {};
   final Map<String, String> _podClass = {};
   final Map<String, int> _abrisW = {};
+  final Map<String, int> _abrisRoll = {};
+  final Map<String, int> _psulRoll = {};
 
   @override
   void initState() {
