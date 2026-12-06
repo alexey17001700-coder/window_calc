@@ -154,6 +154,8 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         return const ['ГЛУБИНА', 'ДЛИНА'];
       case 'АБРИС':
         return const ['ДЛИНА'];
+      case 'ОТКОСЫ':
+        return const ['ГЛУБИНА', 'ДЛИНА'];
       case 'ПСУЛ':
         return const [];
     }
