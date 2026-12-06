@@ -149,7 +149,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       case 'АБРИС':
         return const ['ДЛИНА'];
       case 'ПСУЛ':
-        return const ['ШТ'];
+        return const [];
     }
     return const [];
   }
