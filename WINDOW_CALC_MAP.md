@@ -229,6 +229,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   КЛАССЫ: `MeasureSheetView`, `_MeasureSheetViewState`, `_SheetGold`, `_SheetGhost`.
   КЛЮЧЕВЫЕ: `_widthMm`/`_heightMm` (габариты), `_balcony`, `_winW`/`_doorW`, `_glassLine`, `_recipientSheet()`, `_recipientTile()`, `_head()`, `_orderChip()`, `_drawingBlock()`, `_block()`, `_sizesBlock()`, `_sizeItem()`, `_sheetButton()`, `_pdfRow()`, `_sendRow()`, `_snack()`.
   ИСКАТЬ ЗДЕСЬ: текст листа, строки спецификации, кнопки отправки, выбор адресата, фото, PDF.
+  ЛОГИКА: размеры допов приходят из `_sizes` (дефолты подставляет `window_extras.dart`); мета-данные (цвет/RAL/класс/бухта) — из `extraMeta`. `_sizesLine()` склеивает размеры + мета; «РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ» — только если размеров реально нет.
   ЯКОРЯ: `class MeasureSheetView`, `String get _glassLine`, `int get _widthMm`, `bool get _balcony`, `Widget _recipientSheet()`, `Widget _sendRow()`, `Widget _pdfRow()`.
   ИМПОРТЫ: theme, screen_flash, measure_media, price_estimate, price_settings, sheet_recipient, sheet_visual, window_visual.
 
