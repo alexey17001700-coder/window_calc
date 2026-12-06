@@ -408,10 +408,11 @@ Estimate buildEstimate({
               (psuR < 1 ? 1 : psuR).toDouble(), 'рул.', bk.psuPerRoll));
           break;
         case 'АБРИС':
-          // Цена ТОЛЬКО за рулон (21 м). Рулоны не заданы — считаем из длины.
-          final abrisLen = w + 2 * h; // периметр без низа, м
+          // Цена ТОЛЬКО за рулон (бухта 21/24 м). Рулоны не заданы — считаем из
+          // длины (3 стороны, без низа) по ВЫБРАННОЙ бухте.
+          final abrisLen = w + 2 * h; // 3 стороны, м
           final abrisR =
-              abrisRolls > 0 ? abrisRolls : (abrisLen / 21.0).ceil();
+              abrisRolls > 0 ? abrisRolls : (abrisLen / abrisRollM).ceil();
           lines.add(EstimateLine('Абрис · рулон',
               (abrisR < 1 ? 1 : abrisR).toDouble(), 'рул.', bk.abrisPerRoll));
           break;
