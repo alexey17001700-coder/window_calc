@@ -33,6 +33,7 @@ class MeasureRecord {
     this.path = const [],
     this.multi = const [],
     this.sizes = const {},
+    this.extraMeta = const {},
     this.glass = '',
     this.widthMm = 0,
     this.heightMm = 0,
