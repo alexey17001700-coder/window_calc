@@ -72,6 +72,7 @@ class ExtrasBlock extends StatefulWidget {
     required this.onChanged,
     this.onMeta,
     this.onRolls,
+    this.onRollLen,
   });
 
   /// Выбранная комплектация (например ['С ОТЛИВОМ', 'ПСУЛ']).
