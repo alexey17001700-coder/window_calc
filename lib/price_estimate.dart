@@ -402,10 +402,12 @@ Estimate buildEstimate({
               (psuR < 1 ? 1 : psuR).toDouble(), 'рул.', bk.psuPerRoll));
           break;
         case 'АБРИС':
-          if (abrisRolls > 0) {
-            lines.add(EstimateLine('Абрис · рулон', abrisRolls.toDouble(),
-                'рул.', bk.abrisPerRoll));
-          }
+          // Цена ТОЛЬКО за рулон (21 м). Рулоны не заданы — считаем из длины.
+          final abrisLen = w + 2 * h; // периметр без низа, м
+          final abrisR =
+              abrisRolls > 0 ? abrisRolls : (abrisLen / 21.0).ceil();
+          lines.add(EstimateLine('Абрис · рулон',
+              (abrisR < 1 ? 1 : abrisR).toDouble(), 'рул.', bk.abrisPerRoll));
           break;
         case 'ОТМАЗКА':
           lines.add(
