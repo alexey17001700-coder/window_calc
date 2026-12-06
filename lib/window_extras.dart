@@ -272,19 +272,30 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
 
   int _intOf(String key) => int.tryParse(_c[key]?.text.trim() ?? '') ?? 0;
 
+  /// Метраж бухты абриса (м) — выбранный или по умолчанию.
+  int _abrisRollLen() => _abrisRoll['АБРИС'] ?? kAbrisRollMs.first;
+
+  /// Метраж бухты ПСУЛ (м) — выбранный или по умолчанию.
+  int _psulRollLen() => _psulRoll['ПСУЛ'] ?? kPsulRollMs.first;
+
+  /// Рулоны абриса: длина (м) / бухта, округление ВВЕРХ.
   int _abrisRolls() {
     final len = _intOf('АБРИС|ДЛИНА');
     if (len <= 0) return 0;
     final meters = len / 1000.0;
-    final rolls = (meters / kAbrisRollM).ceil();
+    final rolls = (meters / _abrisRollLen()).ceil();
     return rolls < 1 ? 1 : rolls;
   }
 
-  int _psulMeters() {
-    final pcs = _intOf('ПСУЛ|ШТ');
-    final rollM = kPsulRollM[_psul['ПСУЛ']] ?? 6;
-    return pcs * rollM;
+  /// Рулоны ПСУЛ: 3 стороны (ширина + высота × 2) / бухта, округление ВВЕРХ.
+  int _psulRolls() {
+    final meters = (widget.widthMm / 1000.0) + 2 * (widget.heightMm / 1000.0);
+    final rolls = (meters / _psulRollLen()).ceil();
+    return rolls < 1 ? 1 : rolls;
   }
+
+  /// Метры ПСУЛ: рулоны × метраж бухты.
+  int _psulMeters() => _psulRolls() * _psulRollLen();
 
   Color _swatch(String name) {
     switch (name) {
