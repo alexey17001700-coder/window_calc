@@ -195,6 +195,12 @@ class MeasureRecord {
           ),
         ),
       ),
+      extraMeta: ((j['extraMeta'] as Map?) ?? const {}).map(
+        (k, v) => MapEntry(
+          '$k',
+          ((v as Map?) ?? const {}).map((a, b) => MapEntry('$a', '$b')),
+        ),
+      ),
       glass: (j['glass'] ?? '').toString(),
       widthMm: (j['widthMm'] as num?)?.toInt() ?? 0,
       heightMm: (j['heightMm'] as num?)?.toInt() ?? 0,
