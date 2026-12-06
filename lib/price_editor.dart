@@ -91,6 +91,8 @@ List<_Group> _groupsFor() => [
         const _Field('ebbPerM', 'ОТЛИВ', '₽ за м.п.'),
         const _Field('slopePerM', 'ОТКОСЫ', '₽ за м.п.'),
         const _Field('psuPerM', 'ПСУЛ', '₽ за м.п.'),
+        const _Field('psuPerRoll', 'ПСУЛ · РУЛОН', '₽ за рулон'),
+        const _Field('abrisPerRoll', 'АБРИС · РУЛОН', '₽ за рулон'),
         const _Field('strippingPerM2', 'ОТМАЗКА · 1 СТОРОНА', '₽ за м²'),
       ]),
       _Group('МОНТАЖ И ДОСТАВКА', [
