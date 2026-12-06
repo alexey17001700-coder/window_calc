@@ -396,12 +396,10 @@ Estimate buildEstimate({
               bk.slopePerM));
           break;
         case 'ПСУЛ':
-          if (psuRolls > 0) {
-            lines.add(EstimateLine(
-                'ПСУЛ · рулон', psuRolls.toDouble(), 'рул.', bk.psuPerRoll));
-          } else {
-            lines.add(EstimateLine('ПСУЛ', perim, 'м.п.', bk.psuPerM));
-          }
+          // Цена ТОЛЬКО за рулон (6 м). Рулоны не заданы — считаем из периметра.
+          final psuR = psuRolls > 0 ? psuRolls : (perim / 6.0).ceil();
+          lines.add(EstimateLine('ПСУЛ · рулон',
+              (psuR < 1 ? 1 : psuR).toDouble(), 'рул.', bk.psuPerRoll));
           break;
         case 'АБРИС':
           if (abrisRolls > 0) {
