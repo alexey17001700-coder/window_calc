@@ -336,6 +336,9 @@ Estimate buildEstimate({
   int ebbDepthMm = 200,
   int sillQty = 1,
   int sillDepthMm = 500,
+  int winWidthMm = 0,
+  int ebbLenMm = 0,
+  int sillLenMm = 0,
   PriceBookData? book,
 }) {
   final bk = book ?? PriceBookData.standard;
