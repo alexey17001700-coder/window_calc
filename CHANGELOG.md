@@ -28,7 +28,5 @@
 ## 3.4.158+223 — фикс сборки: тип SpeechRecognitionError не резолвится (speech_to_text 7.4.0)
 `lib/services/voice_input_service.dart`: `_onError(SpeechRecognitionError e)` → `_onError(dynamic e)` (пакет не экспортирует тип → Dart падал: `voice_input_service.dart:151: Type 'SpeechRecognitionError' not found`); `e.errorMsg` читается через try/catch; 3.4.157+222 → 3.4.158+223
 
-## 3.4.157+222 — фикс сборки: NDK 27 для плагинов (flutter.ndkVersion = null)
-`.github/workflows/build.yml`: шаг `Set Android SDK levels` +`sed` для `ndkVersion` в `android/app/build.gradle` → `"27.0.12077973"`; шаг `Patch plugin Gradle files` — в sed-цикл плагинов +`s/flutter\.ndkVersion/"27.0.12077973"/g`, в map `project.ext.flutter` +поле `ndkVersion` (было: `flutter.ndkVersion` = null → Gradle падал на `speech_to_text-7.4.0/android/build.gradle:17`: `setNdkVersion ... parameter <set-?> is null`); 3.4.156+221 → 3.4.157+222
 
 
