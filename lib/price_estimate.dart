@@ -98,6 +98,8 @@ class PriceBookData {
     this.ebbPerM = PriceBook.ebbPerM,
     this.slopePerM = PriceBook.slopePerM,
     this.psuPerM = PriceBook.psuPerM,
+    this.psuPerRoll = PriceBook.psuPerRoll,
+    this.abrisPerRoll = PriceBook.abrisPerRoll,
     this.strippingPerM2 = PriceBook.strippingPerM2,
     this.installPerM2 = PriceBook.installPerM2,
     this.installMin = PriceBook.installMin,
