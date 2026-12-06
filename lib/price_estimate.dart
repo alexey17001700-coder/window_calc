@@ -69,7 +69,9 @@ class PriceBook {
   static const double sillPerM = 1400; // подоконник, ₽/м.п.
   static const double ebbPerM = 1200; // отлив, ₽/м.п.
   static const double slopePerM = 900; // откосы, ₽/м.п.
-  static const double psuPerM = 250; // ПСУЛ, ₽/м.п.
+  static const double psuPerM = 250; // ПСУЛ, ₽/м.п. (старое поле, в смете не используется)
+  static const double psuPerRoll = 1500; // ПСУЛ, ₽/рулон (6 м)
+  static const double abrisPerRoll = 3000; // абрис, ₽/рулон (21 м)
   static const double strippingPerM2 = 400; // отмазка, ₽/м² (одна сторона)
 
   /// Монтаж и доставка.
