@@ -103,6 +103,11 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   void initState() {
     super.initState();
     _sync();
+    // Дефолтные размеры должны уходить наверх сразу, иначе в Замерном листе
+    // будет «РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ», хотя поля уже заполнены авто-значениями.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _report();
+    });
   }
 
   @override
