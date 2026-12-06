@@ -934,6 +934,20 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     _sashModes = m;
                   }),
                 ),
+                const SizedBox(height: 12),
+                // БЛОК ДОПОВ: под чертежом — выбранные пункты комплектации
+                // с полями размеров (отлив, подоконник, абрис, ПСУЛ).
+                ExtrasBlock(
+                  parts: _multi,
+                  widthMm: _isBalcony ? _balconyTotalW : _mmOf('ШИРИНА'),
+                  heightMm: _mmOf('ВЫСОТА'),
+                  initial: _sizes,
+                  onChanged: (m) => setState(() {
+                    final merged = Map<String, Map<String, int>>.from(_sizes);
+                    m.forEach((k, v) => merged[k] = v);
+                    _sizes = merged;
+                  }),
+                ),
               ],
             ),
           ),
