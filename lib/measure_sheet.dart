@@ -72,6 +72,10 @@ class MeasureSheetView extends StatefulWidget {
   /// Размеры: пункт → поле → МИЛЛИМЕТРЫ.
   final Map<String, Map<String, int>> sizes;
 
+  /// Дополнительные данные допов: пункт → (ЦВЕТ / КЛАСС / РАСШИРЕНИЕ /
+  /// РУЛОНОВ / МЕТРОВ). Пусто — допов с данными нет.
+  final Map<String, Map<String, String>> extraMeta;
+
   /// Выбранный стеклопакет ('' — не выбран).
   final String glass;
 
