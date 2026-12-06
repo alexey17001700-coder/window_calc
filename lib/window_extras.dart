@@ -198,6 +198,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         final v = int.tryParse(_c['$k|$f']?.text.trim() ?? '');
         if (v != null && v > 0) m[f] = v;
       }
+      if (k == 'ПСУЛ') m['РУЛОНОВ'] = _psulRolls();
       if (m.isNotEmpty) out[k] = m;
     }
     widget.onChanged(out);
