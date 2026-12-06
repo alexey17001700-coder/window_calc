@@ -413,7 +413,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
             children: [
               for (final c in const ['БЮДЖЕТ', 'ДОРОГОЙ']) ...[
                 _chip(c, (_podClass['ПОДОКОННИК'] ?? 'БЮДЖЕТ') == c,
-                    () => setState(() => _podClass['ПОДОКОННИК'] = c)),
+                    () => _touch(() => _podClass['ПОДОКОННИК'] = c)),
                 const SizedBox(width: 8),
               ],
             ],
