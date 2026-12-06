@@ -231,6 +231,20 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
     cb(out);
   }
 
+  /// Метраж выбранной бухты по допам: ПСУЛ (6/7 м), АБРИС (21/24 м).
+  void _reportRollLen() {
+    final cb = widget.onRollLen;
+    if (cb == null) return;
+    final out = <String, int>{};
+    for (final part in widget.parts) {
+      final k = extraKindOf(part);
+      if (k == null) continue;
+      if (k == 'ПСУЛ') out['ПСУЛ'] = _psulRollLen();
+      if (k == 'АБРИС') out['АБРИС'] = _abrisRollLen();
+    }
+    cb(out);
+  }
+
   /// Дополнительные данные допа: цвет/RAL, класс, расширение, ширина,
   /// рулоны, метры. Уходит в замерный лист и историю.
   Map<String, String> _metaOf(String kind) {
