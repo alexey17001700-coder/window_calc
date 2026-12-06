@@ -394,10 +394,13 @@ Estimate buildEstimate({
     for (final p in parts) {
       switch (p) {
         case 'С ОТЛИВОМ':
-          // Отлив: длина = ширина + 200 мм (запас). ЦЕНА ЗА М²:
-          // площадь = длина × глубина × количество.
+          // Отлив ставится на ОКОННУЮ часть (не на дверь). ДЛИНА — СУММАРНАЯ
+          // из интерфейса; фолбэк: (ширина окна + 200) × кол-во.
+          // ЦЕНА ЗА М²: площадь = суммарная длина × глубина.
           final ebbN = ebbQty < 1 ? 1 : ebbQty;
-          final ebbLen = (w + 0.2) * ebbN;
+          final wwE = winWidthMm > 0 ? winWidthMm / 1000.0 : w;
+          final ebbLen =
+              ebbLenMm > 0 ? ebbLenMm / 1000.0 : (wwE + 0.2) * ebbN;
           final ebbAr = _round2(ebbLen * (ebbDepthMm / 1000.0));
           lines.add(EstimateLine(
               'Отлив · $ebbN шт', ebbAr, 'м²', bk.ebbPerM));
