@@ -80,6 +80,10 @@ class ExtrasBlock extends StatefulWidget {
   /// Отдаёт размеры допов наверх (в замерный лист).
   final ValueChanged<Map<String, Map<String, int>>> onChanged;
 
+  /// Отдаёт ДОПОЛНИТЕЛЬНЫЕ данные допов (цвет/RAL, класс, расширение,
+  /// ширина абриса, рулоны, метры) — для замерного листа и истории.
+  final ValueChanged<Map<String, Map<String, String>>>? onMeta;
+
   @override
   State<ExtrasBlock> createState() => _ExtrasBlockState();
 }
