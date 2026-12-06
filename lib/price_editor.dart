@@ -213,6 +213,8 @@ class _PriceFormState extends State<_PriceForm> {
       ebbPerM: _val('ebbPerM'),
       slopePerM: _val('slopePerM'),
       psuPerM: _val('psuPerM'),
+      psuPerRoll: _val('psuPerRoll'),
+      abrisPerRoll: _val('abrisPerRoll'),
       strippingPerM2: _val('strippingPerM2'),
       installPerM2: _val('installPerM2'),
       installMin: _val('installMin'),
