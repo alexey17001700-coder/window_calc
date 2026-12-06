@@ -238,11 +238,13 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         break;
       case 'АБРИС':
         m['ШИРИНА'] = '${_abrisW[kind] ?? kAbrisWidths.first} мм';
+        m['БУХТА'] = '${_abrisRollLen()} м';
         m['РУЛОНОВ'] = '${_abrisRolls()} шт';
         break;
       case 'ПСУЛ':
         m['РАСШИРЕНИЕ'] = _psul[kind] ?? kPsulRollM.keys.first;
-        m['РУЛОНОВ'] = '${_intOf('ПСУЛ|ШТ')} шт';
+        m['БУХТА'] = '${_psulRollLen()} м';
+        m['РУЛОНОВ'] = '${_psulRolls()} шт';
         m['МЕТРОВ'] = '${_psulMeters()} м';
         break;
     }
