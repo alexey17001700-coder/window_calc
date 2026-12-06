@@ -189,15 +189,28 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
     return 500;
   }
 
+  /// Ширина дверной части балконного блока (общая − оконная).
+  int get _doorW {
+    final d = widget.widthMm - widget.winWidthMm;
+    return d > 0 ? d : widget.widthMm;
+  }
+
   int _defaultOf(String kind, String field) {
     switch (kind) {
       case 'ОТЛИВ':
         if (field == 'ГЛУБИНА') return 200;
         if (field == 'КОЛ-ВО') return _isBalcony ? 2 : 1;
-        return widget._baseW + 200;
+        // ДЛИНА — СУММАРНАЯ по всем отливам. Отлив идёт на ОКОННУЮ часть
+        // (не на дверь): (ширина окна + 200) × кол-во. Правится вручную.
+        final ebbN = _isBalcony ? 2 : 1;
+        return ebbN * (widget._baseW + 200);
       case 'ПОДОКОННИК':
         if (field == 'ГЛУБИНА') return _sillDepthMm();
         if (field == 'КОЛ-ВО') return _isBalcony ? 4 : 1;
+        // ДЛИНА — СУММАРНАЯ. У ББ 4 подоконника: 2 от окна + 2 от низа двери.
+        if (_isBalcony) {
+          return 2 * (widget._baseW + 200) + 2 * (_doorW + 200);
+        }
         return widget._baseW + 200;
       case 'АБРИС':
         return widget.widthMm + 2 * widget.heightMm;
