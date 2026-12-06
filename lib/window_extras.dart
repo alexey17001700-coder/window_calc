@@ -85,6 +85,9 @@ class ExtrasBlock extends StatefulWidget {
   /// ширина абриса, рулоны, метры) — для замерного листа и истории.
   final ValueChanged<Map<String, Map<String, String>>>? onMeta;
 
+  /// Отдаёт число РУЛОНОВ по допам (ПСУЛ, АБРИС) — для сметы (цена за рулон).
+  final ValueChanged<Map<String, int>>? onRolls;
+
   @override
   State<ExtrasBlock> createState() => _ExtrasBlockState();
 }
