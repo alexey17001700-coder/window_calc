@@ -176,7 +176,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   int _defaultOf(String kind, String field) {
     switch (kind) {
       case 'ОТЛИВ':
-        return field == 'ГЛУБИНА' ? 100 : _baseW + 200;
+        return field == 'ГЛУБИНА' ? 100 : widget._baseW + 200;
       case 'ПОДОКОННИК':
         return field == 'ГЛУБИНА' ? 350 : widget.widthMm + 200;
       case 'АБРИС':
