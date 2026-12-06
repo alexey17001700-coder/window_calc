@@ -1078,6 +1078,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       path: List<String>.from(_picked),
       multi: List<String>.from(_multi),
       sizes: _sizes,
+      extraMeta: _extraMeta,
       glass: glass,
       widthMm: w,
       heightMm: h,
