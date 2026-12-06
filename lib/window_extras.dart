@@ -459,7 +459,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
             children: [
               for (final e in kPsulRollM.keys) ...[
                 _chip(e, (_psul['ПСУЛ'] ?? kPsulRollM.keys.first) == e,
-                    () => setState(() => _psul['ПСУЛ'] = e)),
+                    () => _touch(() => _psul['ПСУЛ'] = e)),
                 const SizedBox(width: 8),
               ],
             ],
