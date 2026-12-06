@@ -281,7 +281,8 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       final k = extraKindOf(part);
       if (k == null) continue;
       final m = _metaOf(k);
-      if (m.isNotEmpty) out[k] = m;
+      // Ключ — название пункта (как в замерном листе и истории).
+      if (m.isNotEmpty) out[part] = m;
     }
     cb(out);
   }
