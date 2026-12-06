@@ -338,7 +338,6 @@ Estimate buildEstimate({
   final w = widthMm / 1000.0; // м
   final h = heightMm / 1000.0; // м
   final area = _round2(w * h);
-  final perim = _round2(2 * (w + h));
 
   if (area > 0) {
     // ── Изделие ───────────────────────────────────────────────
