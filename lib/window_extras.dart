@@ -665,7 +665,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
     if (res == '__RAL__') {
       final ral = await _pickRal();
       if (!mounted || ral == null) return;
-      setState(() => _color[kind] = ral);
+      _touch(() => _color[kind] = ral);
     } else {
       setState(() => _color[kind] = res);
     }
