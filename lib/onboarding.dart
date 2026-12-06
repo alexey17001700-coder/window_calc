@@ -955,6 +955,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     _sizes = merged;
                   }),
                   onMeta: (m) => setState(() => _extraMeta = m),
+                  onRolls: (r) => setState(() => _extraRolls = r),
                 ),
               ],
             ),
