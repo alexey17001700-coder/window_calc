@@ -1266,6 +1266,13 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
         SheetRecipient.factory => null,
       };
 
+  /// Число рулонов допа из мета-строки «РУЛОНОВ: N шт».
+  int _rollsFromMeta(String kind) {
+    final s = widget.extraMeta[kind]?['РУЛОНОВ'] ?? '';
+    final m = RegExp(r'\d+').firstMatch(s);
+    return m == null ? 0 : (int.tryParse(m.group(0)!) ?? 0);
+  }
+
   /// СМЕТА под адресата — по ЕГО прайсу из настроек.
   /// null — считать нечего или цену показывать не нужно.
   Future<Estimate?> _estimateFor(SheetRecipient r) async {
