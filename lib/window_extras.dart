@@ -667,7 +667,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       if (!mounted || ral == null) return;
       _touch(() => _color[kind] = ral);
     } else {
-      setState(() => _color[kind] = res);
+      _touch(() => _color[kind] = res);
     }
   }
 
