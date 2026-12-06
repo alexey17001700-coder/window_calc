@@ -185,6 +185,8 @@ class PriceBookData {
       ebbPerM: _d(j['ebbPerM'], d.ebbPerM),
       slopePerM: _d(j['slopePerM'], d.slopePerM),
       psuPerM: _d(j['psuPerM'], d.psuPerM),
+      psuPerRoll: _d(j['psuPerRoll'], d.psuPerRoll),
+      abrisPerRoll: _d(j['abrisPerRoll'], d.abrisPerRoll),
       strippingPerM2: _d(j['strippingPerM2'], d.strippingPerM2),
       installPerM2: _d(j['installPerM2'], d.installPerM2),
       installMin: _d(j['installMin'], d.installMin),
