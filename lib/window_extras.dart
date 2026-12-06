@@ -170,6 +170,11 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         return field == 'ГЛУБИНА' ? 350 : widget.widthMm + 200;
       case 'АБРИС':
         return widget.widthMm + 2 * widget.heightMm;
+      case 'ОТКОСЫ':
+        // Глубина откоса — 150 мм; длина = верх + 2 бока (как в смете).
+        return field == 'ГЛУБИНА'
+            ? 150
+            : (widget.widthMm + 200) + 2 * (widget.heightMm + 200);
       case 'ПСУЛ':
         return 1;
     }
