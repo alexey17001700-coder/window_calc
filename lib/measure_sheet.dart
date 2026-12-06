@@ -1048,6 +1048,21 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
           ],
         ),
         const SizedBox(height: 7),
+        if ((widget.extraMeta[item] ?? const <String, String>{}).isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(left: 21, bottom: 6),
+            child: Text(
+              (widget.extraMeta[item] ?? const <String, String>{})
+                  .entries
+                  .map((e) => '${e.key}: ${e.value}')
+                  .join(' · '),
+              style: const TextStyle(
+                fontSize: 10.5,
+                fontWeight: FontWeight.w800,
+                color: AppColors.goldLight,
+              ),
+            ),
+          ),
         if (rows.isEmpty)
           const Padding(
             padding: EdgeInsets.only(left: 21),
