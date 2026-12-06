@@ -330,6 +330,8 @@ Estimate buildEstimate({
   String series = '',
   int psuRolls = 0,
   int abrisRolls = 0,
+  int psuRollM = 6,
+  int abrisRollM = 21,
   PriceBookData? book,
 }) {
   final bk = book ?? PriceBookData.standard;
