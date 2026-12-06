@@ -204,7 +204,9 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         if (v != null && v > 0) m[f] = v;
       }
       if (k == 'ПСУЛ') m['РУЛОНОВ'] = _psulRolls();
-      if (m.isNotEmpty) out[k] = m;
+      // Ключ — НАЗВАНИЕ пункта комплектации (напр. 'С ПОДОКОННИКОМ'),
+      // а не вид допа: замерный лист ищет размеры по названию пункта.
+      if (m.isNotEmpty) out[part] = m;
     }
     widget.onChanged(out);
     _reportMeta();
