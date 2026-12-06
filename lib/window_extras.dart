@@ -348,6 +348,8 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         return Icons.table_bar_rounded;
       case 'АБРИС':
         return Icons.crop_square_rounded;
+      case 'ОТКОСЫ':
+        return Icons.architecture_rounded;
       case 'ПСУЛ':
         return Icons.linear_scale_rounded;
     }
