@@ -95,6 +95,10 @@ class ExtrasBlock extends StatefulWidget {
   /// Отдаёт число РУЛОНОВ по допам (ПСУЛ, АБРИС) — для сметы (цена за рулон).
   final ValueChanged<Map<String, int>>? onRolls;
 
+  /// Отдаёт МЕТРАЖ выбранной бухты по допам (ПСУЛ 6/7 м, АБРИС 21/24 м) —
+  /// чтобы смета считала рулоны по выбранной бухте.
+  final ValueChanged<Map<String, int>>? onRollLen;
+
   @override
   State<ExtrasBlock> createState() => _ExtrasBlockState();
 }
