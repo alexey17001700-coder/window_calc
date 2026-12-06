@@ -145,6 +145,8 @@ class PriceBookData {
         'ebbPerM': ebbPerM,
         'slopePerM': slopePerM,
         'psuPerM': psuPerM,
+        'psuPerRoll': psuPerRoll,
+        'abrisPerRoll': abrisPerRoll,
         'strippingPerM2': strippingPerM2,
         'installPerM2': installPerM2,
         'installMin': installMin,
