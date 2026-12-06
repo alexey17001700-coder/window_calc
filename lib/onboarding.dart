@@ -950,6 +950,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ExtrasBlock(
                   parts: _multi,
                   widthMm: _isBalcony ? _balconyTotalW : _mmOf('ШИРИНА'),
+                  winWidthMm: _isBalcony ? _balconyWinMm : 0,
                   heightMm: _mmOf('ВЫСОТА'),
                   initial: _sizes,
                   onChanged: (m) => setState(() {
