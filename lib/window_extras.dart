@@ -176,6 +176,8 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       _psul.putIfAbsent(k, () => kPsulRollM.keys.first);
       _podClass.putIfAbsent(k, () => 'БЮДЖЕТ');
       _abrisW.putIfAbsent(k, () => kAbrisWidths.first);
+      _abrisRoll.putIfAbsent(k, () => kAbrisRollMs.first);
+      _psulRoll.putIfAbsent(k, () => kPsulRollMs.first);
       for (final f in _fieldsOf(k)) {
         final key = '$k|$f';
         if (_c.containsKey(key)) continue;
