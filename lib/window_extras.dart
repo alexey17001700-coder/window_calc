@@ -58,6 +58,7 @@ String? extraKindOf(String part) {
   if (p.contains('ПОДОКОННИК')) return 'ПОДОКОННИК';
   if (p.contains('АБРИС')) return 'АБРИС';
   if (p.contains('ПСУЛ')) return 'ПСУЛ';
+  if (p.contains('ОТКОС')) return 'ОТКОСЫ';
   return null;
 }
 
