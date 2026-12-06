@@ -182,6 +182,49 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       if (m.isNotEmpty) out[k] = m;
     }
     widget.onChanged(out);
+    _reportMeta();
+  }
+
+  /// Дополнительные данные допа: цвет/RAL, класс, расширение, ширина,
+  /// рулоны, метры. Уходит в замерный лист и историю.
+  Map<String, String> _metaOf(String kind) {
+    final m = <String, String>{};
+    switch (kind) {
+      case 'ОТЛИВ':
+        m['ЦВЕТ'] = _color[kind] ?? kBaseColors.first;
+        break;
+      case 'ПОДОКОННИК':
+        m['КЛАСС'] = _podClass[kind] ?? 'БЮДЖЕТ';
+        break;
+      case 'АБРИС':
+        m['ШИРИНА'] = '${_abrisW[kind] ?? kAbrisWidths.first} мм';
+        m['РУЛОНОВ'] = '${_abrisRolls()} шт';
+        break;
+      case 'ПСУЛ':
+        m['РАСШИРЕНИЕ'] = _psul[kind] ?? kPsulRollM.keys.first;
+        m['МЕТРОВ'] = '${_psulMeters()} м';
+        break;
+    }
+    return m;
+  }
+
+  void _reportMeta() {
+    final cb = widget.onMeta;
+    if (cb == null) return;
+    final out = <String, Map<String, String>>{};
+    for (final part in widget.parts) {
+      final k = extraKindOf(part);
+      if (k == null) continue;
+      final m = _metaOf(k);
+      if (m.isNotEmpty) out[k] = m;
+    }
+    cb(out);
+  }
+
+  /// Изменить состояние и сразу отдать данные наверх.
+  void _touch(VoidCallback fn) {
+    setState(fn);
+    _report();
   }
 
   int _intOf(String key) => int.tryParse(_c[key]?.text.trim() ?? '') ?? 0;
