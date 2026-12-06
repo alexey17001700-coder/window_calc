@@ -212,9 +212,20 @@ class UpdateChecker {
       final dir = await getApplicationDocumentsDirectory();
       final savePath = '${dir.path}/update.apk';
 
+      // 2.1. CACHE-BUSTING: сервер/CDN может отдать закэшированный СТАРЫЙ APK,
+      // из-за чего установка проходит, а версия не меняется. Добавляем метку
+      // времени к URL — гарантированно свежий файл.
+      final base = Uri.parse(apkUrl);
+      final bustUrl = base.replace(queryParameters: {
+        ...base.queryParameters,
+        't': DateTime.now().millisecondsSinceEpoch.toString(),
+      });
+
       // 3. Скачиваем через http stream
       final client = http.Client();
-      final request = http.Request('GET', Uri.parse(apkUrl));
+      final request = http.Request('GET', bustUrl);
+      request.headers['Cache-Control'] = 'no-cache';
+      request.headers['Pragma'] = 'no-cache';
       final streamed = await client.send(request);
       if (streamed.statusCode != 200) {
         client.close();
