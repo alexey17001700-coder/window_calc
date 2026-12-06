@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.171+236 — ФИКС: длина отлива на балконном блоке считается по ширине ОКНА
+`lib/window_extras.dart` — у `ExtrasBlock` новый параметр `winWidthMm` и геттер `_baseW`: длина отлива = (ширина окна + 200), а не (общая ширина блока + 200) — отлив ставится под окно, а не под всю ширину блока; `lib/onboarding.dart` — передаётся `winWidthMm: _isBalcony ? _balconyWinMm : 0`; `pubspec.yaml` — 3.4.170+235 → 3.4.171+236
+
 ## 3.4.170+235 — ФИКС: APK качается свежий (cache-busting против кэша сервера)
 `lib/update_checker.dart` — в `downloadAndInstall()` к URL APK добавляется метка времени (`?t=<ms>`) и заголовки `Cache-Control: no-cache` / `Pragma: no-cache`: сервер/CDN мог отдавать закэшированный СТАРЫЙ APK — установка проходила, а версия не менялась; `pubspec.yaml` — 3.4.169+234 → 3.4.170+235
 
