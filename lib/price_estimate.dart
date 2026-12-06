@@ -396,7 +396,18 @@ Estimate buildEstimate({
               bk.slopePerM));
           break;
         case 'ПСУЛ':
-          lines.add(EstimateLine('ПСУЛ', perim, 'м.п.', bk.psuPerM));
+          if (psuRolls > 0) {
+            lines.add(EstimateLine(
+                'ПСУЛ · рулон', psuRolls.toDouble(), 'рул.', bk.psuPerRoll));
+          } else {
+            lines.add(EstimateLine('ПСУЛ', perim, 'м.п.', bk.psuPerM));
+          }
+          break;
+        case 'АБРИС':
+          if (abrisRolls > 0) {
+            lines.add(EstimateLine('Абрис · рулон', abrisRolls.toDouble(),
+                'рул.', bk.abrisPerRoll));
+          }
           break;
         case 'ОТМАЗКА':
           lines.add(
