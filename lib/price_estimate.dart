@@ -391,10 +391,22 @@ Estimate buildEstimate({
     for (final p in parts) {
       switch (p) {
         case 'С ОТЛИВОМ':
-          lines.add(EstimateLine('Отлив', w, 'м.п.', bk.ebbPerM));
+          // Отлив: длина = ширина + 200 мм (запас). ЦЕНА ЗА М²:
+          // площадь = длина × глубина × количество.
+          final ebbN = ebbQty < 1 ? 1 : ebbQty;
+          final ebbLen = (w + 0.2) * ebbN;
+          final ebbAr = _round2(ebbLen * (ebbDepthMm / 1000.0));
+          lines.add(EstimateLine(
+              'Отлив · $ebbN шт', ebbAr, 'м²', bk.ebbPerM));
           break;
         case 'С ПОДОКОННИКОМ':
-          lines.add(EstimateLine('Подоконник', w, 'м.п.', bk.sillPerM));
+          // Подоконник: длина = ширина + 200 мм (запас). ЦЕНА ЗА М²:
+          // площадь = длина × глубина × количество.
+          final sillN = sillQty < 1 ? 1 : sillQty;
+          final sillLen = (w + 0.2) * sillN;
+          final sillAr = _round2(sillLen * (sillDepthMm / 1000.0));
+          lines.add(EstimateLine(
+              'Подоконник · $sillN шт', sillAr, 'м²', bk.sillPerM));
           break;
         case 'С ОТКОСАМИ':
           // Откосы: ВЕРХ (общая ширина) + 2 БОКА (выс. двери / макс. высота).
