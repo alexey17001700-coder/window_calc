@@ -1,0 +1,672 @@
+import 'package:flutter/material.dart';
+
+import 'theme.dart';
+
+/// ═══════════════════════════════════════════════════════════════════
+///  БЛОК ДОПОВ ПОД ЧЕРТЕЖОМ (визуальный замер)  ·  v3.4.160
+///  Показывает ВЫБРАННЫЕ пункты комплектации и даёт ввести их размеры.
+///  Значения по умолчанию считаются от габаритов изделия, но замерщик
+///  может их скорректировать вручную.
+/// ═══════════════════════════════════════════════════════════════════
+
+/// Популярные RAL для отливов.
+const List<String> kRalPopular = [
+  'RAL 9016 БЕЛЫЙ',
+  'RAL 9010',
+  'RAL 9003',
+  'RAL 9005 ЧЁРНЫЙ',
+  'RAL 7016 АНТРАЦИТ',
+  'RAL 7021',
+  'RAL 7015',
+  'RAL 8017 КОРИЧНЕВЫЙ',
+  'RAL 8014',
+  'RAL 8019',
+  'RAL 7011',
+  'RAL 7035',
+  'RAL 7004',
+  'RAL 6005',
+  'RAL 6021',
+  'RAL 5005',
+  'RAL 5010',
+  'RAL 3005',
+  'RAL 2004',
+  'RAL 1015',
+];
+
+/// Базовые цвета отлива (без RAL).
+const List<String> kBaseColors = ['БЕЛЫЙ', 'КОРИЧНЕВЫЙ', 'СЕРЫЙ'];
+
+/// Расширения ПСУЛ: подпись → метраж рулона (м).
+const Map<String, int> kPsulRollM = {'15×30': 6, '10×20': 6};
+
+/// Ширина абриса (мм) — варианты выбора.
+const List<int> kAbrisWidths = [100, 150, 200];
+
+/// Метраж рулона абриса, м.
+const int kAbrisRollM = 21;
+
+/// Вид допа по названию пункта комплектации (null — доп без блока).
+String? extraKindOf(String part) {
+  final p = part.toUpperCase();
+  if (p.contains('ОТЛИВ')) return 'ОТЛИВ';
+  if (p.contains('ПОДОКОННИК')) return 'ПОДОКОННИК';
+  if (p.contains('АБРИС')) return 'АБРИС';
+  if (p.contains('ПСУЛ')) return 'ПСУЛ';
+  return null;
+}
+
+/// Блок допов под чертежом. Пусто — если выбранных допов нет.
+class ExtrasBlock extends StatefulWidget {
+  const ExtrasBlock({
+    super.key,
+    required this.parts,
+    required this.widthMm,
+    required this.heightMm,
+    required this.initial,
+    required this.onChanged,
+  });
+
+  /// Выбранная комплектация (например ['С ОТЛИВОМ', 'ПСУЛ']).
+  final List<String> parts;
+
+  /// Габариты изделия (ММ) — для расчёта значений по умолчанию.
+  final int widthMm;
+  final int heightMm;
+
+  /// Уже введённые размеры (ММ) — чтобы не терять при возврате.
+  final Map<String, Map<String, int>> initial;
+
+  /// Отдаёт размеры допов наверх (в замерный лист).
+  final ValueChanged<Map<String, Map<String, int>>> onChanged;
+
+  @override
+  State<ExtrasBlock> createState() => _ExtrasBlockState();
+}
+
+class _ExtrasBlockState extends State<ExtrasBlock> {
+  final Map<String, TextEditingController> _c = {};
+  final Map<String, String> _color = {};
+  final Map<String, String> _psul = {};
+  final Map<String, String> _podClass = {};
+  final Map<String, int> _abrisW = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(covariant ExtrasBlock old) {
+    super.didUpdateWidget(old);
+    if (!_sameParts(old.parts, widget.parts)) _sync();
+  }
+
+  @override
+  void dispose() {
+    for (final c in _c.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  bool _sameParts(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  List<String> _fieldsOf(String kind) {
+    switch (kind) {
+      case 'ОТЛИВ':
+        return const ['ГЛУБИНА', 'ДЛИНА'];
+      case 'ПОДОКОННИК':
+        return const ['ГЛУБИНА', 'ДЛИНА'];
+      case 'АБРИС':
+        return const ['ДЛИНА'];
+      case 'ПСУЛ':
+        return const ['ШТ'];
+    }
+    return const [];
+  }
+
+  int _defaultOf(String kind, String field) {
+    switch (kind) {
+      case 'ОТЛИВ':
+        return field == 'ГЛУБИНА' ? 100 : widget.widthMm + 200;
+      case 'ПОДОКОННИК':
+        return field == 'ГЛУБИНА' ? 350 : widget.widthMm + 200;
+      case 'АБРИС':
+        return widget.widthMm + 2 * widget.heightMm;
+      case 'ПСУЛ':
+        return 1;
+    }
+    return 0;
+  }
+
+  void _sync() {
+    for (final part in widget.parts) {
+      final k = extraKindOf(part);
+      if (k == null) continue;
+      _color.putIfAbsent(k, () => kBaseColors.first);
+      _psul.putIfAbsent(k, () => kPsulRollM.keys.first);
+      _podClass.putIfAbsent(k, () => 'БЮДЖЕТ');
+      _abrisW.putIfAbsent(k, () => kAbrisWidths.first);
+      for (final f in _fieldsOf(k)) {
+        final key = '$k|$f';
+        if (_c.containsKey(key)) continue;
+        final init = widget.initial[k]?[f];
+        final val = (init != null && init > 0) ? init : _defaultOf(k, f);
+        _c[key] = TextEditingController(text: val > 0 ? '$val' : '');
+      }
+    }
+  }
+
+  void _report() {
+    final out = <String, Map<String, int>>{};
+    for (final part in widget.parts) {
+      final k = extraKindOf(part);
+      if (k == null) continue;
+      final m = <String, int>{};
+      for (final f in _fieldsOf(k)) {
+        final v = int.tryParse(_c['$k|$f']?.text.trim() ?? '');
+        if (v != null && v > 0) m[f] = v;
+      }
+      if (m.isNotEmpty) out[k] = m;
+    }
+    widget.onChanged(out);
+  }
+
+  int _intOf(String key) => int.tryParse(_c[key]?.text.trim() ?? '') ?? 0;
+
+  int _abrisRolls() {
+    final len = _intOf('АБРИС|ДЛИНА');
+    if (len <= 0) return 0;
+    final meters = len / 1000.0;
+    final rolls = (meters / kAbrisRollM).ceil();
+    return rolls < 1 ? 1 : rolls;
+  }
+
+  int _psulMeters() {
+    final pcs = _intOf('ПСУЛ|ШТ');
+    final rollM = kPsulRollM[_psul['ПСУЛ']] ?? 6;
+    return pcs * rollM;
+  }
+
+  Color _swatch(String name) {
+    switch (name) {
+      case 'БЕЛЫЙ':
+        return Colors.white;
+      case 'КОРИЧНЕВЫЙ':
+        return const Color(0xFF6B4A2B);
+      case 'СЕРЫЙ':
+        return const Color(0xFF8A8F94);
+    }
+    return AppColors.gold;
+  }
+
+  IconData _iconOf(String kind) {
+    switch (kind) {
+      case 'ОТЛИВ':
+        return Icons.water_drop_rounded;
+      case 'ПОДОКОННИК':
+        return Icons.table_bar_rounded;
+      case 'АБРИС':
+        return Icons.crop_square_rounded;
+      case 'ПСУЛ':
+        return Icons.linear_scale_rounded;
+    }
+    return Icons.build_rounded;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final kinds = <String>[];
+    for (final p in widget.parts) {
+      final k = extraKindOf(p);
+      if (k != null && !kinds.contains(k)) kinds.add(k);
+    }
+    if (kinds.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: 4),
+        for (final k in kinds) ...[
+          _card(k),
+          const SizedBox(height: 8),
+        ],
+      ],
+    );
+  }
+
+  Widget _card(String kind) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0E1626),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: AppColors.gold.withOpacity(0.30)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(_iconOf(kind), size: 15, color: AppColors.gold),
+              const SizedBox(width: 8),
+              Text(
+                kind,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1.2,
+                  color: Colors.white,
+                ),
+              ),
+              const Spacer(),
+              if (kind == 'АБРИС')
+                Text(
+                  'РУЛОНОВ: ${_abrisRolls()}',
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.goldLight,
+                  ),
+                ),
+              if (kind == 'ПСУЛ')
+                Text(
+                  '= ${_psulMeters()} М',
+                  style: const TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.goldLight,
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ..._bodyOf(kind),
+        ],
+      ),
+    );
+  }
+
+  List<Widget> _bodyOf(String kind) {
+    switch (kind) {
+      case 'ОТЛИВ':
+        return [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _numField('ОТЛИВ|ГЛУБИНА', 'ГЛУБИНА'),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Text('×',
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF7E93AC))),
+              ),
+              _numField('ОТЛИВ|ДЛИНА', 'ДЛИНА'),
+              const Padding(
+                padding: EdgeInsets.only(left: 8, bottom: 10),
+                child: Text('ММ',
+                    style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF7E93AC))),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const Text('ЦВЕТ',
+                  style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.1,
+                      color: Color(0xFF7E93AC))),
+              const SizedBox(width: 10),
+              _colorChip('ОТЛИВ'),
+            ],
+          ),
+        ];
+      case 'ПОДОКОННИК':
+        return [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _numField('ПОДОКОННИК|ГЛУБИНА', 'ГЛУБИНА'),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Text('×',
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF7E93AC))),
+              ),
+              _numField('ПОДОКОННИК|ДЛИНА', 'ДЛИНА'),
+              const Padding(
+                padding: EdgeInsets.only(left: 8, bottom: 10),
+                child: Text('ММ',
+                    style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF7E93AC))),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              for (final c in const ['БЮДЖЕТ', 'ДОРОГОЙ']) ...[
+                _chip(c, (_podClass['ПОДОКОННИК'] ?? 'БЮДЖЕТ') == c,
+                    () => setState(() => _podClass['ПОДОКОННИК'] = c)),
+                const SizedBox(width: 8),
+              ],
+            ],
+          ),
+        ];
+      case 'АБРИС':
+        return [
+          Row(
+            children: [
+              const Text('ШИРИНА',
+                  style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.1,
+                      color: Color(0xFF7E93AC))),
+              const SizedBox(width: 8),
+              for (final w in kAbrisWidths) ...[
+                _chip('$w', (_abrisW['АБРИС'] ?? kAbrisWidths.first) == w,
+                    () => setState(() => _abrisW['АБРИС'] = w)),
+                const SizedBox(width: 6),
+              ],
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _numField('АБРИС|ДЛИНА', 'ДЛИНА'),
+              const Padding(
+                padding: EdgeInsets.only(left: 8, bottom: 10),
+                child: Text('ММ',
+                    style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF7E93AC))),
+              ),
+            ],
+          ),
+        ];
+      case 'ПСУЛ':
+        return [
+          Row(
+            children: [
+              for (final e in kPsulRollM.keys) ...[
+                _chip(e, (_psul['ПСУЛ'] ?? kPsulRollM.keys.first) == e,
+                    () => setState(() => _psul['ПСУЛ'] = e)),
+                const SizedBox(width: 8),
+              ],
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _numField('ПСУЛ|ШТ', 'РУЛОНОВ, ШТ'),
+              const Padding(
+                padding: EdgeInsets.only(left: 8, bottom: 10),
+                child: Text('ШТ',
+                    style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF7E93AC))),
+              ),
+            ],
+          ),
+        ];
+    }
+    return const [];
+  }
+
+  Widget _numField(String key, String label) {
+    final c = _c[key]!;
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 8.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 1.1,
+              color: Color(0xFF7E93AC),
+            ),
+          ),
+          const SizedBox(height: 4),
+          Container(
+            height: 38,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: BoxDecoration(
+              color: const Color(0xFF0A1220),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.gold.withOpacity(0.35)),
+            ),
+            child: Center(
+              child: TextField(
+                controller: c,
+                keyboardType: TextInputType.number,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                ),
+                decoration: const InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  contentPadding: EdgeInsets.zero,
+                ),
+                onChanged: (_) => setState(_report),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _chip(String label, bool active, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: active ? AppColors.gold.withOpacity(0.18) : const Color(0xFF0A1220),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: active ? AppColors.gold : AppColors.gold.withOpacity(0.30),
+          ),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 0.6,
+            color: active ? AppColors.goldLight : const Color(0xFFB9C6D6),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _colorChip(String kind) {
+    final cur = _color[kind] ?? kBaseColors.first;
+    return GestureDetector(
+      onTap: () => _pickColor(kind),
+      behavior: HitTestBehavior.opaque,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0A1220),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: AppColors.gold.withOpacity(0.35)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 14,
+              height: 14,
+              decoration: BoxDecoration(
+                color: _swatch(cur),
+                borderRadius: BorderRadius.circular(3),
+                border: Border.all(color: Colors.white24),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              cur,
+              style: const TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(width: 6),
+            const Icon(Icons.expand_more_rounded, size: 16, color: AppColors.gold),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _pickColor(String kind) async {
+    final res = await showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: const Color(0xFF0E1626),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 14),
+            const Text(
+              'ЦВЕТ ОТЛИВА',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.4,
+                color: AppColors.gold,
+              ),
+            ),
+            const SizedBox(height: 10),
+            for (final c in kBaseColors)
+              ListTile(
+                leading: Container(
+                  width: 22,
+                  height: 22,
+                  decoration: BoxDecoration(
+                    color: _swatch(c),
+                    borderRadius: BorderRadius.circular(5),
+                    border: Border.all(color: Colors.white24),
+                  ),
+                ),
+                title: Text(
+                  c,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: Colors.white,
+                  ),
+                ),
+                onTap: () => Navigator.pop(ctx, c),
+              ),
+            ListTile(
+              leading: const Icon(Icons.palette_rounded, color: AppColors.gold),
+              title: const Text(
+                'RAL',
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.gold,
+                ),
+              ),
+              onTap: () => Navigator.pop(ctx, '__RAL__'),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || res == null) return;
+    if (res == '__RAL__') {
+      final ral = await _pickRal();
+      if (!mounted || ral == null) return;
+      setState(() => _color[kind] = ral);
+    } else {
+      setState(() => _color[kind] = res);
+    }
+  }
+
+  Future<String?> _pickRal() {
+    return showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: const Color(0xFF0E1626),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(height: 14),
+            const Text(
+              'ПОПУЛЯРНЫЕ RAL',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w900,
+                letterSpacing: 1.4,
+                color: AppColors.gold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Flexible(
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: kRalPopular.length,
+                itemBuilder: (c, i) => ListTile(
+                  dense: true,
+                  title: Text(
+                    kRalPopular[i],
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                  onTap: () => Navigator.pop(ctx, kRalPopular[i]),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+  }
+}
