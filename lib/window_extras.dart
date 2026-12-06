@@ -68,6 +68,7 @@ class ExtrasBlock extends StatefulWidget {
     super.key,
     required this.parts,
     required this.widthMm,
+    this.winWidthMm = 0,
     required this.heightMm,
     required this.initial,
     required this.onChanged,
