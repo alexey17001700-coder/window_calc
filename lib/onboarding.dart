@@ -1087,6 +1087,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       abrisRolls: _extraRolls['АБРИС'] ?? 0,
       psuRollM: _extraRollLen['ПСУЛ'] ?? 6,
       abrisRollM: _extraRollLen['АБРИС'] ?? 21,
+      winWidthMm: _isBalcony ? _balconyWinMm : 0,
+      ebbLenMm: _sizes['С ОТЛИВОМ']?['ДЛИНА'] ?? 0,
+      ebbDepthMm: _sizes['С ОТЛИВОМ']?['ГЛУБИНА'] ?? 200,
+      ebbQty: _sizes['С ОТЛИВОМ']?['КОЛ-ВО'] ?? 1,
+      sillLenMm: _sizes['С ПОДОКОННИКОМ']?['ДЛИНА'] ?? 0,
+      sillDepthMm: _sizes['С ПОДОКОННИКОМ']?['ГЛУБИНА'] ?? 500,
+      sillQty: _sizes['С ПОДОКОННИКОМ']?['КОЛ-ВО'] ?? 1,
     );
     final modes = _sashModes.length == _sashCount
         ? _sashModes
