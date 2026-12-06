@@ -398,8 +398,10 @@ Estimate buildEstimate({
               bk.slopePerM));
           break;
         case 'ПСУЛ':
-          // Цена ТОЛЬКО за рулон (6 м). Рулоны не заданы — считаем из периметра.
-          final psuR = psuRolls > 0 ? psuRolls : (perim / 6.0).ceil();
+          // Цена ТОЛЬКО за рулон (6 м). Рулоны не заданы — считаем из длины
+          // (верх + 2 бока, без низа).
+          final psuLen = (w + 0.2) + 2 * (h + 0.2);
+          final psuR = psuRolls > 0 ? psuRolls : (psuLen / 6.0).ceil();
           lines.add(EstimateLine('ПСУЛ · рулон',
               (psuR < 1 ? 1 : psuR).toDouble(), 'рул.', bk.psuPerRoll));
           break;
