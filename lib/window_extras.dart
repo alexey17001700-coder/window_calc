@@ -209,6 +209,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
     widget.onChanged(out);
     _reportMeta();
     _reportRolls();
+    _reportRollLen();
   }
 
   /// Число рулонов по допам: ПСУЛ (шт рулонов) и АБРИС (расчёт из длины).
