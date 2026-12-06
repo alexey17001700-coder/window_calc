@@ -186,7 +186,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       for (final f in _fieldsOf(k)) {
         final key = '$k|$f';
         if (_c.containsKey(key)) continue;
-        final init = widget.initial[k]?[f];
+        final init = widget.initial[part]?[f];
         final val = (init != null && init > 0) ? init : _defaultOf(k, f);
         _c[key] = TextEditingController(text: val > 0 ? '$val' : '');
       }
