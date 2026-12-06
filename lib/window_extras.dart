@@ -215,8 +215,8 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       final k = extraKindOf(part);
       if (k == null) continue;
       if (k == 'ПСУЛ') {
-        final pcs = _intOf('ПСУЛ|ШТ');
-        if (pcs > 0) out['ПСУЛ'] = pcs;
+        final r = _psulRolls();
+        if (r > 0) out['ПСУЛ'] = r;
       } else if (k == 'АБРИС') {
         final r = _abrisRolls();
         if (r > 0) out['АБРИС'] = r;
