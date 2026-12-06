@@ -12,6 +12,7 @@ import 'measure_sheet.dart';
 import 'order_number.dart';
 import 'price_estimate.dart';
 import 'window_visual.dart';
+import 'window_extras.dart';
 import 'work_tree.dart';
 import 'guide_layer.dart';
 
