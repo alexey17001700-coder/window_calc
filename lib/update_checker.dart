@@ -239,9 +239,9 @@ class UpdateChecker {
         return 'Открыть установщик не удалось: ${result.message}';
       }
 
-      // Даем установщику время открыться и закрываем текущее приложение
-      await Future.delayed(const Duration(seconds: 1));
-      await FlutterExitApp.exitApp(iosForceExit: true);
+      // Установщик открыт. Приложение НЕ закрываем жёстко: content-URI (FileProvider)
+      // живёт в нашем процессе — exit(0) обрывает доступ установщика к APK, и
+      // установка молча срывается. Android сам закроет приложение после установки.
 
       return 'Установщик открыт (${(size / 1024 / 1024).toStringAsFixed(1)} МБ)';
     } catch (e) {
