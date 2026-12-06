@@ -187,6 +187,26 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
     }
     widget.onChanged(out);
     _reportMeta();
+    _reportRolls();
+  }
+
+  /// Число рулонов по допам: ПСУЛ (шт рулонов) и АБРИС (расчёт из длины).
+  void _reportRolls() {
+    final cb = widget.onRolls;
+    if (cb == null) return;
+    final out = <String, int>{};
+    for (final part in widget.parts) {
+      final k = extraKindOf(part);
+      if (k == null) continue;
+      if (k == 'ПСУЛ') {
+        final pcs = _intOf('ПСУЛ|ШТ');
+        if (pcs > 0) out['ПСУЛ'] = pcs;
+      } else if (k == 'АБРИС') {
+        final r = _abrisRolls();
+        if (r > 0) out['АБРИС'] = r;
+      }
+    }
+    cb(out);
   }
 
   /// Дополнительные данные допа: цвет/RAL, класс, расширение, ширина,
