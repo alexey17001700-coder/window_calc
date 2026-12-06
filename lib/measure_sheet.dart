@@ -1358,8 +1358,13 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
   /// «ШИРИНА: 1300 мм · ВЫСОТА: 1400 мм» — размеры одного пункта.
   String _sizesLine(String item) {
     final f = widget.sizes[item];
-    if (f == null || f.isEmpty) return 'РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ';
-    return f.entries.map((e) => '${e.key}: ${e.value} мм').join(' · ');
+    final meta = widget.extraMeta[item] ?? const <String, String>{};
+    final parts = <String>[
+      if (f != null) ...f.entries.map((e) => '${e.key}: ${e.value} мм'),
+      ...meta.entries.map((e) => '${e.key}: ${e.value}'),
+    ];
+    if (parts.isEmpty) return 'РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ';
+    return parts.join(' · ');
   }
 
   /// Отправить замер на сервер Штаба; нет сети — замер уходит в очередь.
