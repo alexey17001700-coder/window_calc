@@ -506,6 +506,29 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
               ),
             ],
           ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              const Text('БУХТА',
+                  style: TextStyle(
+                      fontSize: 9,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.1,
+                      color: Color(0xFF7E93AC))),
+              const SizedBox(width: 8),
+              for (final m in kAbrisRollMs) ...[
+                _chip('$m м', _abrisRollLen() == m,
+                    () => _touch(() => _abrisRoll['АБРИС'] = m)),
+                const SizedBox(width: 6),
+              ],
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text('РУЛОНОВ: ${_abrisRolls()} шт',
+              style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.gold)),
         ];
       case 'ПСУЛ':
         return [
