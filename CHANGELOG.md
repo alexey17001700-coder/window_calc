@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.166+231 — смета считает рулоны по ВЫБРАННОЙ бухте (ПСУЛ 6/7 м, АБРИС 21/24 м)
+`lib/price_estimate.dart` — `buildEstimate` +параметры `psuRollM = 6` и `abrisRollM = 21`; фолбэк рулонов ПСУЛ/АБРИС теперь делит на выбранную бухту, а не на жёсткие 6.0/21.0; `lib/window_extras.dart` — +колбэк `onRollLen` и метод `_reportRollLen()`, отдаёт метраж бухты наверх; `lib/onboarding.dart` — +`_extraRollLen`, `onRollLen` в `ExtrasBlock`, метраж передан в оба вызова `buildEstimate` (смета и история); `pubspec.yaml` — 3.4.165+230 → 3.4.166+231
+
 ## 3.4.165+230 — АБРИС и ПСУЛ: выбор метража бухты (21/24 м и 6/7 м), рулоны = длина ÷ бухта (ceil)
 `lib/window_extras.dart` — +константы `kAbrisRollMs` [21, 24] и `kPsulRollMs` [6, 7]; +состояние `_abrisRoll`/`_psulRoll`; +`_abrisRollLen()`/`_psulRollLen()`; `_abrisRolls()` = длина(м) ÷ бухта (ceil); +`_psulRolls()` = (ширина + высота×2) ÷ бухта (ceil); `_psulMeters()` = рулоны × бухта; в UI АБРИС и ПСУЛ +выбор БУХТЫ (чипы) и строка «РУЛОНОВ: N шт»; ПСУЛ: убрано ручное поле «РУЛОНОВ, ШТ» (теперь авто); `_metaOf` +«БУХТА»; `pubspec.yaml` — 3.4.164+229 → 3.4.165+230
 
