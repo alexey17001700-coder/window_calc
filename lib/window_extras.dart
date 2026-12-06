@@ -42,8 +42,14 @@ const Map<String, int> kPsulRollM = {'15×30': 6, '10×20': 6};
 /// Ширина абриса (мм) — варианты выбора.
 const List<int> kAbrisWidths = [100, 150, 200];
 
-/// Метраж рулона абриса, м.
+/// Варианты метража бухты абриса, м (по умолчанию первый).
+const List<int> kAbrisRollMs = [21, 24];
+
+/// Метраж рулона абриса по умолчанию, м.
 const int kAbrisRollM = 21;
+
+/// Варианты метража бухты ПСУЛ, м (по умолчанию первый).
+const List<int> kPsulRollMs = [6, 7];
 
 /// Вид допа по названию пункта комплектации (null — доп без блока).
 String? extraKindOf(String part) {
