@@ -1011,6 +1011,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       path: _picked,
       multi: _multi,
       sizes: _sizes,
+      extraMeta: _extraMeta,
       glass: glass,
       profile: _profile,
       brand: _brand,
