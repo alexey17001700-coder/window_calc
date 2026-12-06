@@ -122,6 +122,13 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 > Подтверждено `get_workflow_status`: прогон 47636838309, результат success, 2026-12-06T10:08:37Z.
 > Предыдущая зелёная — 3.4.160+225 (блок допов). Откат по умолчанию — на 3.4.161+226.
 
+### 3.4.167+232 — ФИКС: дефолтные размеры допов (подоконник и др.) снова попадают в Замерный лист
+- ФАЙЛЫ: `lib/window_extras.dart` — `_report()`, `_reportMeta()`, `_sync()`; `pubspec.yaml` — 3.4.166+231 → 3.4.167+232.
+- ПРИЧИНА: `ExtrasBlock` отдавал размеры под ключом ВИДА допа (`'ПОДОКОННИК'`), а Замерный лист ищет их по НАЗВАНИЮ пункта комплектации (`'С ПОДОКОННИКОМ'`, `measure_sheet.dart:610` → `items = widget.multi`). Ключи не совпадали → `widget.sizes['С ПОДОКОННИКОМ']` = null → «РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ».
+- КАК: в `_report()` и `_reportMeta()` ключ результата теперь `part` (название пункта), а не `k` (вид допа); в `_sync()` чтение ранее введённого значения тоже по `part`. Колбэки сметы (`onRolls`/`onRollLen`) НЕ тронуты — там контракт по видам (`'ПСУЛ'`/`'АБРИС'`).
+- СБОРКА: ⏳ не проверял
+- ОТКАТ: вернуть версию 3.4.166+231 и `out[k] = m` в `_report()`/`_reportMeta()`.
+
 ### 3.4.166+231 — смета считает рулоны по ВЫБРАННОЙ бухте (ПСУЛ 6/7 м, АБРИС 21/24 м)
 - ФАЙЛЫ: `lib/price_estimate.dart` — `buildEstimate`; `lib/window_extras.dart` — `onRollLen` + `_reportRollLen()`; `lib/onboarding.dart` — `_extraRollLen` + 2 вызова `buildEstimate`; `pubspec.yaml` — 3.4.165+230 → 3.4.166+231.
 - КАК: `buildEstimate` +параметры `psuRollM = 6`, `abrisRollM = 21`; фолбэк рулонов: `(psuLen / psuRollM).ceil()` и `(abrisLen / abrisRollM).ceil()` (было жёстко 6.0 / 21.0). `ExtrasBlock` +колбэк `onRollLen`, метод `_reportRollLen()` отдаёт `{'ПСУЛ': _psulRollLen(), 'АБРИС': _abrisRollLen()}`, вызывается из `_report()`. В `onboarding.dart` +`_extraRollLen`, `onRollLen: (r) => setState(...)`, метраж уходит в смету (`_estimateStep`) и в историю (`MeasureHistory.add`).
