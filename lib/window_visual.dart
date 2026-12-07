@@ -983,7 +983,7 @@ class _GostPainter extends CustomPainter {
 
     // Промежуточные размеры по ширине — по каждой секции (нижний ряд).
     if (rects.length > 1) {
-      final y = g.wall.bottom + (hasSill || hasDrip ? 30 : 17);
+      final y = g.wall.bottom + 17;
       final ws = _normWidths(sashes, sectionWidths);
       for (var i = 0; i < rects.length; i++) {
         final r = rects[i];
