@@ -963,14 +963,8 @@ class _GostPainter extends CustomPainter {
     _corner90(canvas, g.opening.bottomRight, -1, -1);
 
     // ── КОМПЛЕКТАЦИЯ НА ЧЕРТЕЖЕ ──
-    final hasSill = parts.contains('С ПОДОКОННИКОМ');
-    final hasDrip = parts.contains('С ОТЛИВОМ');
-    if (parts.contains('С ОТКОСАМИ')) _otkos(canvas, g);
-    if (hasSill) _sill(canvas, g.opening, g.opening.bottom);
-    if (hasDrip) {
-      _drip(canvas, g.opening,
-          g.opening.bottom + (hasSill ? 9 : 0));
-    }
+    // Откосы, отлив и подоконник на чертеже НЕ рисуются (приказ Босса):
+    // они показываются полями в блоке допов ПОД чертежом (ExtrasBlock).
 
     // ── РАЗМЕРНЫЕ ЛИНИИ ──
     // Габарит по ширине — сверху, с выносными линиями от углов проёма.
