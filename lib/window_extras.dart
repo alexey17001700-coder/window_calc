@@ -632,6 +632,32 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
                   fontWeight: FontWeight.w800,
                   color: AppColors.gold)),
         ];
+      case 'ОТКОСЫ':
+        return [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _numField('ОТКОСЫ|ВЕРХНИЙ', 'ВЕРХНИЙ'),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                child: Text('×',
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w900,
+                        color: Color(0xFF7E93AC))),
+              ),
+              _numField('ОТКОСЫ|БОКОВЫЕ', 'БОКОВЫЕ'),
+              const Padding(
+                padding: EdgeInsets.only(left: 8, bottom: 10),
+                child: Text('ММ',
+                    style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF7E93AC))),
+              ),
+            ],
+          ),
+        ];
       case 'ПСУЛ':
         return [
           Row(
