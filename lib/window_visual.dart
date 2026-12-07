@@ -1198,50 +1198,6 @@ class _GostPainter extends CustomPainter {
     }
   }
 
-  // ─────────────── ОТКОСЫ ───────────────
-  void _otkos(Canvas canvas, _Geo g) {
-    final left = Path()
-      ..moveTo(g.wall.left, g.opening.top)
-      ..lineTo(g.opening.left, g.opening.top + 10)
-      ..lineTo(g.opening.left, g.opening.bottom - 10)
-      ..lineTo(g.wall.left, g.opening.bottom)
-      ..close();
-    final right = Path()
-      ..moveTo(g.wall.right, g.opening.top)
-      ..lineTo(g.opening.right, g.opening.top + 10)
-      ..lineTo(g.opening.right, g.opening.bottom - 10)
-      ..lineTo(g.wall.right, g.opening.bottom)
-      ..close();
-    for (final p in [left, right]) {
-      canvas.drawPath(p, Paint()..color = const Color(0xFFDCE4EE));
-      canvas.drawPath(p, _line(_ink, 1.0));
-    }
-  }
-
-  // ─────────────── ПОДОКОННИК ───────────────
-  void _sill(Canvas canvas, Rect win, double top) {
-    final r = Rect.fromLTWH(win.left - 8, top, win.width + 16, 9);
-    canvas.drawRect(r, Paint()..color = const Color(0xFFEFF3F8));
-    canvas.drawRect(r, _line(_ink, 1.1));
-    canvas.drawLine(
-      Offset(r.left, r.top + 3.2),
-      Offset(r.right, r.top + 3.2),
-      _line(_ink, 0.7),
-    );
-  }
-
-  // ─────────────── ОТЛИВ ───────────────
-  void _drip(Canvas canvas, Rect win, double top) {
-    final p = Path()
-      ..moveTo(win.left - 10, top)
-      ..lineTo(win.right + 10, top + 2)
-      ..lineTo(win.right + 10, top + 8)
-      ..lineTo(win.left - 10, top + 8)
-      ..close();
-    canvas.drawPath(p, Paint()..color = const Color(0xFFE4EAF2));
-    canvas.drawPath(p, _line(_ink, 1.1));
-  }
-
   // ─────────────── РАЗМЕРЫ ───────────────
   void _dimH(Canvas canvas, double x1, double x2, double y, String label,
       {bool small = false, bool below = false, String? field}) {
