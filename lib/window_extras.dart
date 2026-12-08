@@ -185,7 +185,7 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   /// КИРПИЧКА — 550 мм, ПАНЕЛЬКА — 350 мм, остальные — 500 мм.
   /// Правится вручную в поле ГЛУБИНА.
   int _sillDepthMm() {
-    final h = _houseType.toUpperCase();
+    final h = widget.houseType.toUpperCase();
     if (h.contains('КИРПИЧ')) return 550;
     if (h.contains('ПАНЕЛЬ')) return 350;
     return 500;
