@@ -751,6 +751,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   bool get _isBalcony =>
       _picked.any((p) => p.toUpperCase() == 'БАЛКОННЫЙ БЛОК');
 
+  /// Тип дома из дерева работ: КИРПИЧКА / ПАНЕЛЬКА / ХРУЩЁВКА / СТАЛИНКА /
+  /// ДЕРЕВЯННЫЙ ДОМ / ИЗ БЛОКА. Задаёт глубину подоконника по умолчанию.
+  String get _houseType {
+    for (final p in _picked) {
+      final u = p.toUpperCase();
+      if (u.contains('КИРПИЧ') || u.contains('ПАНЕЛЬ')) return p;
+    }
+    return '';
+  }
+
   /// Толщина профиля (рамы) из дерева: 'ПРОФИЛЬ 60 ММ' / 'ПРОФИЛЬ 70 ММ'.
   /// Выбирается СРАЗУ после изделия (до типа дома) у всех ПВХ-изделий:
   /// окно, балкон, лоджия, балконный блок. Участвует в смете.
