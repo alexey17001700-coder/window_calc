@@ -75,6 +75,7 @@ class ExtrasBlock extends StatefulWidget {
     this.onMeta,
     this.onRolls,
     this.onRollLen,
+    this.houseType = '',
   });
 
   /// Выбранная комплектация (например ['С ОТЛИВОМ', 'ПСУЛ']).
