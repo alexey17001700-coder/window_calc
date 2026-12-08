@@ -555,18 +555,6 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
           const SizedBox(height: 10),
           Row(
             children: [
-              for (final c in const ['КИРПИЧКА', 'ПАНЕЛЬКА', 'ДРУГОЕ']) ...[
-                _chip(c, _houseType == c, () => _touch(() {
-                      _houseType = c;
-                      _c['ПОДОКОННИК|ГЛУБИНА']?.text = '${_sillDepthMm()}';
-                    })),
-                const SizedBox(width: 8),
-              ],
-            ],
-          ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
               for (final c in const ['БЮДЖЕТ', 'ДОРОГОЙ']) ...[
                 _chip(c, (_podClass['ПОДОКОННИК'] ?? 'БЮДЖЕТ') == c,
                     () => _touch(() => _podClass['ПОДОКОННИК'] = c)),
