@@ -178,9 +178,6 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
     return const [];
   }
 
-  /// Тип дома для глубины подоконника ('' = другое → 500 мм).
-  String _houseType = '';
-
   /// Балконный блок: ширина оконной части передана (>0).
   bool get _isBalcony => widget.winWidthMm > 0;
 
