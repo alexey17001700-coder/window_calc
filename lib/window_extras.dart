@@ -112,6 +112,10 @@ class ExtrasBlock extends StatefulWidget {
   /// чтобы смета считала рулоны по выбранной бухте.
   final ValueChanged<Map<String, int>>? onRollLen;
 
+  /// Тип дома из дерева работ (КИРПИЧКА / ПАНЕЛЬКА / ...).
+  /// Задаёт глубину подоконника по умолчанию: КИРПИЧКА — 550, ПАНЕЛЬКА — 350.
+  final String houseType;
+
   @override
   State<ExtrasBlock> createState() => _ExtrasBlockState();
 }
