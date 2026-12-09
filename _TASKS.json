@@ -9,7 +9,7 @@
       "target_repo": "window_calc",
       "started_at": "2026-12-09T17:14:28.976Z",
       "finished_at": "2026-12-09T17:18:57.395Z",
-      "blocked": true,
+      "blocked": false,
       "blocked_sha": "1b03b94f9d55866112ce59dfc4ef2781c9744484"
     },
     {
