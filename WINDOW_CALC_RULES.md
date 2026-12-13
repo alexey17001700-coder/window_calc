@@ -135,6 +135,20 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 
 ## 9. ИСТОРИЯ ПРАВОК (новые — СВЕРХУ, читать три последних; ЛИМИТ — 20 записей, старое удаляется)
 
+### 3.4.181+246 — ПОЧИНЕНА СБОРКА: несуществующая иконка `Icons.looks_9_rounded`
+- ПРИЧИНА ПАДЕНИЯ (diagnosis по логу `flutter analyze`): `undefined_getter` — геттера
+  `Icons.looks_9_rounded` в Material НЕТ (есть только `looks_one`…`looks_6`); плюс
+  `const_with_non_constant_argument` на той же строке (следствие).
+- ФАЙЛЫ: `lib/work_tree.dart` стр.71 — `Icons.looks_9_rounded` → `Icons.filter_9_rounded`
+  (цифра 9 в рамке = смысл «ДЕВЯТКА»). `lib/measure_sizes.dart` стр.626 — `err!` → `err`
+  (`unnecessary_non_null_assertion`). `lib/measure_sheet.dart` стр.279–281 — удалён
+  неиспользуемый геттер `_balconySized` (`unused_element`). `pubspec.yaml` — 3.4.180+245 → 3.4.181+246.
+- СБОРКА: ✅ success — прогон 49155857976, 2026-12-13T19:51:32Z, APK собран (подтверждено `get_workflow_status`).
+- ЛОКАЛЬНЫЙ ANALYZE: ❌ не запускался — `flutter` отсутствует в PATH процесса Deno
+  («Failed to spawn 'flutter': entity not found»). В `main.ts` добавлены автообнаружение
+  SDK и `env.PATH` для `run_command`, но запущенный сервер исполняет старый код — нужен рестарт.
+- ОТКАТ: ⬅ 3.4.180+245.
+
 ### 3.4.180+245 — ФУРНИТУРА: новый уровень КЛАСС (ДЕВЯТКА / ТРИНАШКА)
 - ФАЙЛЫ: `lib/work_tree.dart` — НОВЫЙ const-список `hardwareClasses` (ДЕВЯТКА, ТРИНАШКА),
   дети — `houseTypes`; в `hardwareTypes` дети `houseTypes` → `hardwareClasses`.
