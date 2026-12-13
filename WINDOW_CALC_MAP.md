@@ -302,7 +302,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   КЛЮЧЕВЫЕ: `AppTheme.light()`, `dark()`, `AppUi.sectionTitle()`, `darkPanel()`, `label()`. ЦВЕТА: navy900..500, gold/goldLight/goldDark, bronze, paper, ink, success/danger/info. ЯКОРЯ: `class AppColors`, `class AppTheme`, `static ThemeData light()`, `class AppUi`. ИМПОРТЫ: — (лист).
 
 ### ✅ Заполнено — замеры, медиа, история (3 файла)
-- **measure_sizes.dart** — 📐 MEASURE · 🟢 · 762 стр.
+- **measure_sizes.dart** — 📐 MEASURE · 🟢 · 765 стр.
   НАЗНАЧЕНИЕ: экран ввода РАЗМЕРОВ — по одному окну на КАЖДЫЙ пункт комплектации; единица ММ/СМ выбирается ЯВНО (не угадывается).
   КЛАССЫ: `SizeSpec`, `MeasureSizesView`, `_MeasureSizesViewState`, `_SizeField`, `_SizeFieldState`, `_SizeGold`, `_SizeGoldState`, `_SizeGhost`, `_SizeGhostState`.
   КЛЮЧЕВЫЕ: `mmFrom()`, `parseToMm()`, `detectedUnit()`, `sizeError()`, `_toggleUnit()`, `_collect()`, `_next()`, `_back()`.
