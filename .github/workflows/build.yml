@@ -142,6 +142,25 @@ jobs:
             "https://shtab-boss.duckdns.org:8443/api/upload_apk" \
             -H "Authorization: Bearer ${{ secrets.APK_UPLOAD_TOKEN }}" \
             -F "apk=@upload/latest.apk" \
-            -F "version=$(cat upload/version.json)"
+            -F "version=$(cat upload/version.json)" 2>&1 | tee /tmp/upload.log
           echo ""
           echo "✅ APK и version.json загружены на сервер"
+      - name: Save error log (в самом конце — ловит падение ЛЮБОГО шага)
+        if: failure() || cancelled()
+        run: |
+          {
+            echo "# Ошибка сборки window_calc"
+            echo ""
+            echo "Прогон: ${{ github.run_id }}"
+            echo "Дата: $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo ""
+            echo '```'
+            cat /tmp/build_*.log /tmp/pubget.log /tmp/upload.log 2>/dev/null | tail -n 400 || echo "лог не найден"
+            echo '```'
+          } > BUILD_ERROR.md
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add BUILD_ERROR.md
+          git commit -m "build error log [skip ci]" || true
+          git pull --rebase --autostash || true
+          git push || echo "⚠️ git push не удался — лог остался локально"
