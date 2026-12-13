@@ -208,7 +208,7 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 - ФАЙЛЫ: `lib/update_checker.dart`; `pubspec.yaml` — 3.4.168+233 → 3.4.169+234.
 - ПРИЧИНА: после `OpenFilex.open()` приложение ждало 1 сек и вызывало `FlutterExitApp.exitApp(iosForceExit: true)` (жёсткий `exit(0)`). content-URI (FileProvider) живёт в процессе приложения — при `exit(0)` установщик теряет доступ к APK, установка молча срывается, версия не меняется.
 - КАК: удалены `Future.delayed(1с)` и `FlutterExitApp.exitApp(...)`; удалён неиспользуемый импорт `package:flutter_exit_app/flutter_exit_app.dart`. Android сам закроет приложение после установки.
-- СБОРКА: ⏳ не проверял
+- СБОРКА: ✅ success — подтверждено Боссом (историю прогонов инструмент не отдаёт).
 - ОТКАТ: вернуть версию 3.4.168+233 и вернуть `FlutterExitApp.exitApp` + импорт.
 
 ### 3.4.168+233 — ФИКС: откосы получили блок допов (дефолты в Замерный лист)
