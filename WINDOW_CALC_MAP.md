@@ -225,7 +225,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class WorkNode`, `const List<WorkNode> finishingTypes`, `const List<String> brandNames`, `class WorkTreeView`, `void _select(`, `int _profileMm()`.
   ИМПОРТЫ: theme, screen_flash.
 
-- **measure_sheet.dart** — 📐 MEASURE · 🟡 · 1520 стр.
+- **measure_sheet.dart** — 📐 MEASURE · 🟡 · 1554 стр.
   НАЗНАЧЕНИЕ: ЗАМЕРНЫЙ ЛИСТ — спецификация изделия, чертёж, фото, отправка (PDF / мессенджеры / сервер).
   КЛАССЫ: `MeasureSheetView`, `_MeasureSheetViewState`, `_SheetGold`, `_SheetGhost`.
   КЛЮЧЕВЫЕ: `_widthMm`/`_heightMm` (габариты), `_balcony`, `_winW`/`_doorW`, `_glassLine`, `_recipientSheet()`, `_recipientTile()`, `_head()`, `_orderChip()`, `_drawingBlock()`, `_block()`, `_sizesBlock()`, `_sizeItem()`, `_sheetButton()`, `_pdfRow()`, `_sendRow()`, `_snack()`.
