@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.179+244 — фурнитура: новый уровень дерева между серией профиля и типом дома
+`lib/work_tree.dart` — новый const `hardwareTypes` (FUTURUSS, SIEGENIA, ROTO, WINKHAUS, MACO), дети — `houseTypes`; во всех 10 списках серий `houseTypes` → `hardwareTypes`. `pubspec.yaml` — 3.4.178+243 → 3.4.179+244
+
 ## 3.4.178+243 — поднята версия приложения для перезапуска сборки
 `pubspec.yaml` — 3.4.177+242 → 3.4.178+243 (код не менялся)
 
