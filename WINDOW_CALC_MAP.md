@@ -220,9 +220,9 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   НАЗНАЧЕНИЕ: дерево видов работ (4 ветки: ЗАМЕР, МОНТАЖ, РЕМОНТ, РЕКЛАМАЦИИ) + марки/серии профиля + линейка фурнитуры.
   КЛАССЫ: `WorkNode`, `WorkTreeView`, `_WorkTreeViewState`, `_PressCard`, `_EdgePainter`.
   КЛЮЧЕВЫЕ: `_select()`, `_kids()`, `_level()`, `_columns()`, `_profileMm()`, `_autoScroll()`, `_runAuto()`, `_card()`, `_appear()`.
-  ДАННЫЕ (const): `workTree`, `glassTypes`, `finishingTypes`, `houseTypes`, `hardwareTypes`, `brandNames`, `rehauSeries`, `vekaSeries`, `kbeSeries`, `salamanderSeries`, `novotexSeries`.
-  ИСКАТЬ ЗДЕСЬ: пункты дерева, марки профиля, серии, линейка фурнитуры (FUTURUSS/SIEGENIA/ROTO/WINKHAUS/MACO), фильтр ПРОФИЛЬ 60/70, мультивыбор комплектации.
-  ЯКОРЯ: `class WorkNode`, `const List<WorkNode> finishingTypes`, `const List<WorkNode> hardwareTypes`, `const List<String> brandNames`, `class WorkTreeView`, `void _select(`, `int _profileMm()`.
+  ДАННЫЕ (const): `workTree`, `glassTypes`, `finishingTypes`, `houseTypes`, `hardwareClasses`, `hardwareTypes`, `brandNames`, `rehauSeries`, `vekaSeries`, `kbeSeries`, `salamanderSeries`, `novotexSeries`.
+  ИСКАТЬ ЗДЕСЬ: пункты дерева, марки профиля, серии, линейка фурнитуры (FUTURUSS/SIEGENIA/ROTO/WINKHAUS/MACO), класс фурнитуры (ДЕВЯТКА/ТРИНАШКА), фильтр ПРОФИЛЬ 60/70, мультивыбор комплектации.
+  ЯКОРЯ: `class WorkNode`, `const List<WorkNode> finishingTypes`, `const List<WorkNode> hardwareClasses`, `const List<WorkNode> hardwareTypes`, `const List<String> brandNames`, `class WorkTreeView`, `void _select(`, `int _profileMm()`.
   ИМПОРТЫ: theme, screen_flash.
 
 - **measure_sheet.dart** — 📐 MEASURE · 🟡 · 1554 стр.
