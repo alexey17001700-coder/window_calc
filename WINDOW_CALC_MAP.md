@@ -291,7 +291,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   КЛАССЫ: `GuideLayer`, `_GuideLayerState`, `GuideHintAlign` (enum).
   КЛЮЧЕВЫЕ: `_finger()`, `_fingerBody()`, `_hint()`. ЯКОРЯ: `enum GuideHintAlign`, `class GuideLayer`, `Widget _hint()`. ИМПОРТЫ: theme.
 
-- **update_checker.dart** — ⚙️ CORE · 🟡 · 280 стр.
+- **update_checker.dart** — ⚙️ CORE · 🟡 · 311 стр.
   НАЗНАЧЕНИЕ: проверка/скачивание APK с GitHub Releases; «Позже» = `update_skipped_version`.
   КЛАССЫ: `UpdateResult`, `UpdateChecker`.
   КЛЮЧЕВЫЕ: `check()`, `isSkipped()`, `markSkipped()`, `showUpdate()`, `getReport()`, `_isNewer()`, `_parse()`, `downloadAndInstall()`, `checkOnStart()`. ЯКОРЯ: `class UpdateChecker`, `static Future<UpdateResult> check()`, `static Future<bool> isSkipped(`, `static Future<String> downloadAndInstall()`. ИМПОРТЫ: dio, http, open_filex, package_info_plus, path_provider, shared_preferences.
