@@ -248,8 +248,8 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   КЛАССЫ: `ExtrasBlock`, `_ExtrasBlockState`. Параметр `houseType` (из `onboarding.dart`) задаёт глубину подоконника.
   КЛЮЧЕВЫЕ: `extraKindOf()`, `_sync()` (дефолты), `_report()`/`_reportMeta()`/`_reportRollLen()`, `_touch()`, `_metaOf()`, `_abrisRolls()`/`_psulRolls()` (÷ бухта, `.ceil()`), `_sillDepthMm()` (КИРПИЧКА 550 / ПАНЕЛЬКА 350 / прочее 500).
   КОНСТАНТЫ: `kRalPopular` (20 RAL), `kBaseColors` (белый/коричневый/серый), `kAbrisRollMs` (21/24 м), `kPsulRollMs` (6/7 м), `kAbrisWidths` (100/150/200).
-  ИСКАТЬ ЗДЕСЬ: поля допов под чертежом, цвет/RAL отлива, класс подоконника, бухты ПСУЛ/абрис, авто-рулоны.
-  ЯКОРЯ: `class ExtrasBlock`, `ExtraKind? extraKindOf(`, `void _report()`, `int _abrisRolls()`.
+  ИСКАТЬ ЗДЕСЬ: поля допов под чертежом, цвет/RAL отлива, класс подоконника, бухты ПСУЛ/абрис, авто-рулоны, глубина подоконника от типа дома.
+  ЯКОРЯ: `class ExtrasBlock`, `ExtraKind? extraKindOf(`, `void _report()`, `int _abrisRolls()`, `int _sillDepthMm()`.
   ИМПОРТЫ: theme, measure_sizes.
 
 - **window_visual.dart** — 🎨 UI · 🟢 · 1988 стр.
