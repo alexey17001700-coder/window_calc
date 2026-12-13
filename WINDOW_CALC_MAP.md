@@ -329,7 +329,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ИМПОРТЫ: price_estimate, theme, screen_flash, shared_preferences.
 
 ### ✅ Заполнено — цены, 3D, визуал листа (3 файла)
-- **price_editor.dart** — 💰 PRICE · 🟢 · 470 стр.
+- **price_editor.dart** — 💰 PRICE · 🟢 · 477 стр.
   НАЗНАЧЕНИЕ: экран НАСТРОЙКИ ПРАЙСА — 3 вкладки по адресатам (себе/клиент/монтажник); завод цен не видит.
   КЛАССЫ: `PriceEditorScreen`, `_Field`, `_Group`, `_PriceForm`, `_PriceFormState`.
   КЛЮЧЕВЫЕ: `_groupsFor()` (все поля прайса), `_fill()`, `_snack()`.
