@@ -228,7 +228,7 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 ### 3.4.166+231 — смета считает рулоны по ВЫБРАННОЙ бухте (ПСУЛ 6/7 м, АБРИС 21/24 м)
 - ФАЙЛЫ: `lib/price_estimate.dart` — `buildEstimate`; `lib/window_extras.dart` — `onRollLen` + `_reportRollLen()`; `lib/onboarding.dart` — `_extraRollLen` + 2 вызова `buildEstimate`; `pubspec.yaml` — 3.4.165+230 → 3.4.166+231.
 - КАК: `buildEstimate` +параметры `psuRollM = 6`, `abrisRollM = 21`; фолбэк рулонов: `(psuLen / psuRollM).ceil()` и `(abrisLen / abrisRollM).ceil()` (было жёстко 6.0 / 21.0). `ExtrasBlock` +колбэк `onRollLen`, метод `_reportRollLen()` отдаёт `{'ПСУЛ': _psulRollLen(), 'АБРИС': _abrisRollLen()}`, вызывается из `_report()`. В `onboarding.dart` +`_extraRollLen`, `onRollLen: (r) => setState(...)`, метраж уходит в смету (`_estimateStep`) и в историю (`MeasureHistory.add`).
-- СБОРКА: ⏳ не проверял
+- СБОРКА: ✅ success — подтверждено Боссом (историю прогонов инструмент не отдаёт).
 - ОТКАТ: вернуть версию 3.4.165+230, убрать `psuRollM`/`abrisRollM`, `onRollLen`, `_reportRollLen`, `_extraRollLen`.
 
 ### 3.4.165+230 — АБРИС и ПСУЛ: выбор метража бухты + рулоны = длина ÷ бухта (ceil)
