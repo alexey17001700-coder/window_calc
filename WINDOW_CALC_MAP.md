@@ -252,7 +252,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class ExtrasBlock`, `ExtraKind? extraKindOf(`, `void _report()`, `int _abrisRolls()`, `int _sillDepthMm()`.
   ИМПОРТЫ: theme, measure_sizes.
 
-- **window_visual.dart** — 🎨 UI · 🟢 · 1988 стр.
+- **window_visual.dart** — 🎨 UI · 🟢 · 1964 стр.
   НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения.
   КЛАССЫ: `WindowVisual`, `_WindowVisualState`, `_SashChip`, `_GlassChip`, `_Geo`, `_GostPainter`, `_BalconyGeo`, `_BalconyPainter`.
   КЛЮЧЕВЫЕ: `_tap()`, `_glassPanel()`, `_sandwichPanel()`, `_openingMark()`, `_hardware()`, `_otkos()`, `_sill()`, `_drip()`, `_dimH()`/`_dimV()`, `_door()`, `_handle()`, `_plankStrip()`, `_windowCells()`.
