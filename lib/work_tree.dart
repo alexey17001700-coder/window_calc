@@ -64,15 +64,22 @@ const List<WorkNode> houseTypes = [
   WorkNode(Icons.widgets_rounded, 'ИЗ БЛОКА', finishingTypes),
 ];
 
+/// ─── КЛАСС ФУРНИТУРЫ — 4-й уровень дерева ───
+/// Идёт ПОСЛЕ названия фурнитуры и ПЕРЕД типом дома. Кнопки столбиком.
+/// На цену в смете НЕ влияет — это только выбор (ЗАДАЧА 2).
+const List<WorkNode> hardwareClasses = [
+  WorkNode(Icons.looks_9_rounded, 'ДЕВЯТКА', houseTypes),
+  WorkNode(Icons.looks_one_rounded, 'ТРИНАШКА', houseTypes),
+];
+
 /// ─── ФУРНИТУРА (линейка) — 3-й уровень дерева ───
-/// Идёт ПОСЛЕ серии профиля и ПЕРЕД типом дома.
-/// Классы фурнитуры (ДЕВЯТКА / ТРИНАШКА) — ЗАДАЧА 2, пока только название.
+/// Идёт ПОСЛЕ серии профиля и ПЕРЕД классом фурнитуры.
 const List<WorkNode> hardwareTypes = [
-  WorkNode(Icons.build_circle_rounded, 'FUTURUSS', houseTypes),
-  WorkNode(Icons.precision_manufacturing_rounded, 'SIEGENIA', houseTypes),
-  WorkNode(Icons.settings_suggest_rounded, 'ROTO', houseTypes),
-  WorkNode(Icons.lock_rounded, 'WINKHAUS', houseTypes),
-  WorkNode(Icons.construction_rounded, 'MACO', houseTypes),
+  WorkNode(Icons.build_circle_rounded, 'FUTURUSS', hardwareClasses),
+  WorkNode(Icons.precision_manufacturing_rounded, 'SIEGENIA', hardwareClasses),
+  WorkNode(Icons.settings_suggest_rounded, 'ROTO', hardwareClasses),
+  WorkNode(Icons.lock_rounded, 'WINKHAUS', hardwareClasses),
+  WorkNode(Icons.construction_rounded, 'MACO', hardwareClasses),
 ];
 
 /// ─── МАРКИ ПВХ-ПРОФИЛЯ (заглушки) ───
