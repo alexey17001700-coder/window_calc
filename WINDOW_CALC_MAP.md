@@ -211,7 +211,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
 - **onboarding.dart** — 🧭 NAV · 🟡 · 2617 стр.
   НАЗНАЧЕНИЕ: МАСТЕР ЗАМЕРА, 6 шагов: 0 клиент → 1 дерево → 2 размеры → 3 визуальный замер → 4 смета → 5 замерный лист.
   КЛАССЫ: `OnboardingScreen`, `_OnboardingScreenState`, `_PremiumField`, `_GoldButton`, `_GhostButton`, `_RoundButton`, `_ShinePainter`, `_PremiumBg`, `_BgPainter`, `_OptChip`, `_MirrorBtn`, `_SashCountChip`, `_SectionWidthRow`, `_StepBtn`, `_DimDialog`, `_HingeSheet`.
-  КЛЮЧЕВЫЕ: `_step`, `_titles`, `_header()`, `_cardClient()`, `_treeStep()`, `_sizesStep()`, `_visualStep()`/`_visualStepOld()`, `_estimateStep()`, `_sheetStep()`, `_confirmTree()`, `_goBack()`, `_openHistory()`, `_glassUp()`/`_glassDown()`, `_bumpSection()`, `_sashControls()`, `_hingeBox()`, `_balconyControls()`, `_pickedBar()`.
+  КЛЮЧЕВЫЕ: `_step`, `_titles`, `_header()`, `_cardClient()`, `_treeStep()`, `_sizesStep()`, `_visualStep()`/`_visualStepOld()`, `_estimateStep()`, `_sheetStep()`, `_confirmTree()`, `_goBack()`, `_openHistory()`, `_glassUp()`/`_glassDown()`, `_bumpSection()`, `_sashControls()`, `_hingeBox()`, `_balconyControls()`, `_pickedBar()`, `_houseType` (тип дома → глубина подоконника).
   ИСКАТЬ ЗДЕСЬ: шаги мастера, ввод клиента (имя/тел/адрес), размеры, свайпы стеклопакета, створки, петли, балконный блок, переходы «ДАЛЕЕ»/«НАЗАД».
   ЯКОРЯ: `class OnboardingScreen`, `int _step = 0;`, `Widget _cardClient()`, `Widget _treeStep()`, `Widget _sizesStep()`, `Widget _visualStepOld()`, `Widget _estimateStep()`, `Widget _sheetStep()`, `void _confirmTree()`, `void _goBack()`.
   ИМПОРТЫ: theme, screen_flash, measure_history, measure_sizes, measure_sheet, order_number, price_estimate, window_visual, work_tree, guide_layer.
