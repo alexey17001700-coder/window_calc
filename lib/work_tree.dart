@@ -94,74 +94,75 @@ const List<String> brandNames = [
 /// У каждой марки свои серии. Цифра в названии — толщина, мм.
 /// По ней серии фильтруются кнопкой ПРОФИЛЬ 60/70:
 /// 60 → серии до 60 мм, 70 → серии от 70 мм.
+/// Дальше идёт ФУРНИТУРА (hardwareTypes), потом тип дома, потом комплектация.
 /// Цены по сериям пока ЗАГЛУШКИ (lib/price_estimate.dart).
 const List<WorkNode> rehauSeries = [
-  WorkNode(Icons.window_rounded, 'BLITZ NEW · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'GRAZIO · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'DELIGHT · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'INTELIO 80', houseTypes, 80),
+  WorkNode(Icons.window_rounded, 'BLITZ NEW · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'GRAZIO · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'DELIGHT · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'INTELIO 80', hardwareTypes, 80),
 ];
 
 const List<WorkNode> vekaSeries = [
-  WorkNode(Icons.window_rounded, 'EUROLINE · 58', houseTypes, 58),
-  WorkNode(Icons.window_rounded, 'PROLINE · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'SOFTLINE 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'SWINGLINE · 70', houseTypes, 70),
+  WorkNode(Icons.window_rounded, 'EUROLINE · 58', hardwareTypes, 58),
+  WorkNode(Icons.window_rounded, 'PROLINE · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'SOFTLINE 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'SWINGLINE · 70', hardwareTypes, 70),
 ];
 
 const List<WorkNode> kbeSeries = [
-  WorkNode(Icons.window_rounded, 'ETALON · 58', houseTypes, 58),
-  WorkNode(Icons.window_rounded, 'ENGINE · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'EXPERT · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'KBE 76', houseTypes, 76),
+  WorkNode(Icons.window_rounded, 'ETALON · 58', hardwareTypes, 58),
+  WorkNode(Icons.window_rounded, 'ENGINE · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'EXPERT · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'KBE 76', hardwareTypes, 76),
 ];
 
 const List<WorkNode> salamanderSeries = [
-  WorkNode(Icons.window_rounded, '2D · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'STREAM · 60-70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'STREAMLINE 76', houseTypes, 76),
-  WorkNode(Icons.window_rounded, 'BLUEVOLUTION 92', houseTypes, 92),
+  WorkNode(Icons.window_rounded, '2D · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'STREAM · 60-70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'STREAMLINE 76', hardwareTypes, 76),
+  WorkNode(Icons.window_rounded, 'BLUEVOLUTION 92', hardwareTypes, 92),
 ];
 
 const List<WorkNode> novotexSeries = [
-  WorkNode(Icons.window_rounded, 'CLASSIC · 58', houseTypes, 58),
-  WorkNode(Icons.window_rounded, 'TECHNO 58', houseTypes, 58),
-  WorkNode(Icons.window_rounded, 'TECHNO 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'TERMO · 70', houseTypes, 70),
+  WorkNode(Icons.window_rounded, 'CLASSIC · 58', hardwareTypes, 58),
+  WorkNode(Icons.window_rounded, 'TECHNO 58', hardwareTypes, 58),
+  WorkNode(Icons.window_rounded, 'TECHNO 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'TERMO · 70', hardwareTypes, 70),
 ];
 
 const List<WorkNode> aluplastSeries = [
-  WorkNode(Icons.window_rounded, 'IDEAL 2000 · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'IDEAL 4000 · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'IDEAL 8000 · 85', houseTypes, 85),
+  WorkNode(Icons.window_rounded, 'IDEAL 2000 · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'IDEAL 4000 · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'IDEAL 8000 · 85', hardwareTypes, 85),
 ];
 
 const List<WorkNode> monblanSeries = [
-  WorkNode(Icons.window_rounded, 'ECO · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'TERMO 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'NORD · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'GRAND 80', houseTypes, 80),
+  WorkNode(Icons.window_rounded, 'ECO · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'TERMO 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'NORD · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'GRAND 80', hardwareTypes, 80),
 ];
 
 const List<WorkNode> proplexSeries = [
-  WorkNode(Icons.window_rounded, 'OPTIMA · 58', houseTypes, 58),
-  WorkNode(Icons.window_rounded, 'COMFORT · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'PREMIUM · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'LUX 80', houseTypes, 80),
+  WorkNode(Icons.window_rounded, 'OPTIMA · 58', hardwareTypes, 58),
+  WorkNode(Icons.window_rounded, 'COMFORT · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'PREMIUM · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'LUX 80', hardwareTypes, 80),
 ];
 
 const List<WorkNode> plafenSeries = [
-  WorkNode(Icons.window_rounded, 'C-LINE · 58', houseTypes, 58),
-  WorkNode(Icons.window_rounded, 'L-LINE · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'E-LINE · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'T-LINE · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'S-LINE · 75', houseTypes, 75),
+  WorkNode(Icons.window_rounded, 'C-LINE · 58', hardwareTypes, 58),
+  WorkNode(Icons.window_rounded, 'L-LINE · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'E-LINE · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'T-LINE · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'S-LINE · 75', hardwareTypes, 75),
 ];
 
 const List<WorkNode> innovaSeries = [
-  WorkNode(Icons.window_rounded, 'D-LINE · 60', houseTypes, 60),
-  WorkNode(Icons.window_rounded, 'G-LINE · 70', houseTypes, 70),
-  WorkNode(Icons.window_rounded, 'S-LINE · 75', houseTypes, 75),
+  WorkNode(Icons.window_rounded, 'D-LINE · 60', hardwareTypes, 60),
+  WorkNode(Icons.window_rounded, 'G-LINE · 70', hardwareTypes, 70),
+  WorkNode(Icons.window_rounded, 'S-LINE · 75', hardwareTypes, 75),
 ];
 
 /// ─── НАЗВАНИЕ ПРОФИЛЯ (марка) — уровень ПОСЛЕ толщины профиля ───
