@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.180+245 — фурнитура: новый уровень КЛАСС (ДЕВЯТКА / ТРИНАШКА)
+`lib/work_tree.dart` — новый const `hardwareClasses` (ДЕВЯТКА, ТРИНАШКА), дети — `houseTypes`; в `hardwareTypes` дети `houseTypes` → `hardwareClasses`. `pubspec.yaml` — 3.4.179+244 → 3.4.180+245
+
 ## 3.4.179+244 — фурнитура: новый уровень дерева между серией профиля и типом дома
 `lib/work_tree.dart` — новый const `hardwareTypes` (FUTURUSS, SIEGENIA, ROTO, WINKHAUS, MACO), дети — `houseTypes`; во всех 10 списках серий `houseTypes` → `hardwareTypes`. `pubspec.yaml` — 3.4.178+243 → 3.4.179+244
 
