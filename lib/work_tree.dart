@@ -68,7 +68,7 @@ const List<WorkNode> houseTypes = [
 /// Идёт ПОСЛЕ названия фурнитуры и ПЕРЕД типом дома. Кнопки столбиком.
 /// На цену в смете НЕ влияет — это только выбор (ЗАДАЧА 2).
 const List<WorkNode> hardwareClasses = [
-  WorkNode(Icons.looks_9_rounded, 'ДЕВЯТКА', houseTypes),
+  WorkNode(Icons.filter_9_rounded, 'ДЕВЯТКА', houseTypes),
   WorkNode(Icons.looks_one_rounded, 'ТРИНАШКА', houseTypes),
 ];
 
