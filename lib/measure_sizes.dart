@@ -623,7 +623,7 @@ class _SizeFieldState extends State<_SizeField> {
                   size: 12, color: Color(0xFFE06A6A)),
               const SizedBox(width: 5),
               Text(
-                err!,
+                err,
                 style: const TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.w800,
