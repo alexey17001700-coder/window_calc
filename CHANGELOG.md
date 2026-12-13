@@ -15,6 +15,7 @@
 
 ## 3.4.176+241 — поднята версия приложения для перезапуска сборки
 `pubspec.yaml` — 3.4.175+240 → 3.4.176+241 (код не менялся)
+`.github/workflows/build.yml` — шаг «Save error log» перенесён в САМЫЙ КОНЕЦ джоба (теперь ловит падение любого шага, включая «Upload to server»), условие `if: failure()` → `if: failure() || cancelled()`; в лог добавлен `/tmp/upload.log` (вывод curl через `tee`); `git push || true` → `git push || echo "⚠️ ..."` в обоих шагах (ошибка push больше не глохнет)
 
 ## 3.4.175+240 — глубина подоконника берётся из типа дома в дереве работ
 `lib/window_extras.dart` — `ExtrasBlock` получил параметр `houseType`; `_sillDepthMm()` читает `widget.houseType` вместо пустого `_houseType` (удалён). `lib/onboarding.dart` — новый геттер `_houseType` (ищет в `_picked` КИРПИЧ/ПАНЕЛЬ) и передача `houseType: _houseType` в `ExtrasBlock`. Теперь КИРПИЧКА → 550 мм, ПАНЕЛЬКА → 350 мм, остальные → 500 мм. `pubspec.yaml` — 3.4.174+239 → 3.4.175+240
