@@ -276,10 +276,6 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
     return _visInt('ВЫСОТА ОКНА');
   }
 
-  /// Все размеры для балконного чертежа собраны (нет «?»).
-  bool get _balconySized =>
-      _widthMm > 0 && _heightMm > 0 && _winW > 0 && _winH > 0 && _doorW > 0;
-
   /// Вид низа балконной двери: 0 — стекло в пол, 1 — стекло + сэндвич,
   /// 2 — стекло + стекло.
   String get _doorKindName =>
