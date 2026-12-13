@@ -200,7 +200,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
 > `НАЗНАЧЕНИЕ · КЛАССЫ · КЛЮЧЕВЫЕ ФУНКЦИИ · ИСКАТЬ ЗДЕСЬ · ЯКОРЯ · ИМПОРТЫ`
 
 ### ✅ Заполнено
-- **main.dart** — ⚙️ CORE · 🔴 · 933 стр.
+- **main.dart** — ⚙️ CORE · 🔴 · 953 стр.
   НАЗНАЧЕНИЕ: запуск, тема, заставка, навигация, меню.
   КЛАССЫ: `AlmasApp`, `_AlmasAppState`, `SplashScreen`, `_SplashScreenState`, `_Capability`.
   КЛЮЧЕВЫЕ: `main()`, `_loadTheme()`, `toggleTheme()`, `_openOnboarding()`, `_leaveWizard()`, `_openIntro()`, `_openArchive()`, `_openPrice()`, `_checkButton()`, `_toolsRow()`.
