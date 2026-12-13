@@ -319,7 +319,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class MeasurePhoto`, `class PhotoStore`, `class MeasureMediaPanel`, `class SheetExport`, `class MeasureSync`, `static String html(`, `static Future<int> flush()`.
   ИМПОРТЫ: image_picker, path_provider, share_plus, shared_preferences, theme, screen_flash.
 
-- **measure_history.dart** — 💾 STORE · 🟢 · 804 стр.
+- **measure_history.dart** — 💾 STORE · 🟢 · 951 стр.
   НАЗНАЧЕНИЕ: история замеров + база клиентов (локально, ключ `window_calc_history`).
   КЛАССЫ: `MeasureRecord`, `MeasureHistory`, `ClientEntry`, `ClientBook`, `HistoryView`, `_HistoryViewState`.
   КЛЮЧЕВЫЕ: `MeasureHistory.load/add/remove/clear` (maxRecords=300); `ClientBook.build()`; `MeasureRecord.toJson/fromJson`, `clientLabel/sizeLabel/addressLabel/titleLabel/dateLabel`; `stamp()`.
