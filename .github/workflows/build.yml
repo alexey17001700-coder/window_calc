@@ -116,7 +116,7 @@ jobs:
             git rm -f BUILD_ERROR.md
             git commit -m "clear build error log [skip ci]" || true
             git pull --rebase --autostash || true
-            git push || true
+            git push || echo "⚠️ git push не удался (clear)"
           fi
       - name: Get version
         id: version
