@@ -337,7 +337,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class PriceEditorScreen`, `List<_Group> _groupsFor()`, `class _PriceForm`, `void _fill(`.
   ИМПОРТЫ: price_estimate, price_settings, theme.
 
-- **viewer3d.dart** — 🧊 3D · 🟢 · 740 стр.
+- **viewer3d.dart** — 🧊 3D · 🟢 · 829 стр.
   НАЗНАЧЕНИЕ: программный 3D-рендерер окна (без WebView/WebGL) — чистая математика + CustomPainter, офлайн.
   КЛАССЫ: `_V3` (вектор), `_Prim`, `_Place`, `_Draw`, `_ScenePainter` (CustomPainter), `Viewer3D`, `_Viewer3DState`.
   КЛЮЧЕВЫЕ: `_box()`, `_prism()`, `_cone()`, `_buildWindow()`, `_scalePrims()`, `_buildTools()`, `_rotX/_rotY/_rotZ`.
