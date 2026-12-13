@@ -53,7 +53,7 @@ const List<WorkNode> finishingTypes = [
   WorkNode(Icons.compare_arrows_rounded, 'ОТМАЗКА С ДВУХ СТОРОН'),
 ];
 
-/// Тип дома — 3-й уровень дерева (после выбора изделия и его вида).
+/// Тип дома — 4-й уровень дерева (после выбора линейки фурнитуры).
 /// Дальше идёт финальный уровень — комплектация (мультивыбор).
 const List<WorkNode> houseTypes = [
   WorkNode(Icons.grid_on_rounded, 'КИРПИЧКА', finishingTypes),
@@ -62,6 +62,17 @@ const List<WorkNode> houseTypes = [
   WorkNode(Icons.account_balance_rounded, 'СТАЛИНКА', finishingTypes),
   WorkNode(Icons.cottage_rounded, 'ДЕРЕВЯННЫЙ ДОМ', finishingTypes),
   WorkNode(Icons.widgets_rounded, 'ИЗ БЛОКА', finishingTypes),
+];
+
+/// ─── ФУРНИТУРА (линейка) — 3-й уровень дерева ───
+/// Идёт ПОСЛЕ серии профиля и ПЕРЕД типом дома.
+/// Классы фурнитуры (ДЕВЯТКА / ТРИНАШКА) — ЗАДАЧА 2, пока только название.
+const List<WorkNode> hardwareTypes = [
+  WorkNode(Icons.build_circle_rounded, 'FUTURUSS', houseTypes),
+  WorkNode(Icons.precision_manufacturing_rounded, 'SIEGENIA', houseTypes),
+  WorkNode(Icons.settings_suggest_rounded, 'ROTO', houseTypes),
+  WorkNode(Icons.lock_rounded, 'WINKHAUS', houseTypes),
+  WorkNode(Icons.construction_rounded, 'MACO', houseTypes),
 ];
 
 /// ─── МАРКИ ПВХ-ПРОФИЛЯ (заглушки) ───
