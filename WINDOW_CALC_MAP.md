@@ -216,7 +216,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class OnboardingScreen`, `int _step = 0;`, `Widget _cardClient()`, `Widget _treeStep()`, `Widget _sizesStep()`, `Widget _visualStepOld()`, `Widget _estimateStep()`, `Widget _sheetStep()`, `void _confirmTree()`, `void _goBack()`, `String get _houseType`.
   ИМПОРТЫ: theme, screen_flash, measure_history, measure_sizes, measure_sheet, order_number, price_estimate, window_visual, work_tree, guide_layer.
 
-- **work_tree.dart** — 🧭 NAV · 🟢 · 1049 стр.
+- **work_tree.dart** — 🧭 NAV · 🟢 · 1056 стр.
   НАЗНАЧЕНИЕ: дерево видов работ (4 ветки: ЗАМЕР, МОНТАЖ, РЕМОНТ, РЕКЛАМАЦИИ) + марки/серии профиля + линейка фурнитуры.
   КЛАССЫ: `WorkNode`, `WorkTreeView`, `_WorkTreeViewState`, `_PressCard`, `_EdgePainter`.
   КЛЮЧЕВЫЕ: `_select()`, `_kids()`, `_level()`, `_columns()`, `_profileMm()`, `_autoScroll()`, `_runAuto()`, `_card()`, `_appear()`.
