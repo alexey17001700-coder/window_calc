@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.181+246 — починена сборка: несуществующая иконка Icons.looks_9_rounded
+`lib/work_tree.dart` — стр.71 `Icons.looks_9_rounded` → `Icons.filter_9_rounded`; `lib/measure_sizes.dart` — стр.626 `err!` → `err`; `lib/measure_sheet.dart` — удалён неиспользуемый геттер `_balconySized`; `pubspec.yaml` — 3.4.180+245 → 3.4.181+246. Сборка ✅ success, прогон 49155857976
+
 ## 3.4.180+245 — фурнитура: новый уровень КЛАСС (ДЕВЯТКА / ТРИНАШКА)
 `lib/work_tree.dart` — новый const `hardwareClasses` (ДЕВЯТКА, ТРИНАШКА), дети — `houseTypes`; в `hardwareTypes` дети `houseTypes` → `hardwareClasses`. `pubspec.yaml` — 3.4.179+244 → 3.4.180+245
 
