@@ -135,6 +135,25 @@ Flutter-приложение под Android (APK). Сборка — GitHub Actio
 
 ## 9. ИСТОРИЯ ПРАВОК (новые — СВЕРХУ, читать три последних; ЛИМИТ — 20 записей, старое удаляется)
 
+### 3.4.182+247 — CI: РАССИНХРОН ВЕРСИЙ НА СЕРВЕРЕ (version.json 3.4.181 / latest.apk 3.4.180)
+- ПРИЧИНА (по коду `build.yml`, подтверждено чтением файла): в шаге `Upload to server`
+  НЕ было `set -o pipefail`. Команда `curl ... | tee /tmp/upload.log` возвращала код
+  `tee` (0), поэтому падение загрузки (HTTP 500 / обрыв / таймаут) НЕ роняло шаг →
+  сборка «зелёная», а на сервере оставался СТАРЫЙ `latest.apk` при уже новом
+  `version.json`. Вторая причина — гонка прогонов (#2002–#2005 шли почти одновременно):
+  старый прогон завершался позже и перезаписывал `latest.apk` своим старым APK.
+- ФАЙЛЫ: `.github/workflows/build.yml` — (1) добавлен блок `concurrency`
+  (`group: build-apk-${{ github.ref }}`, `cancel-in-progress: true`); (2) `Prepare upload` —
+  `set -euo pipefail` + проверка свежесобранного APK (файл существует, размер ≥ 5 МБ) + вывод MD5;
+  (3) `Upload to server` — `set -euo pipefail`, `--connect-timeout 30 --max-time 900`,
+  вывод HTTP-кода и тела ответа; (4) НОВЫЙ шаг `Verify server` — сверяет `version.json`
+  и MD5 скачанного с сервера `latest.apk` с собранным (не совпало → сборка падает);
+  (5) в `Save error log` добавлен `/tmp/upload_resp.txt`. `pubspec.yaml` — 3.4.181+246 → 3.4.182+247.
+- КАК: теперь «зелёная» сборка означает, что сервер реально отдаёт наш APK — рассинхрон
+  ловится автоматически и роняет прогон, а не остаётся незамеченным.
+- СБОРКА: ⏳ не проверял — жду прогон после пуша.
+- ОТКАТ: ⬅ 3.4.181+246 (убрать `concurrency`, `set -o pipefail`, шаг `Verify server`).
+
 ### 3.4.181+246 — ПОЧИНЕНА СБОРКА: несуществующая иконка `Icons.looks_9_rounded`
 - ПРИЧИНА ПАДЕНИЯ (diagnosis по логу `flutter analyze`): `undefined_getter` — геттера
   `Icons.looks_9_rounded` в Material НЕТ (есть только `looks_one`…`looks_6`); плюс
