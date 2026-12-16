@@ -7,6 +7,14 @@ on:
       - '**.md'
   workflow_dispatch:
 
+# ГОНКА СБОРОК (причина рассинхрона): прогоны #2002–#2005 стартовали почти
+# одновременно. Старый прогон завершался ПОЗЖЕ нового и перезаписывал
+# latest.apk своим (старым) APK, пока version.json уже был от нового.
+# Теперь предыдущий прогон по той же ветке отменяется автоматически.
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
