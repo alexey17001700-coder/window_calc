@@ -159,14 +159,58 @@ jobs:
         run: |
           # SSH УБРАН — загрузка идёт по HTTP на наш сервер (Caddy :8443 → Deno).
           # Нужен ровно ОДИН секрет: APK_UPLOAD_TOKEN (он же в /root/.env на сервере).
+          #
+          # ГЛАВНАЯ ПРИЧИНА РАССИНХРОНА: здесь НЕ было `set -o pipefail`.
+          # `curl ... | tee` возвращал код tee (0), поэтому падение загрузки
+          # (HTTP 500 / обрыв / таймаут) НЕ роняло шаг → сборка «зелёная»,
+          # а на сервере оставался СТАРЫЙ latest.apk при новом version.json.
+          set -euo pipefail
           echo "→ Отправляю APK ($(du -h upload/latest.apk | cut -f1)) на сервер..."
-          curl -sS --fail-with-body -X POST \
+          curl -sS --fail-with-body \
+            --connect-timeout 30 --max-time 900 \
+            -o /tmp/upload_resp.txt -w 'HTTP-код сервера: %{http_code}\n' \
+            -X POST \
             "https://shtab-boss.duckdns.org:8443/api/upload_apk" \
             -H "Authorization: Bearer ${{ secrets.APK_UPLOAD_TOKEN }}" \
             -F "apk=@upload/latest.apk" \
             -F "version=$(cat upload/version.json)" 2>&1 | tee /tmp/upload.log
+          echo "Ответ сервера:"
+          cat /tmp/upload_resp.txt || true
           echo ""
           echo "✅ APK и version.json загружены на сервер"
+
+      - name: Verify server (latest.apk реально обновился)
+        run: |
+          # Проверяем, что сервер отдаёт ИМЕННО нашу версию и НАШ файл.
+          # Не совпало — сборка падает, а не «зеленеет» молча со старым APK.
+          set -euo pipefail
+          EXPECTED=$(grep '^version:' pubspec.yaml | awk '{print $2}')
+          LOCAL_MD5=$(md5sum upload/latest.apk | cut -d' ' -f1)
+          LOCAL_SIZE=$(stat -c%s upload/latest.apk)
+          echo "Ожидаем: версия $EXPECTED | MD5 $LOCAL_MD5 | размер $LOCAL_SIZE"
+
+          SRV_JSON=""
+          for i in 1 2 3 4 5; do
+            SRV_JSON=$(curl -sS --fail --connect-timeout 20 --max-time 60 \
+              "https://shtab-boss.duckdns.org:8443/apk/version.json" || echo "")
+            echo "Попытка $i — version.json: $SRV_JSON"
+            if echo "$SRV_JSON" | grep -q "$EXPECTED"; then break; fi
+            sleep 15
+          done
+          if ! echo "$SRV_JSON" | grep -q "$EXPECTED"; then
+            echo "❌ version.json на сервере НЕ содержит $EXPECTED"; exit 1
+          fi
+
+          curl -sS --fail --connect-timeout 20 --max-time 600 \
+            -o /tmp/server_latest.apk \
+            "https://shtab-boss.duckdns.org:8443/apk/latest.apk"
+          SRV_MD5=$(md5sum /tmp/server_latest.apk | cut -d' ' -f1)
+          SRV_SIZE=$(stat -c%s /tmp/server_latest.apk)
+          echo "На сервере: MD5 $SRV_MD5 | размер $SRV_SIZE"
+          if [ "$SRV_MD5" != "$LOCAL_MD5" ]; then
+            echo "❌ latest.apk на сервере НЕ совпадает с собранным (старый файл!)"; exit 1
+          fi
+          echo "✅ Сервер отдаёт ровно наш APK $EXPECTED"
       - name: Save error log (в самом конце — ловит падение ЛЮБОГО шага)
         if: failure() || cancelled()
         run: |
