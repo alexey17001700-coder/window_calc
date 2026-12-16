@@ -135,10 +135,24 @@ jobs:
         run: |
           # GitHub Release УБРАН — обновления раздаёт наш сервер (Caddy, порт 8443).
           # Готовим папку upload/: latest.apk + version.json с версией из pubspec.
+          set -euo pipefail
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          # Берём ТОЛЬКО свежесобранный APK. Нет файла или он подозрительно
+          # мал — падаем ЗДЕСЬ, а не отправляем на сервер старый/битый файл.
+          if [ ! -f "$APK" ]; then
+            echo "❌ НЕТ свежесобранного APK: $APK"; exit 1
+          fi
+          SIZE=$(stat -c%s "$APK")
+          echo "Свежий APK: $APK — $SIZE байт"
+          if [ "$SIZE" -lt 5000000 ]; then
+            echo "❌ APK подозрительно мал ($SIZE байт) — не гружу на сервер"; exit 1
+          fi
           mkdir -p upload
-          cp build/app/outputs/flutter-apk/app-release.apk upload/latest.apk
+          cp "$APK" upload/latest.apk
           VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}')
           printf '{"version": "%s", "url": "https://shtab-boss.duckdns.org:8443/apk/latest.apk"}\n' "$VERSION" > upload/version.json
+          echo "Версия для отправки: $VERSION"
+          echo "MD5 APK: $(md5sum upload/latest.apk | cut -d' ' -f1)"
           ls -la upload
           cat upload/version.json
       - name: Upload to server (HTTP)
