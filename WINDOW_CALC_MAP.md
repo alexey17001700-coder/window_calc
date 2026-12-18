@@ -354,7 +354,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ИМПОРТЫ: dart:math.
 
 ### ⏳ Заготовки (заполнить по мере надобности)
-— (все 20 файлов lib/ задокументированы)
+— (все 21 файл lib/ задокументирован)
 
 ---
 
