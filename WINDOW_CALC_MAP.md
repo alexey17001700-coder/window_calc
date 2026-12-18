@@ -387,4 +387,5 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
 | Этап 2 | Модели данных, карта импортов, ключи хранилища, уточнены «сетка» и «адресат» |
 | Этап 3 | Карточки 5 главных файлов: onboarding, work_tree, measure_sheet, price_estimate, window_visual |
 | Этап 4 | Карточки 8 служебных: auto_demo, order_number, price_settings, sheet_recipient, screen_flash, guide_layer, update_checker, theme |
-| Этап 5 | Карточки 6 замер/медиа/цена/3D: measure_sizes, measure_media, measure_history, price_editor, viewer3d, sheet_visual — **все 20 файлов lib/ задокументированы** |
+| Этап 5 | Карточки 6 замер/медиа/цена/3D: measure_sizes, measure_media, measure_history, price_editor, viewer3d, sheet_visual — **все 21 файл lib/ задокументирован** |
+| Этап 6 | Сверка с кодом 3.4.182+247: штамп версии, measure_sheet 1554→1550, снята ссылка на несуществующий `WINDOW_CALC_SYMBOLS.md`, «20 файлов»→«21 файл», в §5 добавлены `index.html` и `_TASKS.json` |
