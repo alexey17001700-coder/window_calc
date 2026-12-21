@@ -1073,23 +1073,81 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
             ),
           )
         else
-          for (final e in rows)
-            Padding(
-              padding: const EdgeInsets.only(left: 21, bottom: 4),
+          ..._sizeGroups(rows),
+      ],
+    );
+  }
+
+  /// Размеры пункта: у балконного блока — группами ОКНО / ДВЕРЬ,
+  /// внутри группы — чипы в строку с переносом (а не столбиком).
+  List<Widget> _sizeGroups(List<MapEntry<String, int>> rows) {
+    final groups = <String, List<(String, String)>>{};
+    final plain = <(String, String)>[];
+    for (final e in rows) {
+      final sp = e.key.lastIndexOf(' ');
+      final tail = sp > 0 ? e.key.substring(sp + 1) : '';
+      if (tail == 'ОКНО' || tail == 'ДВЕРЬ') {
+        groups
+            .putIfAbsent(tail, () => <(String, String)>[])
+            .add((e.key.substring(0, sp), '${e.value} мм'));
+      } else {
+        plain.add((e.key, '${e.value} мм'));
+      }
+    }
+    if (groups.isEmpty) return [_sizeChips(rows.map((e) => (e.key, '${e.value} мм')).toList())];
+    return [
+      for (final p in const ['ОКНО', 'ДВЕРЬ'])
+        if (groups[p] != null) ...[
+          Padding(
+            padding: const EdgeInsets.only(left: 21, bottom: 6),
+            child: Text(
+              p,
+              style: const TextStyle(
+                fontSize: 9,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.1,
+                color: AppColors.goldLight,
+              ),
+            ),
+          ),
+          _sizeChips(groups[p]!),
+          const SizedBox(height: 10),
+        ],
+      if (plain.isNotEmpty) _sizeChips(plain),
+    ];
+  }
+
+  /// Чипы «ДЛИНА 1498 мм» в строку с переносом.
+  Widget _sizeChips(List<(String, String)> items) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 21),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final e in items)
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: AppColors.gold.withOpacity(0.10),
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(color: AppColors.gold.withOpacity(0.30)),
+              ),
               child: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Expanded(
-                    child: Text(
-                      e.key,
-                      style: const TextStyle(
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF9FB0C6),
-                      ),
+                  Text(
+                    e.$1,
+                    style: const TextStyle(
+                      fontSize: 9.5,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.6,
+                      color: Color(0xFF9FB0C6),
                     ),
                   ),
+                  const SizedBox(width: 7),
                   Text(
-                    '${e.value} мм',
+                    e.$2,
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w800,
@@ -1099,7 +1157,8 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
                 ],
               ),
             ),
-      ],
+        ],
+      ),
     );
   }
 
