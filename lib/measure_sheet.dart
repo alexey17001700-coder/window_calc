@@ -1299,7 +1299,7 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
       case SheetRecipient.measurer:
         return _allRows();
       case SheetRecipient.factory:
-        return [for (final item in widget.multi) (item, _sizesLine(item))];
+        return [for (final item in widget.multi) ..._sizesRows(item)];
       case SheetRecipient.installer:
         return [
           ('АДРЕС', _or(widget.addr, '—')),
