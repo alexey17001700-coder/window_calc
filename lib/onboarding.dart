@@ -581,7 +581,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   /// Финальный уровень — комплектация: можно отметить один пункт,
   /// несколько или все. Есть отметка → внизу появляется «ПОДТВЕРДИТЬ».
   Widget _treeStep() {
-    final hasPick = _multi.isNotEmpty;
     return Column(
       children: [
         Expanded(
