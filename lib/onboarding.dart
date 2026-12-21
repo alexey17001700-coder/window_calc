@@ -600,17 +600,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   () => setState(() => _step = 0)),
               const SizedBox(width: 12),
               Expanded(
-                child: hasPick
-                    ? _GoldButton(
-                        'ПОДТВЕРДИТЬ (${_multi.length})',
-                        Icons.check_rounded,
-                        _confirmTree,
-                        key: _nextKey,
-                      )
-                    : _GoldButton(
-                        'ДАЛЕЕ БЕЗ ВЫБОРА',
-                        Icons.arrow_forward_rounded,
-                        _confirmTree),
+                child: _GoldButton('ДАЛЕЕ', Icons.arrow_forward_rounded,
+                    _confirmTree, key: _nextKey),
               ),
             ],
           ),
