@@ -43,7 +43,6 @@ const List<WorkNode> glassTypes = [
 /// Финальный уровень дерева — КОМПЛЕКТАЦИЯ. Мультивыбор.
 /// Это ПОСЛЕДНИЕ пункты: дальше дерево не растёт.
 const List<WorkNode> finishingTypes = [
-  WorkNode(Icons.window_rounded, 'ПРОСТО ОКНО'),
   WorkNode(Icons.water_drop_rounded, 'С ОТЛИВОМ'),
   WorkNode(Icons.shelves, 'С ПОДОКОННИКОМ'),
   WorkNode(Icons.architecture_rounded, 'С ОТКОСАМИ'),
