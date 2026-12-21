@@ -1010,6 +1010,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       sillLenMm: _sizes['С ПОДОКОННИКОМ']?['ДЛИНА'] ?? 0,
       sillDepthMm: _sizes['С ПОДОКОННИКОМ']?['ГЛУБИНА'] ?? 500,
       sillQty: _sizes['С ПОДОКОННИКОМ']?['КОЛ-ВО'] ?? 1,
+      ebbSizes: _sizes['С ОТЛИВОМ'],
+      sillSizes: _sizes['С ПОДОКОННИКОМ'],
     );
     return EstimateView(
       estimate: estimate,
