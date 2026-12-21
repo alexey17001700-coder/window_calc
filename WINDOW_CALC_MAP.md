@@ -245,7 +245,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `const String kCurrency`, `class PriceBook`, `class PriceBookData`, `class Estimate`, `class EstimateView`, `double glassPerM2(`, `int seriesMm(`.
   ИМПОРТЫ: theme, screen_flash.
 
-- **window_extras.dart** — 🧩 EXTRAS · 🟢 · 924 стр.
+- **window_extras.dart** — 🧩 EXTRAS · 🟢 · 1035 стр.
   НАЗНАЧЕНИЕ: БЛОК ДОПОВ под чертежом на визуалке — поля ввода по выбранным пунктам (отлив, подоконник, абрис, ПСУЛ).
   КЛАССЫ: `ExtrasBlock`, `_ExtrasBlockState`. Параметр `houseType` (из `onboarding.dart`) задаёт глубину подоконника.
   КЛЮЧЕВЫЕ: `extraKindOf()`, `_sync()` (дефолты), `_report()`/`_reportMeta()`/`_reportRollLen()`, `_touch()`, `_metaOf()`, `_abrisRolls()`/`_psulRolls()` (÷ бухта, `.ceil()`), `_sillDepthMm()` (КИРПИЧКА 550 / ПАНЕЛЬКА 350 / прочее 500).
