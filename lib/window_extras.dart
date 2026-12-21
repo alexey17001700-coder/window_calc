@@ -505,6 +505,30 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   List<Widget> _bodyOf(String kind) {
     switch (kind) {
       case 'ОТЛИВ':
+        if (_isBalcony) {
+          return [
+            _partHeader('НАРУЖНЫЙ · ОКНО'),
+            const SizedBox(height: 6),
+            _lenDepthRow('ОТЛИВ', 'ОКНО'),
+            const SizedBox(height: 10),
+            _partHeader('НАРУЖНЫЙ · ДВЕРЬ'),
+            const SizedBox(height: 6),
+            _lenDepthRow('ОТЛИВ', 'ДВЕРЬ'),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                const Text('ЦВЕТ',
+                    style: TextStyle(
+                        fontSize: 9,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.1,
+                        color: Color(0xFF7E93AC))),
+                const SizedBox(width: 10),
+                _colorChip('ОТЛИВ'),
+              ],
+            ),
+          ];
+        }
         return [
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
