@@ -216,19 +216,29 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
   int _defaultOf(String kind, String field) {
     switch (kind) {
       case 'ОТЛИВ':
-        if (field == 'ГЛУБИНА') return 200;
-        if (field == 'КОЛ-ВО') return _isBalcony ? 2 : 1;
-        // ДЛИНА — СУММАРНАЯ по всем отливам. Отлив идёт на ОКОННУЮ часть
-        // (не на дверь): (ширина окна + 200) × кол-во. Правится вручную.
-        final ebbN = _isBalcony ? 2 : 1;
-        return ebbN * (widget._baseW + 200);
-      case 'ПОДОКОННИК':
-        if (field == 'ГЛУБИНА') return _sillDepthMm();
-        if (field == 'КОЛ-ВО') return _isBalcony ? 4 : 1;
-        // ДЛИНА — СУММАРНАЯ. У ББ 4 подоконника: 2 от окна + 2 от низа двери.
+        // ББ: два НАРУЖНЫХ отлива — на окно и на дверь, каждый свой размер.
         if (_isBalcony) {
-          return 2 * (widget._baseW + 200) + 2 * (_doorW + 200);
+          if (field == 'ДЛИНА ОКНО') return widget._baseW + 200;
+          if (field == 'ДЛИНА ДВЕРЬ') return _doorW + 200;
+          if (field == 'ГЛУБИНА ОКНО') return 300;
+          if (field == 'ГЛУБИНА ДВЕРЬ') return 300;
+          return 0;
         }
+        if (field == 'ГЛУБИНА') return 200;
+        if (field == 'КОЛ-ВО') return 1;
+        // Простое окно: один отлив на оконную часть. Правится вручную.
+        return widget._baseW + 200;
+      case 'ПОДОКОННИК':
+        // ББ: два ВНУТРЕННИХ подоконника — на окно и на дверь, каждый свой.
+        if (_isBalcony) {
+          if (field == 'ДЛИНА ОКНО') return widget._baseW + 200;
+          if (field == 'ДЛИНА ДВЕРЬ') return _doorW + 200;
+          if (field == 'ГЛУБИНА ОКНО') return _sillDepthMm();
+          if (field == 'ГЛУБИНА ДВЕРЬ') return _sillDepthMm();
+          return 0;
+        }
+        if (field == 'ГЛУБИНА') return _sillDepthMm();
+        if (field == 'КОЛ-ВО') return 1;
         return widget._baseW + 200;
       case 'АБРИС':
         return widget.widthMm + 2 * widget.heightMm;
