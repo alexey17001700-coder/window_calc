@@ -308,7 +308,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   НАЗНАЧЕНИЕ: экран ввода РАЗМЕРОВ — по одному окну на КАЖДЫЙ пункт комплектации; единица ММ/СМ выбирается ЯВНО (не угадывается).
   КЛАССЫ: `SizeSpec`, `MeasureSizesView`, `_MeasureSizesViewState`, `_SizeField`, `_SizeFieldState`, `_SizeGold`, `_SizeGoldState`, `_SizeGhost`, `_SizeGhostState`.
   КЛЮЧЕВЫЕ: `mmFrom()`, `parseToMm()`, `detectedUnit()`, `sizeError()`, `_toggleUnit()`, `_collect()`, `_next()`, `_back()`.
-  ДАННЫЕ: `const Map<String,List<SizeSpec>> sizeSpecs` (ПРОСТО ОКНО, С ОТЛИВОМ, С ПОДОКОННИКОМ, С ОТКОСАМИ, АБРИС, ПСУЛ, ОТМАЗКА, ОТМАЗКА С ДВУХ СТОРОН); `kUnitMm='ММ'`, `kUnitCm='СМ'`.
+  ДАННЫЕ: `const Map<String,List<SizeSpec>> sizeSpecs` (С ОТЛИВОМ, С ПОДОКОННИКОМ, С ОТКОСАМИ, АБРИС, ПСУЛ, ОТМАЗКА, ОТМАЗКА С ДВУХ СТОРОН); `kUnitMm='ММ'`, `kUnitCm='СМ'`.
   ИСКАТЬ ЗДЕСЬ: поля размеров по пунктам, разбор ММ/СМ, проверка допуска (min/max), экран размеров.
   ЯКОРЯ: `class SizeSpec`, `const Map<String, List<SizeSpec>> sizeSpecs`, `int? mmFrom(`, `String? sizeError(`, `class MeasureSizesView`, `void _next()`, `void _collect(`.
   ИМПОРТЫ: theme, screen_flash.
