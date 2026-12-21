@@ -1,7 +1,7 @@
 name: window_calc
 description: Калькулятор окон для замерщика Almas
 publish_to: 'none'
-version: 3.4.182+247
+version: 3.4.183+248
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
