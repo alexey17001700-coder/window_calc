@@ -249,7 +249,29 @@ class _WindowVisualState extends State<WindowVisual> {
         // ── САМ ЧЕРТЁЖ ──
         LayoutBuilder(
           builder: (context, c) {
-            final size = Size(c.maxWidth, c.maxWidth / 1.16);
+            // ── ПРОПОРЦИЯ ЧЕРТЕЖА — из реальных размеров изделия (ГОСТ) ──
+            // 1500×500 — широкое и низкое, 500×1500 — узкое и высокое.
+            final double aspect =
+                (widget.widthMm > 0 && widget.heightMm > 0)
+                    ? widget.widthMm / widget.heightMm
+                    : 1.16;
+            // Авто-fit по обеим осям: изделие и ВСЕ размерные подписи всегда
+            // видны целиком. Не хватает места — чертёж отдаляется (масштаб
+            // уменьшается), но подписи остаются читаемыми.
+            // Отступы под размерные линии в _geo (44/30/90/84) фиксированные,
+            // поэтому габарит изделия = лист − отступы (90 = 44+46, 84 = 30+54),
+            // и его пропорция держится точно при любом масштабе.
+            final double availW = c.maxWidth;
+            final double availH =
+                c.maxHeight.isFinite ? c.maxHeight : double.infinity;
+            double wallW = math.max(20, availW - 90);
+            double wallH = wallW / aspect;
+            final double wallHMax = availH - 84;
+            if (wallHMax > 20 && wallH > wallHMax) {
+              wallH = wallHMax;
+              wallW = wallH * aspect;
+            }
+            final size = Size(wallW + 90, wallH + 84);
             // Балконный блок рисуется СВОИМ чертежом (окно + дверь).
             // ТАП по окну — смена стеклопакета, тап по двери — вид низа.
             if (widget.balcony) {
