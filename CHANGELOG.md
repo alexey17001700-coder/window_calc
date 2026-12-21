@@ -28,10 +28,7 @@
 ## 3.4.182+247 — CI: рассинхрон версий на сервере (version.json 3.4.181 / latest.apk 3.4.180)
 `.github/workflows/build.yml` — в шаг `Upload to server` добавлен `set -euo pipefail` (без него `curl | tee` возвращал код tee и падение загрузки не роняло сборку); добавлен `concurrency` (group `build-apk-${{ github.ref }}`, `cancel-in-progress: true`) против гонки прогонов; в `Prepare upload` — проверка свежесобранного APK (есть файл, размер ≥ 5 МБ) + вывод MD5; новый шаг `Verify server` — сверяет version.json и MD5 скачанного с сервера latest.apk с собранным; в `Upload` добавлены `--connect-timeout 30 --max-time 900`. `pubspec.yaml` — 3.4.181+246 → 3.4.182+247
 
-## 3.4.181+246 — починена сборка: несуществующая иконка Icons.looks_9_rounded
-`lib/work_tree.dart` — стр.71 `Icons.looks_9_rounded` → `Icons.filter_9_rounded`; `lib/measure_sizes.dart` — стр.626 `err!` → `err`; `lib/measure_sheet.dart` — удалён неиспользуемый геттер `_balconySized`; `pubspec.yaml` — 3.4.180+245 → 3.4.181+246. Сборка ✅ success, прогон 49155857976
-
-<!-- ЛИМИТ 5 записей: при добавлении 3.4.185+250 удалены записи 3.4.180+245 и 3.4.179+244 -->
+<!-- ЛИМИТ 5 записей: при добавлении 3.4.186+251 удалена запись 3.4.181+246 -->
 
 
 
