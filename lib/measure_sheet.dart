@@ -1306,7 +1306,7 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
           ('КВ. / ЭТАЖ',
               '${_or(widget.flat, '—')} / ${_or(widget.floor, '—')}'),
           ('ТЕЛЕФОН', _or(widget.phone, '—')),
-          for (final item in widget.multi) (item, _sizesLine(item)),
+          for (final item in widget.multi) ..._sizesRows(item),
         ];
       case SheetRecipient.client:
         return [];
