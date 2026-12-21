@@ -574,6 +574,27 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
           ),
         ];
       case 'ПОДОКОННИК':
+        if (_isBalcony) {
+          return [
+            _partHeader('ВНУТРЕННИЙ · ОКНО'),
+            const SizedBox(height: 6),
+            _lenDepthRow('ПОДОКОННИК', 'ОКНО'),
+            const SizedBox(height: 10),
+            _partHeader('ВНУТРЕННИЙ · ДВЕРЬ'),
+            const SizedBox(height: 6),
+            _lenDepthRow('ПОДОКОННИК', 'ДВЕРЬ'),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                for (final c in const ['БЮДЖЕТ', 'ДОРОГОЙ']) ...[
+                  _chip(c, (_podClass['ПОДОКОННИК'] ?? 'БЮДЖЕТ') == c,
+                      () => _touch(() => _podClass['ПОДОКОННИК'] = c)),
+                  const SizedBox(width: 8),
+                ],
+              ],
+            ),
+          ];
+        }
         return [
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
