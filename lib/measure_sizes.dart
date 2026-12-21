@@ -32,10 +32,6 @@ class SizeSpec {
 
 /// Наборы полей по пунктам комплектации.
 const Map<String, List<SizeSpec>> sizeSpecs = {
-  'ПРОСТО ОКНО': [
-    SizeSpec('ШИРИНА', '1300', minMm: 300, maxMm: 4000),
-    SizeSpec('ВЫСОТА', '1400', minMm: 300, maxMm: 4000),
-  ],
   'С ОТЛИВОМ': [
     SizeSpec('ШИРИНА', '1300', minMm: 300, maxMm: 4000),
     SizeSpec('ВЫСОТА', '1400', minMm: 300, maxMm: 4000),
