@@ -758,6 +758,46 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
     return const [];
   }
 
+  /// Заголовок части допа (для балконного блока: ОКНО / ДВЕРЬ).
+  Widget _partHeader(String text) {
+    return Text(
+      text,
+      style: const TextStyle(
+        fontSize: 9,
+        fontWeight: FontWeight.w800,
+        letterSpacing: 1.1,
+        color: AppColors.goldLight,
+      ),
+    );
+  }
+
+  /// Строка «ДЛИНА × ГЛУБИНА, ММ» для одной части балконного блока.
+  Widget _lenDepthRow(String kind, String part) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        _numField('$kind|ДЛИНА $part', 'ДЛИНА'),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+          child: Text('×',
+              style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w900,
+                  color: Color(0xFF7E93AC))),
+        ),
+        _numField('$kind|ГЛУБИНА $part', 'ГЛУБИНА'),
+        const Padding(
+          padding: EdgeInsets.only(left: 8, bottom: 10),
+          child: Text('ММ',
+              style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF7E93AC))),
+        ),
+      ],
+    );
+  }
+
   Widget _numField(String key, String label) {
     final c = _c[key]!;
     return Expanded(
