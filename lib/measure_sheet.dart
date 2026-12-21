@@ -1255,7 +1255,7 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
         ..._visRows(),
         for (final item in widget.multi)
           if ((widget.sizes[item] ?? const <String, int>{}).isNotEmpty)
-            (item, _sizesLine(item)),
+            ..._sizesRows(item),
       ];
 
   /// Спецификация под адресата — что показываем в правой колонке A4.
