@@ -1436,16 +1436,40 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
     return out;
   }
 
-  /// «ШИРИНА: 1300 мм · ВЫСОТА: 1400 мм» — размеры одного пункта.
-  String _sizesLine(String item) {
+  /// Строки размеров одного пункта. У балконного блока размеры идут
+  /// отдельно по частям (ОКНО / ДВЕРЬ) — короткими строками, а не одной
+  /// длинной. У остальных пунктов — как было.
+  List<(String, String)> _sizesRows(String item) {
     final f = widget.sizes[item];
     final meta = widget.extraMeta[item] ?? const <String, String>{};
-    final parts = <String>[
-      if (f != null) ...f.entries.map((e) => '${e.key}: ${e.value} мм'),
-      ...meta.entries.map((e) => '${e.key}: ${e.value}'),
+    final metaLine =
+        meta.entries.map((e) => '${e.key}: ${e.value}').join(' · ');
+    if (f == null || f.isEmpty) {
+      return [(item, metaLine.isEmpty ? 'РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ' : metaLine)];
+    }
+    final parts = <String, List<String>>{};
+    final plain = <String>[];
+    for (final e in f.entries) {
+      final sp = e.key.lastIndexOf(' ');
+      final tail = sp > 0 ? e.key.substring(sp + 1) : '';
+      if (tail == 'ОКНО' || tail == 'ДВЕРЬ') {
+        parts
+            .putIfAbsent(tail, () => <String>[])
+            .add('${e.key.substring(0, sp)} ${e.value}');
+      } else {
+        plain.add('${e.key} ${e.value}');
+      }
+    }
+    if (parts.isEmpty) {
+      final line = [...plain, if (metaLine.isNotEmpty) metaLine].join(' · ');
+      return [(item, line.isEmpty ? 'РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ' : line)];
+    }
+    return [
+      for (final p in const ['ОКНО', 'ДВЕРЬ'])
+        if (parts[p] != null) ('$item · $p', parts[p]!.join(' · ')),
+      if (plain.isNotEmpty) (item, plain.join(' · ')),
+      if (metaLine.isNotEmpty) (item, metaLine),
     ];
-    if (parts.isEmpty) return 'РАЗМЕРЫ НЕ ЗАПОЛНЕНЫ';
-    return parts.join(' · ');
   }
 
   /// Отправить замер на сервер Штаба; нет сети — замер уходит в очередь.
