@@ -236,7 +236,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class MeasureSheetView`, `String get _glassLine`, `int get _widthMm`, `bool get _balcony`, `Widget _recipientSheet()`, `Widget _sendRow()`, `Widget _pdfRow()`.
   ИМПОРТЫ: theme, screen_flash, measure_media, price_estimate, price_settings, sheet_recipient, sheet_visual, window_visual.
 
-- **price_estimate.dart** — 💰 PRICE · 🟢 · 852 стр.
+- **price_estimate.dart** — 💰 PRICE · 🟢 · 878 стр.
   НАЗНАЧЕНИЕ: ПРАЙС + расчёт сметы (площадь м², погонные м.п., обработка).
   КЛАССЫ: `PriceBook`, `PriceBookData`, `EstimateLine`, `Estimate`, `EstimateView`, `_EsGold`, `_EsGhost`.
   КЛЮЧЕВЫЕ: `kCurrency`, `glassPerM2()`, `seriesMm()`, `Estimate.areaM2`/`total`, `_head()`, `_card()`, `_line()`.
