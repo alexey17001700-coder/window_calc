@@ -283,13 +283,26 @@ const List<WorkNode> repairTypes = [
 /// ─── РЕМОНТ: что ремонтируем — ОКНО или ДВЕРЬ ───
 /// Набор работ одинаков для окна и двери. Финальный уровень — repairTypes.
 
+/// Части фурнитуры — что именно меняем в контуре.
+/// Один общий список: каждый бренд ссылается на него, дублирования нет.
+const List<WorkNode> repairHardwareParts = [
+  WorkNode(Icons.hardware_rounded, 'ВСЯ ОБВЯЗКА', repairTypes),
+  WorkNode(Icons.construction_rounded, 'НОЖНИЦЫ', repairTypes),
+  WorkNode(Icons.build_circle_rounded, 'ПЕТЛЯ ВЕРХ', repairTypes),
+  WorkNode(Icons.settings_suggest_rounded, 'ПЕТЛЯ НИЗ', repairTypes),
+  WorkNode(Icons.lock_rounded, 'ЗАПОРНЫЙ МЕХАНИЗМ', repairTypes),
+  WorkNode(Icons.precision_manufacturing_rounded, 'ЗАДНИЙ ЗАПОРНЫЙ', repairTypes),
+  WorkNode(Icons.compress_rounded, 'НИЖНИЙ ЗАПОРНЫЙ', repairTypes),
+];
+
 /// Фурнитура для ремонта — те же линейки, что и в замере.
+/// Бренд → части контура (repairHardwareParts).
 const List<WorkNode> repairHardware = [
-  WorkNode(Icons.build_circle_rounded, 'FUTURUSS', repairTypes),
-  WorkNode(Icons.precision_manufacturing_rounded, 'SIEGENIA', repairTypes),
-  WorkNode(Icons.settings_suggest_rounded, 'ROTO', repairTypes),
-  WorkNode(Icons.lock_rounded, 'WINKHAUS', repairTypes),
-  WorkNode(Icons.construction_rounded, 'MACO', repairTypes),
+  WorkNode(Icons.build_circle_rounded, 'FUTURUSS', repairHardwareParts),
+  WorkNode(Icons.precision_manufacturing_rounded, 'SIEGENIA', repairHardwareParts),
+  WorkNode(Icons.settings_suggest_rounded, 'ROTO', repairHardwareParts),
+  WorkNode(Icons.lock_rounded, 'WINKHAUS', repairHardwareParts),
+  WorkNode(Icons.construction_rounded, 'MACO', repairHardwareParts),
 ];
 
 /// Ручки для ремонта — два класса.
