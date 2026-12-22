@@ -638,7 +638,17 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
                       widget.glass.isEmpty ? 'НЕ ВЫБРАН' : _glassLine),
                 ]),
                 const SizedBox(height: 12),
-                if (widget.sashModes.isNotEmpty) ...[
+                if (_balcony) ...[
+                  _block('КОНСТРУКЦИЯ', [
+                    ('СОСТАВ', _balconyLine),
+                    if (_winW > 0) ('ШИРИНА ОКНА', '$_winW ММ'),
+                    if (_winH > 0) ('ВЫСОТА ОКНА', '$_winH ММ'),
+                    if (_doorW > 0) ('ШИРИНА ДВЕРИ', '$_doorW ММ'),
+                    ('СТОРОНА ДВЕРИ',
+                        widget.doorOnLeft ? 'СЛЕВА' : 'СПРАВА'),
+                  ]),
+                  const SizedBox(height: 12),
+                ] else if (widget.sashModes.isNotEmpty) ...[
                   _block('КОНСТРУКЦИЯ', [
                     ('СТВОРОК', '${widget.sashModes.length}'),
                     ('СТВОРКИ', _sashLine()),
