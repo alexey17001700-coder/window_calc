@@ -358,24 +358,7 @@ const List<WorkNode> workTree = [
       WorkNode(Icons.construction_rounded, 'ПОСЛЕ МОНТАЖА', serviceTypes),
     ]),
   ]),
-  WorkNode(Icons.build_circle_rounded, 'РЕМОНТ', [
-    WorkNode(Icons.tune_rounded, 'РЕГУЛИРОВКА', [
-      WorkNode(Icons.door_sliding_rounded, 'СТВОРКИ', repairTypes),
-      WorkNode(Icons.hardware_rounded, 'ФУРНИТУРЫ', repairTypes),
-      WorkNode(Icons.compress_rounded, 'ПРИЖИМА', repairTypes),
-    ]),
-    WorkNode(Icons.swap_horiz_rounded, 'ЗАМЕНА УЗЛА', [
-      WorkNode(Icons.hardware_rounded, 'ПЕТЛИ', repairTypes),
-      WorkNode(Icons.back_hand_rounded, 'РУЧКА', repairTypes),
-      WorkNode(Icons.lock_rounded, 'ЗАПОР', repairTypes),
-      WorkNode(Icons.open_in_full_rounded, 'НОЖНИЦЫ', repairTypes),
-    ]),
-    WorkNode(Icons.window_rounded, 'ЗАМЕНА СТЕКЛОПАКЕТА', [
-      WorkNode(Icons.crop_square_rounded, 'ОДНОКАМЕРНЫЙ', repairTypes),
-      WorkNode(Icons.layers_rounded, 'ДВУХКАМЕРНЫЙ', repairTypes),
-      WorkNode(Icons.shield_rounded, 'ТРИПЛЕКС', repairTypes),
-    ]),
-  ]),
+  WorkNode(Icons.build_circle_rounded, 'РЕМОНТ', repairTargets),
   WorkNode(Icons.report_problem_rounded, 'РЕКЛАМАЦИИ', [
     WorkNode(Icons.verified_rounded, 'ГАРАНТИЙНЫЙ СЛУЧАЙ', [
       WorkNode(Icons.air_rounded, 'ПРОДУВАНИЕ', serviceTypes),
