@@ -94,6 +94,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 10. Ветка РЕМОНТ перестроена. В lib/work_tree.dart ветка РЕМОНТ (РЕГУЛИРОВКА / ЗАМЕНА УЗЛА / ЗАМЕНА СТЕКЛОПАКЕТА) заменена на repairTargets: ОКНО и ДВЕРЬ (набор работ одинаков). У каждого repairItems: ФУРНИТУРА (repairHardware: FUTURUSS/SIEGENIA/ROTO/WINKHAUS/MACO), РУЧКА (repairHandles: ЭКОНОМ/ХОРОШАЯ), ЗАМЕНА УПЛОТНИТЕЛЯ, ЗАМЕНА СТЕКЛОПАКЕТА (repairGlass: 1 КАМЕРА/2 КАМЕРЫ/НАПЫЛЕНИЕ · МУЛЬТИФУНКЦИОНАЛЬНОЕ). Финальный уровень — repairTypes (С ВЫВОЗОМ МУСОРА). Файл: lib/work_tree.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_11_1796775000011",
+      "created_at": "2026-12-22T10:00:00.000Z",
+      "execute_at": "2026-12-22T10:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 11. Ремонт: у фурнитуры уровень «части контура». В lib/work_tree.dart ветка РЕМОНТ → ФУРНИТУРА давала бренд (FUTURUSS/SIEGENIA/ROTO/WINKHAUS/MACO) сразу в repairTypes (С ВЫВОЗОМ МУСОРА) — нельзя было указать, что именно меняем. Добавлен repairHardwareParts: ВСЯ ОБВЯЗКА / НОЖНИЦЫ / ПЕТЛЯ ВЕРХ / ПЕТЛЯ НИЗ / ЗАПОРНЫЙ МЕХАНИЗМ / ЗАДНИЙ ЗАПОРНЫЙ / НИЖНИЙ ЗАПОРНЫЙ (финальный уровень — repairTypes). Все 5 брендов в repairHardware ссылаются на этот список — добавление бренда = 1 строка. Файл: lib/work_tree.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
