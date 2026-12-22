@@ -288,8 +288,9 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
   /// «ОКНО 1 ЧАСТ. · ДВЕРЬ СТЕКЛО + СЭНДВИЧ» — состав балконного блока.
   String get _balconyLine => 'ОКНО $_winParts ЧАСТ. · ДВЕРЬ $_doorKindName';
 
-  /// СТВОРОК ВСЕГО, ШТ. У балконного блока — дверь + части окна.
-  int get _sashTotal => _balcony ? _winParts + 1 : widget.sashModes.length;
+  /// СТВОРОК ВСЕГО, ШТ. У балконного блока — дверь + ОТКРЫВАЮЩИЕСЯ
+  /// части окна (глухая часть створкой не считается).
+  int get _sashTotal => _balcony ? _openingSashes : widget.sashModes.length;
 
   /// ОТКРЫВАЮЩИХСЯ створок: у блока — дверь + открывающиеся части окна.
   int get _openingSashes => _balcony
