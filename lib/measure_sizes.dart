@@ -327,11 +327,20 @@ class _MeasureSizesViewState extends State<MeasureSizesView> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  item,
+                                  // Для РЕМОНТА последний пункт — «С ВЫВОЗОМ
+                                  // МУСОРА»: это не название изделия, а галочка.
+                                  // Вместо него — подсказка, как мерить.
+                                  item.toUpperCase().contains('ВЫВОЗ')
+                                      ? 'ЗАМЕРЬТЕ РАЗМЕРЫ ПО ФАЛЬЦУ ИЗДЕЛИЯ'
+                                      : item,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 14,
+                                  style: TextStyle(
+                                    fontSize: item
+                                            .toUpperCase()
+                                            .contains('ВЫВОЗ')
+                                        ? 12
+                                        : 14,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: 0.6,
                                     color: Colors.white,
