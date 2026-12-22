@@ -280,6 +280,45 @@ const List<WorkNode> repairTypes = [
   WorkNode(Icons.delete_sweep_rounded, 'С ВЫВОЗОМ МУСОРА'),
 ];
 
+/// ─── РЕМОНТ: что ремонтируем — ОКНО или ДВЕРЬ ───
+/// Набор работ одинаков для окна и двери. Финальный уровень — repairTypes.
+
+/// Фурнитура для ремонта — те же линейки, что и в замере.
+const List<WorkNode> repairHardware = [
+  WorkNode(Icons.build_circle_rounded, 'FUTURUSS', repairTypes),
+  WorkNode(Icons.precision_manufacturing_rounded, 'SIEGENIA', repairTypes),
+  WorkNode(Icons.settings_suggest_rounded, 'ROTO', repairTypes),
+  WorkNode(Icons.lock_rounded, 'WINKHAUS', repairTypes),
+  WorkNode(Icons.construction_rounded, 'MACO', repairTypes),
+];
+
+/// Ручки для ремонта — два класса.
+const List<WorkNode> repairHandles = [
+  WorkNode(Icons.back_hand_rounded, 'ЭКОНОМ', repairTypes),
+  WorkNode(Icons.verified_rounded, 'ХОРОШАЯ', repairTypes),
+];
+
+/// Стеклопакеты для ремонта — камерность и напыление.
+const List<WorkNode> repairGlass = [
+  WorkNode(Icons.crop_square_rounded, '1 КАМЕРА', repairTypes),
+  WorkNode(Icons.layers_rounded, '2 КАМЕРЫ', repairTypes),
+  WorkNode(Icons.shield_rounded, 'НАПЫЛЕНИЕ · МУЛЬТИФУНКЦИОНАЛЬНОЕ', repairTypes),
+];
+
+/// Работы по ремонту — один набор на окно и дверь.
+const List<WorkNode> repairItems = [
+  WorkNode(Icons.hardware_rounded, 'ФУРНИТУРА', repairHardware),
+  WorkNode(Icons.back_hand_rounded, 'РУЧКА', repairHandles),
+  WorkNode(Icons.compress_rounded, 'ЗАМЕНА УПЛОТНИТЕЛЯ', repairTypes),
+  WorkNode(Icons.window_rounded, 'ЗАМЕНА СТЕКЛОПАКЕТА', repairGlass),
+];
+
+/// РЕМОНТ: сначала изделие — ОКНО или ДВЕРЬ.
+const List<WorkNode> repairTargets = [
+  WorkNode(Icons.window_rounded, 'ОКНО', repairItems),
+  WorkNode(Icons.door_front_door_rounded, 'ДВЕРЬ', repairItems),
+];
+
 /// Данные дерева. У КАЖДОГО пункта — своё дерево, галочек-тупиков нет.
 const List<WorkNode> workTree = [
   WorkNode(Icons.straighten_rounded, 'ЗАМЕР', [
