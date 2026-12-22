@@ -273,6 +273,13 @@ const List<WorkNode> serviceTypes = [
   WorkNode(Icons.delete_sweep_rounded, 'С ВЫВОЗОМ МУСОРА'),
 ];
 
+/// Финальный уровень РЕМОНТА — только вывоз мусора.
+/// Галочка: не отметил — вывоза нет. Отлив/ПСУЛ/отмазка/уборка
+/// к ремонту створки отношения не имеют — убраны приказом Босса.
+const List<WorkNode> repairTypes = [
+  WorkNode(Icons.delete_sweep_rounded, 'С ВЫВОЗОМ МУСОРА'),
+];
+
 /// Данные дерева. У КАЖДОГО пункта — своё дерево, галочек-тупиков нет.
 const List<WorkNode> workTree = [
   WorkNode(Icons.straighten_rounded, 'ЗАМЕР', [
