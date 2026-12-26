@@ -456,6 +456,12 @@ Estimate buildEstimate({
           lines.add(EstimateLine('Откосы (верх + 2 бока)', slopeLen, 'м.п.',
               bk.slopePerM));
           break;
+        case 'НАЩЕЛЬНИК':
+          // Нащельник: общая длина (верх + 2 бока), цена за метр погонный.
+          final nashLen = nashLenMm > 0 ? nashLenMm / 1000.0 : (w + 2 * h);
+          lines.add(EstimateLine('Нащельник · ${_round2(nashLen)} м',
+              _round2(nashLen), 'м.п.', bk.nashPerM));
+          break;
         case 'ПСУЛ':
           // Цена ТОЛЬКО за рулон (бухта 6/7 м). Рулоны не заданы — считаем из
           // длины (верх + 2 бока, без низа) по ВЫБРАННОЙ бухте.
