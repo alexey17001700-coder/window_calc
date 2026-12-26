@@ -276,6 +276,12 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
       _abrisW.putIfAbsent(k, () => kAbrisWidths.first);
       _abrisRoll.putIfAbsent(k, () => kAbrisRollMs.first);
       _psulRoll.putIfAbsent(k, () => kPsulRollMs.first);
+      if (k == 'НАЩЕЛЬНИК') {
+        _nashType.putIfAbsent(k, () => kNashTypes.first);
+        for (final s in kNashSides) {
+          _nashW.putIfAbsent('$k|$s', () => kNashWidths.first);
+        }
+      }
       for (final f in _fieldsOf(k)) {
         final key = '$k|$f';
         if (_c.containsKey(key)) continue;
