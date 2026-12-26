@@ -262,6 +262,9 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         return field == 'ВЕРХНИЙ'
             ? widget.widthMm + 200
             : widget.heightMm + 200;
+      case 'НАЩЕЛЬНИК':
+        // Общая длина: верх + левая + правая (низ не считается).
+        return widget.widthMm + 2 * widget.heightMm;
       case 'ПСУЛ':
         return 1;
     }
