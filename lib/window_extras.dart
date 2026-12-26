@@ -724,6 +724,77 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
                   fontWeight: FontWeight.w800,
                   color: AppColors.gold)),
         ];
+      case 'НАЩЕЛЬНИК':
+        return [
+          const Text('ТИП',
+              style: TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.1,
+                  color: Color(0xFF7E93AC))),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final t in kNashTypes)
+                _chip(t, (_nashType['НАЩЕЛЬНИК'] ?? kNashTypes.first) == t,
+                    () => _touch(() => _nashType['НАЩЕЛЬНИК'] = t)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          const Text('ШИРИНА ПО СТОРОНАМ, ММ',
+              style: TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.1,
+                  color: Color(0xFF7E93AC))),
+          const SizedBox(height: 6),
+          for (final s in kNashSides) ...[
+            Row(
+              children: [
+                SizedBox(
+                  width: 44,
+                  child: Text(s,
+                      style: const TextStyle(
+                          fontSize: 9,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: 1.0,
+                          color: Color(0xFF7E93AC))),
+                ),
+                Expanded(
+                  child: Wrap(
+                    spacing: 4,
+                    runSpacing: 4,
+                    children: [
+                      for (final w in kNashWidths)
+                        _chip(
+                            '$w',
+                            (_nashW['НАЩЕЛЬНИК|$s'] ?? kNashWidths.first) == w,
+                            () => _touch(() => _nashW['НАЩЕЛЬНИК|$s'] = w)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+          ],
+          const SizedBox(height: 4),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              _numField('НАЩЕЛЬНИК|ДЛИНА', 'ДЛИНА'),
+              const Padding(
+                padding: EdgeInsets.only(left: 8, bottom: 10),
+                child: Text('ММ',
+                    style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        color: Color(0xFF7E93AC))),
+              ),
+            ],
+          ),
+        ];
       case 'ОТКОСЫ':
         return [
           Row(
