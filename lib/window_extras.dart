@@ -373,6 +373,12 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         m['РУЛОНОВ'] = '${_psulRolls()} шт';
         m['МЕТРОВ'] = '${_psulMeters()} м';
         break;
+      case 'НАЩЕЛЬНИК':
+        m['ТИП'] = _nashType[kind] ?? kNashTypes.first;
+        for (final s in kNashSides) {
+          m['ШИРИНА $s'] = '${_nashW['$kind|$s'] ?? kNashWidths.first} мм';
+        }
+        break;
     }
     return m;
   }
