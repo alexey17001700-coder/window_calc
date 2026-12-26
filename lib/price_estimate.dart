@@ -97,6 +97,7 @@ class PriceBookData {
     this.premiumFromMm = PriceBook.premiumFromMm,
     this.sillPerM = PriceBook.sillPerM,
     this.ebbPerM = PriceBook.ebbPerM,
+    this.nashPerM = PriceBook.nashPerM,
     this.slopePerM = PriceBook.slopePerM,
     this.psuPerM = PriceBook.psuPerM,
     this.psuPerRoll = PriceBook.psuPerRoll,
