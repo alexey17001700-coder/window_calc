@@ -344,6 +344,7 @@ Estimate buildEstimate({
   int winWidthMm = 0,
   int ebbLenMm = 0,
   int sillLenMm = 0,
+  int nashLenMm = 0,
   Map<String, int>? ebbSizes,
   Map<String, int>? sillSizes,
   PriceBookData? book,
