@@ -448,6 +448,8 @@ class _ExtrasBlockState extends State<ExtrasBlock> {
         return Icons.architecture_rounded;
       case 'ПСУЛ':
         return Icons.linear_scale_rounded;
+      case 'НАЩЕЛЬНИК':
+        return Icons.view_week_rounded;
     }
     return Icons.build_rounded;
   }
