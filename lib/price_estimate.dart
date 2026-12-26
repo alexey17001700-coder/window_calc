@@ -123,6 +123,7 @@ class PriceBookData {
   final int premiumFromMm;
   final double sillPerM;
   final double ebbPerM;
+  final double nashPerM;
   final double slopePerM;
   final double psuPerM;
   final double psuPerRoll;
