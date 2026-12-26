@@ -187,6 +187,7 @@ class PriceBookData {
       premiumFromMm: _i(j['premiumFromMm'], d.premiumFromMm),
       sillPerM: _d(j['sillPerM'], d.sillPerM),
       ebbPerM: _d(j['ebbPerM'], d.ebbPerM),
+      nashPerM: _d(j['nashPerM'], d.nashPerM),
       slopePerM: _d(j['slopePerM'], d.slopePerM),
       psuPerM: _d(j['psuPerM'], d.psuPerM),
       psuPerRoll: _d(j['psuPerRoll'], d.psuPerRoll),
