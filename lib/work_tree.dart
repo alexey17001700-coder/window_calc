@@ -50,6 +50,7 @@ const List<WorkNode> finishingTypes = [
   WorkNode(Icons.linear_scale_rounded, 'ПСУЛ'),
   WorkNode(Icons.cleaning_services_rounded, 'ОТМАЗКА'),
   WorkNode(Icons.compare_arrows_rounded, 'ОТМАЗКА С ДВУХ СТОРОН'),
+  WorkNode(Icons.view_week_rounded, 'НАЩЕЛЬНИК'),
 ];
 
 /// Тип дома — 4-й уровень дерева (после выбора линейки фурнитуры).
