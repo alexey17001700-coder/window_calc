@@ -146,6 +146,7 @@ class PriceBookData {
         'premiumFromMm': premiumFromMm,
         'sillPerM': sillPerM,
         'ebbPerM': ebbPerM,
+    'nashPerM': nashPerM,
         'slopePerM': slopePerM,
         'psuPerM': psuPerM,
         'psuPerRoll': psuPerRoll,
