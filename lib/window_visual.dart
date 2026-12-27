@@ -1505,6 +1505,7 @@ class _BalconyPainter extends CustomPainter {
   final int doorKind;
   final int winParts;
   final List<int> winCellModes;
+  final List<int> winJoints;
   final List<double> winSectionWidths;
   final int widthMm;
   final int heightMm;
