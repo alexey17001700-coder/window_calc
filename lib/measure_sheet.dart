@@ -1358,6 +1358,7 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
       abrisRolls: _rollsFromMeta('АБРИС'),
       ebbSizes: widget.sizes['С ОТЛИВОМ'],
       sillSizes: widget.sizes['С ПОДОКОННИКОМ'],
+      nashLenMm: widget.sizes['НАЩЕЛЬНИК']?['ДЛИНА'] ?? 0,
       book: book,
     );
     return e.isEmpty ? null : e;
