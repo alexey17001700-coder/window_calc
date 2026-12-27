@@ -1574,7 +1574,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   /// Изменить ширину части окна i: отдаём/забираем долю у соседа.
   void _bumpWinSection(int i, int dir) {
-    final n = _winParts.clamp(1, 2);
+    final n = _winParts.clamp(1, kMaxWinParts);
     if (n < 2) return;
     final ws = List<double>.from(_winSecWidthsNorm);
     if (i < 0 || i >= ws.length) return;
