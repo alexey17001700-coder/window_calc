@@ -168,6 +168,10 @@ class WindowVisual extends StatefulWidget {
   /// (2 части — можно менять ширину каждой, как у створок окна).
   final List<double> winSectionWidths;
 
+  /// Соединители между частями окна (длина = частей − 1):
+  /// 0 — нет, 1 — планка (Н-образный, 2–3 мм), 2 — кость (2 см).
+  final List<int> winJoints;
+
   /// ТАП ПО ОКНУ балконного блока — сменить стеклопакет.
   final VoidCallback? onWinTap;
 
