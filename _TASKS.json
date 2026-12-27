@@ -148,6 +148,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 16. PDF-лист: окно ББ до 6 частей (хвост задачи 15). lib/sheet_visual.dart стр.259 winParts.clamp(1,2) → clamp(1,_maxParts); добавлена локальная константа _maxParts=6 (файл на чистом dart:math, без импорта window_visual). Файл: lib/sheet_visual.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_17_1796775000017",
+      "created_at": "2026-12-27T16:00:00.000Z",
+      "execute_at": "2026-12-27T16:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 17. Замерный лист: соединители считаются (хвост задачи 3). lib/measure_sheet.dart — в MeasureSheetView добавлены поля joints (List<int>: 0 нет / 1 Н-планка / 2 кость) и jointLenMm; в вызов buildEstimate (стр.1370) переданы joints: widget.joints, jointLenMm: widget.jointLenMm. lib/onboarding.dart — в MeasureSheetView переданы joints: _winJointsNorm, jointLenMm: _mmOf('ВЫСОТА ОКНА'). Раньше лист не считал соединители (кость 500 ₽/м, Н-образный 50 ₽/м). Файлы: lib/measure_sheet.dart, lib/onboarding.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
