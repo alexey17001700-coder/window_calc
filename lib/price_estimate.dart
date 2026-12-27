@@ -349,6 +349,8 @@ Estimate buildEstimate({
   int nashLenMm = 0,
   Map<String, int>? ebbSizes,
   Map<String, int>? sillSizes,
+  List<int> joints = const [],
+  int jointLenMm = 0,
   PriceBookData? book,
 }) {
   final bk = book ?? PriceBookData.standard;
