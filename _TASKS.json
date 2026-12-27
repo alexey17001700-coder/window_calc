@@ -121,6 +121,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 13. Сервер: починена загрузка APK. Сборка падала на шаге Upload (curl 22, HTTP 500), ответ сервера: «APK_UPLOAD_TOKEN не задан на сервере». Причины: (1) Caddyfile без блока /apk/* — запросы уходили на Deno, файлы не раздавались; (2) в /root/.env дубль APK_UPLOAD_TOKEN; (3) Deno без --env-file. Исправлено: start.sh стр.79 — добавлен --env-file=.env; на сервере Caddyfile получил handle_path /apk/* (root /root/apk, file_server), дубль токена убран, start_all.sh перезапущен. Проверка: POST /api/upload_apk → 401 (токен виден), GET /apk/version.json → 404 от Caddy (раздача работает). Файл: start.sh.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_14_1796775000014",
+      "created_at": "2026-12-27T12:00:00.000Z",
+      "execute_at": "2026-12-27T12:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 14. Замерный лист: нащельник считается по введённой длине (хвост задачи 1). В lib/measure_sheet.dart стр.1348 вызов buildEstimate не передавал nashLenMm — нащельник в листе считался по фолбэку (w + 2h), а не по введённой длине (в смете мастера onboarding.dart передавал). Добавлено nashLenMm: widget.sizes['НАЩЕЛЬНИК']?['ДЛИНА'] ?? 0. Файл: lib/measure_sheet.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
