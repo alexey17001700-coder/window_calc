@@ -18,6 +18,9 @@ class SheetVisual {
   /// Буквы обозначений створок по ГОСТ.
   static const List<String> _letters = ['Г', 'П', 'ПО', 'О'];
 
+  /// Максимум частей в оконной части ББ (синхронно с kMaxWinParts).
+  static const int _maxParts = 6;
+
   /// Доли ширины секций (пусто или не то число — делим поровну).
   static List<double> _norm(int n, List<double> w) {
     if (w.length == n) {
