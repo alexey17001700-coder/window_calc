@@ -1644,6 +1644,94 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     setState(() => _winSecW = ws);
   }
 
+  /// Соединители, выровненные по числу частей окна (длина = частей − 1).
+  List<int> get _winJointsNorm {
+    final n = _winParts.clamp(1, kMaxWinParts);
+    final need = n - 1;
+    if (need <= 0) return const [];
+    if (_winJoints.length == need) return _winJoints;
+    final out = List<int>.filled(need, 0);
+    for (var i = 0; i < need && i < _winJoints.length; i++) {
+      out[i] = _winJoints[i];
+    }
+    return out;
+  }
+
+  /// Выбор соединителей на стыках частей окна: НЕТ / ПЛАНКА / КОСТЬ.
+  /// Стыков доступно ровно «частей − 1», на каждом — свой тип.
+  Future<void> _pickWinJoints() async {
+    final n = _winParts.clamp(1, kMaxWinParts);
+    if (n < 2) return;
+    final cur = List<int>.from(_winJointsNorm);
+    final res = await showModalBottomSheet<List<int>>(
+      context: context,
+      backgroundColor: const Color(0xFF101820),
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) => Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'РАЗДЕЛИТЬ ПЕРЕДНЮЮ ЧАСТЬ',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.2,
+                  color: AppColors.gold,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'СТЫКОВ ДОСТУПНО: ${n - 1} · ВЫБЕРИ НА КАЖДОМ',
+                style: const TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.6,
+                  color: Color(0xFF7E93AC),
+                ),
+              ),
+              const SizedBox(height: 12),
+              for (var i = 0; i < cur.length; i++) ...[
+                if (i > 0) const SizedBox(height: 10),
+                Text(
+                  'СТЫК ${i + 1}',
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                    color: Color(0xFF7E93AC),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (var k = 0; k < 3; k++)
+                      _OptChip(
+                        label: const ['НЕТ', 'ПЛАНКА', 'КОСТЬ'][k],
+                        selected: cur[i] == k,
+                        onTap: () => setSheet(() => cur[i] = k),
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 16),
+              _OptChip(
+                label: 'ГОТОВО',
+                selected: true,
+                onTap: () => Navigator.pop(ctx, cur),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (res != null) setState(() => _winJoints = res);
+  }
+
   /// Выбранный состав окна: 0 — цельный глухарь, 1 — глухарь + створка,
   /// 2 — створка + створка.
   int get _winPreset {
