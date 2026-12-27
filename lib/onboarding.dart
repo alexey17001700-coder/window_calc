@@ -1517,6 +1517,28 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             ],
           ),
           if (_winParts > 1) ...[
+            const SizedBox(height: 7),
+            Row(
+              children: [
+                _OptChip(
+                  label: 'РАЗДЕЛИТЬ',
+                  selected: _winJointsNorm.any((j) => j != 0),
+                  onTap: _pickWinJoints,
+                ),
+                const Spacer(),
+                Text(
+                  'СТЫКОВ: ${_winJointsNorm.where((j) => j != 0).length}',
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                    color: AppColors.gold,
+                  ),
+                ),
+              ],
+            ),
+          ],
+          if (_winParts > 1) ...[
             const SizedBox(height: 11),
             Row(
               children: [
