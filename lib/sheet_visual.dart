@@ -258,8 +258,8 @@ class SheetVisual {
     b.writeln('<rect x="${plankX - 1.5}" y="$openT" width="3" '
         'height="$openH" fill="#D5DCE7" stroke="$_ink" stroke-width="0.9"/>');
 
-    // ── ОКОННАЯ ЧАСТЬ (1 или 2 части) ──
-    final n = winParts.clamp(1, 2);
+    // ── ОКОННАЯ ЧАСТЬ (1..N частей) ──
+    final n = winParts.clamp(1, _maxParts);
     final ws = _norm(n, winSectionWidths);
     var wx = winL + 5;
     for (var i = 0; i < n; i++) {
