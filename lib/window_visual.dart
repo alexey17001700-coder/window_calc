@@ -567,7 +567,7 @@ class _WindowVisualState extends State<WindowVisual> {
   int _winCellHit(Size size, Offset p) {
     final g = _balconyGeo(size, widget.doorOnLeft, _bWinFrac, _bWinHFrac);
     if (!g.winOuter.inflate(3).contains(p)) return -1;
-    final n = widget.winParts.clamp(1, 2);
+    final n = widget.winParts.clamp(1, kMaxWinParts);
     final cells = _sashRects(g.winInner, n, widget.winSectionWidths);
     for (var i = 0; i < cells.length; i++) {
       if (cells[i].inflate(4).contains(p)) return i;
