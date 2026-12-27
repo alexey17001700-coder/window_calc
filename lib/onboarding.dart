@@ -159,6 +159,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   /// Доли ширины частей окна (пусто — поровну).
   List<double> _winSecW = const [];
 
+  /// Соединители между частями окна (длина = частей − 1):
+  /// 0 — нет, 1 — планка (Н-образный, 2–3 мм), 2 — кость (2 см).
+  List<int> _winJoints = const [];
+
   static const _doorKindNames = [
     'СТЕКЛО В ПОЛ',
     'СТЕКЛО + СЭНДВИЧ',
