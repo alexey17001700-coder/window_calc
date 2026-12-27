@@ -112,6 +112,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 12. Шаг РАЗМЕРЫ: подсказка вместо названия допа. В lib/measure_sizes.dart стр.334 белый заголовок над полями ввода печатал выбранный пункт дерева (для ремонта — «С ВЫВОЗОМ МУСОРА»). Теперь если пункт содержит «ВЫВОЗ» — выводится «ЗАМЕРЬТЕ РАЗМЕРЫ ПО ФАЛЬЦУ ИЗДЕЛИЯ» (fontSize 12), иначе как было (fontSize 14). Файл: lib/measure_sizes.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_13_1796775000013",
+      "created_at": "2026-12-27T06:00:00.000Z",
+      "execute_at": "2026-12-27T06:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 13. Сервер: починена загрузка APK. Сборка падала на шаге Upload (curl 22, HTTP 500), ответ сервера: «APK_UPLOAD_TOKEN не задан на сервере». Причины: (1) Caddyfile без блока /apk/* — запросы уходили на Deno, файлы не раздавались; (2) в /root/.env дубль APK_UPLOAD_TOKEN; (3) Deno без --env-file. Исправлено: start.sh стр.79 — добавлен --env-file=.env; на сервере Caddyfile получил handle_path /apk/* (root /root/apk, file_server), дубль токена убран, start_all.sh перезапущен. Проверка: POST /api/upload_apk → 401 (токен виден), GET /apk/version.json → 404 от Caddy (раздача работает). Файл: start.sh.",
+      "target_repo": "window_calc"
     }
   ]
 }
