@@ -1017,6 +1017,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       sillQty: _sizes['С ПОДОКОННИКОМ']?['КОЛ-ВО'] ?? 1,
       ebbSizes: _sizes['С ОТЛИВОМ'],
       sillSizes: _sizes['С ПОДОКОННИКОМ'],
+      joints: _winJointsNorm,
+      jointLenMm: _isBalcony ? _mmOf('ВЫСОТА ОКНА') : 0,
     );
     return EstimateView(
       estimate: estimate,
