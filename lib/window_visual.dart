@@ -331,6 +331,7 @@ class _WindowVisualState extends State<WindowVisual> {
                     doorKind: widget.doorKind,
                     winParts: widget.winParts,
                     winCellModes: widget.winCellModes,
+                    winJoints: widget.winJoints,
                     winSectionWidths: widget.winSectionWidths,
                     widthMm: widget.widthMm,
                     heightMm: widget.heightMm,
