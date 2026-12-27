@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.193+258 — замерный лист: нащельник считается по введённой длине (хвост)
+`lib/measure_sheet.dart` — стр.1348 вызов `buildEstimate` не передавал `nashLenMm` → нащельник в листе считался по фолбэку `(w + 2h)`, а не по введённой длине (в смете мастера `onboarding.dart` передавал). Добавлено `nashLenMm: widget.sizes['НАЩЕЛЬНИК']?['ДЛИНА'] ?? 0`. `pubspec.yaml` — 3.4.192+257 → 3.4.193+258
+
 ## 3.4.192+257 — сервер: починена загрузка APK (Caddy раздаёт /apk/*, токен читается)
 `start.sh` — стр.79 запуск Deno без `--env-file=.env` → добавлен `--env-file=.env` (как в эталонном `start_all.sh`). Сервер (вне репо): Caddyfile получил блок `handle_path /apk/*` (root /root/apk, file_server); в `/root/.env` убран дубль `APK_UPLOAD_TOKEN`. `pubspec.yaml` — 3.4.191+256 → 3.4.192+257
 
