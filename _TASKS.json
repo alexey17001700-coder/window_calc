@@ -130,6 +130,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 14. Замерный лист: нащельник считается по введённой длине (хвост задачи 1). В lib/measure_sheet.dart стр.1348 вызов buildEstimate не передавал nashLenMm — нащельник в листе считался по фолбэку (w + 2h), а не по введённой длине (в смете мастера onboarding.dart передавал). Добавлено nashLenMm: widget.sizes['НАЩЕЛЬНИК']?['ДЛИНА'] ?? 0. Файл: lib/measure_sheet.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_15_1796775000015",
+      "created_at": "2026-12-27T13:00:00.000Z",
+      "execute_at": "2026-12-27T13:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 15. Окно ББ: снят лимит 2 части → до 6 (kMaxWinParts). lib/window_visual.dart — добавлена kMaxWinParts=6, clamp(1,2)→clamp(1,kMaxWinParts) в _winCellHit и _windowCells. lib/measure_sheet.dart — _winParts геттер на kMaxWinParts. lib/onboarding.dart — onWinCellTap/_winSecWidthsNorm/_bumpWinSection на kMaxWinParts, добавлен _bumpWinParts(dir) (1…6, новая часть глухарь, ширины поровну), в панели ОКОННАЯ ЧАСТЬ кнопки «− ЧАСТЬ / + ЧАСТЬ» + счётчик ЧАСТЕЙ: N. Файлы: lib/window_visual.dart, lib/measure_sheet.dart, lib/onboarding.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
