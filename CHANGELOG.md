@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.197+262 — дерево: БАЛКОН/ЛОДЖИЯ → парапет → форма (П/Г/прямая/эркер) + галочка «С КРЫШЕЙ»
+`lib/work_tree.dart` — добавлены `balconyForms` (ПРЯМАЯ / П-ОБРАЗНАЯ / Г-ОБРАЗНАЯ / ЭРКЕРНАЯ → `profileTypes`) и `balconyBase` (НА ПАРАПЕТ → НА НОВЫЙ / НА СТАРЫЙ / УКРЕПИТЬ ПАРАПЕТ; БЕЗ ПАРАПЕТА → сразу форма); `workTree` — БАЛКОН и ЛОДЖИЯ переведены с `balconyKinds`/`loggiaKinds` на `balconyBase`, старые списки удалены. Крыша — галочка `'С КРЫШЕЙ'` в `finishingTypes` (стр.54). `pubspec.yaml` — 3.4.196+261 → 3.4.197+262
+
 ## 3.4.196+261 — замерный лист: соединители считаются (хвост задачи 3)
 `lib/measure_sheet.dart` — в `MeasureSheetView` добавлены поля `joints` (List<int>: 0 нет / 1 Н-планка / 2 кость) и `jointLenMm`; в вызов `buildEstimate` (стр.1370) переданы `joints: widget.joints`, `jointLenMm: widget.jointLenMm`. `lib/onboarding.dart` — в `MeasureSheetView` переданы `joints: _winJointsNorm`, `jointLenMm: _mmOf('ВЫСОТА ОКНА')`. Раньше лист не считал соединители (кость 500 ₽/м, Н-образный 50 ₽/м). `pubspec.yaml` — 3.4.195+260 → 3.4.196+261
 
