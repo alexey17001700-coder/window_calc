@@ -54,6 +54,8 @@ class MeasureSheetView extends StatefulWidget {
     this.winWidthMm = 0,
     this.winHeightMm = 0,
     this.doorWidthMm = 0,
+    this.joints = const [],
+    this.jointLenMm = 0,
   });
 
   /// Данные клиента.
