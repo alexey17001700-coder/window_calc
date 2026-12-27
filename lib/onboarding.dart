@@ -1486,6 +1486,32 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ),
             ],
           ),
+          const SizedBox(height: 7),
+          Row(
+            children: [
+              _OptChip(
+                label: '− ЧАСТЬ',
+                selected: false,
+                onTap: () => _bumpWinParts(-1),
+              ),
+              const SizedBox(width: 6),
+              _OptChip(
+                label: '+ ЧАСТЬ',
+                selected: false,
+                onTap: () => _bumpWinParts(1),
+              ),
+              const Spacer(),
+              Text(
+                'ЧАСТЕЙ: $_winParts',
+                style: const TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.0,
+                  color: AppColors.gold,
+                ),
+              ),
+            ],
+          ),
           if (_winParts > 1) ...[
             const SizedBox(height: 11),
             Row(
