@@ -496,6 +496,25 @@ Estimate buildEstimate({
       }
     }
 
+    // ── Соединители частей окна (кость / Н-образная планка) ──
+    if (joints.isNotEmpty) {
+      final jl = jointLenMm > 0 ? jointLenMm / 1000.0 : h;
+      var plankN = 0;
+      var boneN = 0;
+      for (final j in joints) {
+        if (j == 1) plankN++;
+        if (j == 2) boneN++;
+      }
+      if (plankN > 0) {
+        lines.add(EstimateLine('Соединитель Н-образный · $plankN шт',
+            _round2(jl * plankN), 'м.п.', PriceBook.jointPlankPerM));
+      }
+      if (boneN > 0) {
+        lines.add(EstimateLine('Кость соединительная · $boneN шт',
+            _round2(jl * boneN), 'м.п.', PriceBook.jointBonePerM));
+      }
+    }
+
     // ── Монтаж и доставка ────────────────────────────────────
     final install = _round2(area * bk.installPerM2);
     lines.add(EstimateLine(
