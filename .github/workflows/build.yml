@@ -164,8 +164,11 @@ jobs:
           # `curl ... | tee` возвращал код tee (0), поэтому падение загрузки
           # (HTTP 500 / обрыв / таймаут) НЕ роняло шаг → сборка «зелёная»,
           # а на сервере оставался СТАРЫЙ latest.apk при новом version.json.
-          set -euo pipefail
+          # ВАЖНО: без -e, иначе curl с кодом 22 (HTTP 500) обрывает шаг
+          # ДО вывода тела ответа сервера — и причина падения не видна.
+          set -uo pipefail
           echo "→ Отправляю APK ($(du -h upload/latest.apk | cut -f1)) на сервер..."
+          CURL_CODE=0
           curl -sS --fail-with-body \
             --connect-timeout 30 --max-time 900 \
             -o /tmp/upload_resp.txt -w 'HTTP-код сервера: %{http_code}\n' \
@@ -173,10 +176,14 @@ jobs:
             "https://shtab-boss.duckdns.org:8443/api/upload_apk" \
             -H "Authorization: Bearer ${{ secrets.APK_UPLOAD_TOKEN }}" \
             -F "apk=@upload/latest.apk" \
-            -F "version=$(cat upload/version.json)" 2>&1 | tee /tmp/upload.log
+            -F "version=$(cat upload/version.json)" 2>&1 | tee /tmp/upload.log || CURL_CODE=$?
           echo "Ответ сервера:"
           cat /tmp/upload_resp.txt || true
           echo ""
+          if [ "$CURL_CODE" -ne 0 ]; then
+            echo "❌ Загрузка не удалась (curl exit $CURL_CODE). Причина — в «Ответе сервера» выше."
+            exit "$CURL_CODE"
+          fi
           echo "✅ APK и version.json загружены на сервер"
 
       - name: Verify server (latest.apk реально обновился)
