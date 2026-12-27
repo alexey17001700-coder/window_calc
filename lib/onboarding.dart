@@ -1617,6 +1617,25 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     });
   }
 
+  /// Добавить/убрать часть оконной части балконного блока.
+  /// Новая часть — глухарь, ширины пересчитываются поровну.
+  void _bumpWinParts(int dir) {
+    setState(() {
+      final n = (_winParts + dir).clamp(1, kMaxWinParts);
+      if (n == _winParts) return;
+      _winParts = n;
+      final m = List<int>.from(_winCellModes);
+      while (m.length < n) {
+        m.add(0);
+      }
+      while (m.length > n) {
+        m.removeLast();
+      }
+      _winCellModes = m;
+      _winSecW = const [];
+    });
+  }
+
   /// Габарит в ММ по названию поля: сначала размеры с чертежа (тап по цифре),
   /// затем — размеры по пунктам комплектации.
   int _mmOf(String field) {
