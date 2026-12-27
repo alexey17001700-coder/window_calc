@@ -1669,6 +1669,18 @@ class _BalconyPainter extends CustomPainter {
         _handle(canvas, o, hingeLeft: i == 0);
       }
     }
+
+    // ── СОЕДИНИТЕЛИ МЕЖДУ ЧАСТЯМИ ──
+    //  Планка (Н-образный, 2–3 мм) — тонкая линия, кость (2 см) — толстая.
+    for (var i = 0; i + 1 < rects.length; i++) {
+      final t = i < winJoints.length ? winJoints[i] : 0;
+      if (t == 0) continue;
+      final w = t == 2 ? 5.0 : 1.6;
+      final r = Rect.fromLTWH(
+          rects[i].right - w / 2, g.winInner.top, w, g.winInner.height);
+      canvas.drawRect(r, Paint()..color = const Color(0xFFD5DCE7));
+      canvas.drawRect(r, _line(_ink, 0.8));
+    }
   }
 
   // ─────────────── БАЛКОННАЯ ДВЕРЬ ───────────────
