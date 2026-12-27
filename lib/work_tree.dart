@@ -216,18 +216,27 @@ const List<WorkNode> windowKinds = [
   WorkNode(Icons.polyline_rounded, 'ФИГУРНОЕ', profileTypes),
 ];
 
-const List<WorkNode> balconyKinds = [
-  WorkNode(Icons.window_rounded, 'ОСТЕКЛЕНИЕ', profileTypes),
-  WorkNode(Icons.open_in_full_rounded, 'С ВЫНОСОМ', profileTypes),
-  WorkNode(Icons.roofing_rounded, 'С КРЫШЕЙ', profileTypes),
-  WorkNode(Icons.crop_landscape_rounded, 'УГЛОВОЙ', profileTypes),
+/// ─── ФОРМА БАЛКОНА / ЛОДЖИИ — уровень ПОСЛЕ выбора парапета ───
+/// ПРЯМАЯ — только передняя часть; П-ОБРАЗНАЯ — передняя + два бока;
+/// Г-ОБРАЗНАЯ — передняя + один бок; ЭРКЕРНАЯ — с выступающими частями.
+/// Дальше — профиль 60/70, марка, серия, тип дома, комплектация.
+const List<WorkNode> balconyForms = [
+  WorkNode(Icons.crop_landscape_rounded, 'ПРЯМАЯ', profileTypes),
+  WorkNode(Icons.view_column_rounded, 'П-ОБРАЗНАЯ', profileTypes),
+  WorkNode(Icons.splitscreen_rounded, 'Г-ОБРАЗНАЯ', profileTypes),
+  WorkNode(Icons.polyline_rounded, 'ЭРКЕРНАЯ', profileTypes),
 ];
 
-const List<WorkNode> loggiaKinds = [
-  WorkNode(Icons.window_rounded, 'ОСТЕКЛЕНИЕ', profileTypes),
-  WorkNode(Icons.open_in_full_rounded, 'С ВЫНОСОМ', profileTypes),
-  WorkNode(Icons.swap_horiz_rounded, 'РАЗДВИЖНАЯ', profileTypes),
-  WorkNode(Icons.crop_landscape_rounded, 'УГЛОВАЯ', profileTypes),
+/// ─── ПАРАПЕТ — ПЕРВЫЙ уровень БАЛКОНА / ЛОДЖИИ ───
+/// НА ПАРАПЕТ → (новый / старый / укрепить) → форма.
+/// БЕЗ ПАРАПЕТА → сразу форма (остекление от пола до потолка).
+const List<WorkNode> balconyBase = [
+  WorkNode(Icons.layers_rounded, 'НА ПАРАПЕТ', [
+    WorkNode(Icons.window_rounded, 'НА НОВЫЙ ПАРАПЕТ', balconyForms),
+    WorkNode(Icons.deck_rounded, 'НА СТАРЫЙ ПАРАПЕТ', balconyForms),
+    WorkNode(Icons.construction_rounded, 'УКРЕПИТЬ ПАРАПЕТ', balconyForms),
+  ]),
+  WorkNode(Icons.open_in_full_rounded, 'БЕЗ ПАРАПЕТА', balconyForms),
 ];
 
 const List<WorkNode> doorKinds = [
