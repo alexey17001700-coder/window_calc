@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.194+259 — окно ББ: до 6 частей + кнопки «− ЧАСТЬ / + ЧАСТЬ»
+`lib/window_visual.dart` — добавлена `kMaxWinParts = 6`; `clamp(1, 2)` → `clamp(1, kMaxWinParts)` в `_winCellHit` и `_windowCells`. `lib/measure_sheet.dart` — `_winParts` геттер: `clamp(1, 2)` → `clamp(1, kMaxWinParts)`. `lib/onboarding.dart` — `onWinCellTap`, `_winSecWidthsNorm`, `_bumpWinSection` переведены на `kMaxWinParts`; добавлен `_bumpWinParts(dir)` (1…6, новая часть — глухарь, ширины поровну); в панели «ОКОННАЯ ЧАСТЬ» добавлены кнопки «− ЧАСТЬ / + ЧАСТЬ» и счётчик «ЧАСТЕЙ: N». `pubspec.yaml` — 3.4.193+258 → 3.4.194+259
+
 ## 3.4.193+258 — замерный лист: нащельник считается по введённой длине (хвост)
 `lib/measure_sheet.dart` — стр.1348 вызов `buildEstimate` не передавал `nashLenMm` → нащельник в листе считался по фолбэку `(w + 2h)`, а не по введённой длине (в смете мастера `onboarding.dart` передавал). Добавлено `nashLenMm: widget.sizes['НАЩЕЛЬНИК']?['ДЛИНА'] ?? 0`. `pubspec.yaml` — 3.4.192+257 → 3.4.193+258
 
