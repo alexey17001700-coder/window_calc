@@ -347,7 +347,7 @@ update_checker ──► dio, http, open_filex, package_info_plus, path_provider
   ЯКОРЯ: `class _V3`, `class _ScenePainter`, `class Viewer3D`, `void _buildWindow(`, `void _buildTools(`.
   ИМПОРТЫ: dart:math, flutter/material.
 
-- **sheet_visual.dart** — 🎨 UI · 🟢 · 480 стр.
+- **sheet_visual.dart** — 🎨 UI · 🟢 · 483 стр.
   НАЗНАЧЕНИЕ: ЧЕРТЁЖ изделия в SVG для A4-листа (PDF) — ГОСТ-стиль, вектор (линии тонкие на любом масштабе).
   КЛАССЫ: `SheetVisual` (все методы `static`).
   КЛЮЧЕВЫЕ: `svg()`, `balconySvg()`, `_norm()`, `_glassRect()`, `_sandwichRect()`, `_corner()`, `_chip()`, `_chipRight()`, `_dimH()/_dimV()`, `_extV()/_extH()`, `_arrow()/_arrowV()`.
