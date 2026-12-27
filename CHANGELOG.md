@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.196+261 — замерный лист: соединители считаются (хвост задачи 3)
+`lib/measure_sheet.dart` — в `MeasureSheetView` добавлены поля `joints` (List<int>: 0 нет / 1 Н-планка / 2 кость) и `jointLenMm`; в вызов `buildEstimate` (стр.1370) переданы `joints: widget.joints`, `jointLenMm: widget.jointLenMm`. `lib/onboarding.dart` — в `MeasureSheetView` переданы `joints: _winJointsNorm`, `jointLenMm: _mmOf('ВЫСОТА ОКНА')`. Раньше лист не считал соединители (кость 500 ₽/м, Н-образный 50 ₽/м). `pubspec.yaml` — 3.4.195+260 → 3.4.196+261
+
 ## 3.4.195+260 — PDF-лист: окно ББ до 6 частей (хвост sheet_visual)
 `lib/sheet_visual.dart` — добавлена `_maxParts = 6`; стр.259 `winParts.clamp(1, 2)` → `clamp(1, _maxParts)` (на печатном A4-чертеже окно ББ показывало максимум 2 части, хотя на экране до 6). `pubspec.yaml` — 3.4.194+259 → 3.4.195+260
 
