@@ -283,7 +283,7 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
           [widget.doorKind.clamp(0, 2)];
 
   /// Частей в оконной части балконного блока (1 или 2).
-  int get _winParts => widget.winParts.clamp(1, 2);
+  int get _winParts => widget.winParts.clamp(1, kMaxWinParts);
 
   /// «ОКНО 1 ЧАСТ. · ДВЕРЬ СТЕКЛО + СЭНДВИЧ» — состав балконного блока.
   String get _balconyLine => 'ОКНО $_winParts ЧАСТ. · ДВЕРЬ $_doorKindName';
