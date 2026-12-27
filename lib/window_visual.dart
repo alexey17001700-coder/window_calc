@@ -75,6 +75,7 @@ class WindowVisual extends StatefulWidget {
     this.winHeightMm = 0,
     this.doorWidthMm = 0,
     this.winSectionWidths = const [],
+    this.winJoints = const [],
     this.onWinTap,
     this.onWinCellTap,
     this.onDoorTap,
