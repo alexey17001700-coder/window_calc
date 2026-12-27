@@ -159,6 +159,12 @@ class MeasureSheetView extends StatefulWidget {
   /// Ширина двери балконного блока, ММ.
   final int doorWidthMm;
 
+  /// Соединители на стыках частей окна: 0 — нет, 1 — Н-планка, 2 — кость.
+  final List<int> joints;
+
+  /// Длина стыка (высота окна), ММ.
+  final int jointLenMm;
+
   /// Назад — к визуальному замеру.
   final VoidCallback onBack;
 
