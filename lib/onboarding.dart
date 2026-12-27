@@ -929,7 +929,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   // створки (глухая → поворотная → ПО → откидная), как у окна.
                   onWinCellTap: (i) => setState(() {
                     final m = List<int>.from(_winCellModes);
-                    while (m.length < _winParts.clamp(1, kMaxWinParts)) {
+                    while (m.length < _winParts.clamp(1, 2)) {
                       m.add(0);
                     }
                     m[i] = (m[i] + 1) % kSashModeNames.length;
@@ -1564,7 +1564,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   /// Доли ширины частей окна: пусто или не то число — поровну.
   List<double> get _winSecWidthsNorm {
-    final n = _winParts.clamp(1, 2);
+    final n = _winParts.clamp(1, kMaxWinParts);
     if (_winSecW.length == n) {
       final sum = _winSecW.fold<double>(0, (a, b) => a + b);
       if (sum > 0) return [for (final w in _winSecW) w / sum];
