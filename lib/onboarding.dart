@@ -1065,6 +1065,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       winWidthMm: _mmOf('ШИРИНА ОКНА'),
       winHeightMm: _mmOf('ВЫСОТА ОКНА'),
       doorWidthMm: _mmOf('ШИРИНА ДВЕРИ'),
+      joints: _winJointsNorm,
+      jointLenMm: _mmOf('ВЫСОТА ОКНА'),
       sashModes: [
         for (final m in (_sashModes.length == _sashCount
             ? _sashModes
