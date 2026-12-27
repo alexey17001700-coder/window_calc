@@ -1361,6 +1361,8 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
       ebbSizes: widget.sizes['С ОТЛИВОМ'],
       sillSizes: widget.sizes['С ПОДОКОННИКОМ'],
       nashLenMm: widget.sizes['НАЩЕЛЬНИК']?['ДЛИНА'] ?? 0,
+      joints: widget.joints,
+      jointLenMm: widget.jointLenMm,
       book: book,
     );
     return e.isEmpty ? null : e;
