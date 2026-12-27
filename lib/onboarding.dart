@@ -929,7 +929,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   // створки (глухая → поворотная → ПО → откидная), как у окна.
                   onWinCellTap: (i) => setState(() {
                     final m = List<int>.from(_winCellModes);
-                    while (m.length < _winParts.clamp(1, 2)) {
+                    while (m.length < _winParts.clamp(1, kMaxWinParts)) {
                       m.add(0);
                     }
                     m[i] = (m[i] + 1) % kSashModeNames.length;
