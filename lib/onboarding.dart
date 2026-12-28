@@ -745,6 +745,100 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   bool get _isBalcony =>
       _picked.any((p) => p.toUpperCase() == 'БАЛКОННЫЙ БЛОК');
 
+  // ─────────── ФОРМА БАЛКОНА / ЛОДЖИИ (ЭТАП 4) ───────────
+  /// ФОРМА из дерева: ПРЯМАЯ · П-ОБРАЗНАЯ · Г-ОБРАЗНАЯ · ЭРКЕРНАЯ.
+  String get _balconyForm {
+    for (final p in _picked) {
+      final u = p.toUpperCase();
+      if (u == 'ПРЯМАЯ' ||
+          u == 'П-ОБРАЗНАЯ' ||
+          u == 'Г-ОБРАЗНАЯ' ||
+          u == 'ЭРКЕРНАЯ') {
+        return u;
+      }
+    }
+    return '';
+  }
+
+  /// ПАРАПЕТ из дерева: НА ПАРАПЕТ (новый / старый / укрепить) или БЕЗ ПАРАПЕТА.
+  bool get _onParapet => _picked.any((p) => p.toUpperCase() == 'НА ПАРАПЕТ');
+
+  /// КРЫША — галочка в комплектации. Пока только кнопка, визуалка позже.
+  bool get _hasRoof => _multi.any((p) => p.toUpperCase() == 'С КРЫШЕЙ');
+
+  /// Сторона Г-образной: 0 — левая, 1 — правая.
+  int _sidePick = 0;
+
+  /// Боковые части: П-ОБРАЗНАЯ и ЭРКЕРНАЯ — обе, Г-ОБРАЗНАЯ — одна.
+  bool get _sideLeftOn =>
+      _balconyForm == 'П-ОБРАЗНАЯ' ||
+      _balconyForm == 'ЭРКЕРНАЯ' ||
+      (_balconyForm == 'Г-ОБРАЗНАЯ' && _sidePick == 0);
+
+  bool get _sideRightOn =>
+      _balconyForm == 'П-ОБРАЗНАЯ' ||
+      _balconyForm == 'ЭРКЕРНАЯ' ||
+      (_balconyForm == 'Г-ОБРАЗНАЯ' && _sidePick == 1);
+
+  /// Ширина боковой части в ММ (0 — ещё не задана).
+  int _sideW(bool left) => _mmOf(left ? 'ШИРИНА ЛЕВОЙ' : 'ШИРИНА ПРАВОЙ');
+
+  /// Высота боковой части: своя, а если пусто — от передней.
+  int _sideH(bool left) {
+    final h = _mmOf(left ? 'ВЫСОТА ЛЕВОЙ' : 'ВЫСОТА ПРАВОЙ');
+    return h > 0 ? h : _mmOf('ВЫСОТА');
+  }
+
+  /// Плашка формы: парапет · форма · крыша · боковые части.
+  Widget _formInfo() {
+    final parts = <String>[
+      _onParapet ? 'НА ПАРАПЕТ' : 'БЕЗ ПАРАПЕТА',
+      _balconyForm,
+      if (_hasRoof) 'С КРЫШЕЙ',
+      if (_sideLeftOn) 'ЛЕВАЯ ${_sideW(true)} ММ',
+      if (_sideRightOn) 'ПРАВАЯ ${_sideW(false)} ММ',
+    ];
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF0A1220),
+        borderRadius: BorderRadius.circular(13),
+        border: Border.all(color: AppColors.gold.withOpacity(0.30)),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.polyline_rounded, size: 15, color: AppColors.gold),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              parts.join(' · '),
+              style: const TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.8,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          if (_balconyForm == 'Г-ОБРАЗНАЯ')
+            TextButton(
+              onPressed: () =>
+                  setState(() => _sidePick = _sidePick == 0 ? 1 : 0),
+              child: Text(
+                _sidePick == 0 ? 'ЛЕВАЯ' : 'ПРАВАЯ',
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.gold,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   /// Тип дома из дерева работ: КИРПИЧКА / ПАНЕЛЬКА / ХРУЩЁВКА / СТАЛИНКА /
   /// ДЕРЕВЯННЫЙ ДОМ / ИЗ БЛОКА. Задаёт глубину подоконника по умолчанию.
   String get _houseType {
