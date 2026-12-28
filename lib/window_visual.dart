@@ -603,7 +603,8 @@ class _WindowVisualState extends State<WindowVisual> {
   /// Попадание в ЧАСТЬ ОКОННОЙ ЧАСТИ балконного блока — для смены
   /// обозначения створки тапом (как у обычного окна).
   int _winCellHit(Size size, Offset p) {
-    final g = _balconyGeo(size, widget.doorOnLeft, _bWinFrac, _bWinHFrac);
+    final g = _balconyGeo(size, widget.doorOnLeft, _bWinFrac, _bWinHFrac,
+        leftFrac: widget.sideLeftFrac, rightFrac: widget.sideRightFrac);
     if (!g.winOuter.inflate(3).contains(p)) return -1;
     final n = widget.winParts.clamp(1, kMaxWinParts);
     final cells = _sashRects(g.winInner, n, widget.winSectionWidths);
