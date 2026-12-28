@@ -1129,6 +1129,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   winParts: _winParts,
                   winCellModes: _winCellModes,
                   winSectionWidths: _winSecW,
+                  // БОКОВЫЕ ЧАСТИ ЛОДЖИИ (П- / Г-образная, эркер). Доли ширины
+                  // от общего габарита: 0 — боковой нет, чертёж не меняется.
+                  sideLeftFrac: _sideLeftFrac,
+                  sideRightFrac: _sideRightFrac,
                   // РАЗМЕРЫ БАЛКОННОГО БЛОКА. Без них чертёж рисовал «?»
                   // вместо чисел: ширина окна, высота окна, ширина двери.
                   winWidthMm: _mmOf('ШИРИНА ОКНА'),
