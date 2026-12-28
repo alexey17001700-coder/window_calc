@@ -182,6 +182,10 @@ class WindowVisual extends StatefulWidget {
   /// Доля ширины ПРАВОЙ боковой части (0 — боковой нет).
   final double sideRightFrac;
 
+  /// Режим боковой части: 0 — глухое (сэндвич), 1 — створка (сэндвич).
+  final int sideLeftMode;
+  final int sideRightMode;
+
   /// ТАП ПО ОКНУ балконного блока — сменить стеклопакет.
   final VoidCallback? onWinTap;
 
