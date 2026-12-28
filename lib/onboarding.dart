@@ -839,6 +839,99 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     );
   }
 
+  /// Панель размеров БОКОВЫХ частей (этап 4.3).
+  /// Ширина и высота каждой включённой боковой части. Тап по плашке — ввод.
+  Widget _sidePanel() {
+    final rows = <Widget>[];
+    void addSide(bool left) {
+      final name = left ? 'ЛЕВАЯ' : 'ПРАВАЯ';
+      final w = _sideW(left);
+      final ownH = _mmOf(left ? 'ВЫСОТА ЛЕВОЙ' : 'ВЫСОТА ПРАВОЙ');
+      final h = _sideH(left);
+      rows.add(
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            _OptChip(
+              label: '$name · ШИРИНА ${w > 0 ? '$w ММ' : '—'}',
+              selected: w > 0,
+              onTap: () => _askDim(left ? 'ШИРИНА ЛЕВОЙ' : 'ШИРИНА ПРАВОЙ'),
+            ),
+            _OptChip(
+              label: 'ВЫСОТА ${h > 0 ? '$h ММ' : '—'}',
+              selected: ownH > 0,
+              onTap: () => _askDim(left ? 'ВЫСОТА ЛЕВОЙ' : 'ВЫСОТА ПРАВОЙ'),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (_sideLeftOn) addSide(true);
+    if (_sideRightOn) addSide(false);
+    if (rows.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0A1220),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.gold.withOpacity(0.30)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.view_column_rounded,
+                    size: 15, color: AppColors.gold),
+                const SizedBox(width: 8),
+                const Expanded(
+                  child: Text(
+                    'БОКОВЫЕ ЧАСТИ',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.3,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Text(
+                  '${rows.length} ШТ',
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                    color: AppColors.gold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            const Text(
+              'ТАП ПО ПЛАШКЕ — ВВЕСТИ РАЗМЕР · ВЫСОТА ПО УМОЛЧАНИЮ ОТ ПЕРЕДНЕЙ',
+              style: TextStyle(
+                fontSize: 8,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.5,
+                color: Color(0xFF7E93AC),
+              ),
+            ),
+            for (var i = 0; i < rows.length; i++) ...[
+              const SizedBox(height: 8),
+              rows[i],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Тип дома из дерева работ: КИРПИЧКА / ПАНЕЛЬКА / ХРУЩЁВКА / СТАЛИНКА /
   /// ДЕРЕВЯННЫЙ ДОМ / ИЗ БЛОКА. Задаёт глубину подоконника по умолчанию.
   String get _houseType {
