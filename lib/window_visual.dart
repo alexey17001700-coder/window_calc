@@ -1674,16 +1674,20 @@ class _BalconyPainter extends CustomPainter {
     // ── СТЕНА: рамка вокруг изделия убрана (v3.4.138) ──
 
     // ── ПРОСТЕНОК ПОД ОКНОМ (стена, не стекло) ──
-    canvas.drawRect(g.voidRect, _line(_ink, 1.1));
+    if (g.voidRect.height > 1) {
+      canvas.drawRect(g.voidRect, _line(_ink, 1.1));
+    }
 
     // ── ПРОЁМ (Г-образный) ──
-    canvas.drawPath(g.openPath, _line(_ink, 1.3));
+    if (!noDoor) canvas.drawPath(g.openPath, _line(_ink, 1.3));
 
     // ── РАМЫ ──
     canvas.drawRect(g.winOuter, _line(_ink, 1.2));
     canvas.drawRect(g.winInner, _line(_ink, 1.0));
-    canvas.drawRect(g.doorOuter, _line(_ink, 1.2));
-    canvas.drawRect(g.doorInner, _line(_ink, 1.0));
+    if (g.doorOuter.width > 1) {
+      canvas.drawRect(g.doorOuter, _line(_ink, 1.2));
+      canvas.drawRect(g.doorInner, _line(_ink, 1.0));
+    }
 
     // ── БОКОВЫЕ ЧАСТИ (в ряд по бокам от передней) ──
     _sidePart(canvas, g.sideLeft, sideLeftMode);
