@@ -1581,7 +1581,8 @@ class _BalconyPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final g = _balconyGeo(size, doorOnLeft, _winFrac, _winHFrac);
+    final g = _balconyGeo(size, doorOnLeft, _winFrac, _winHFrac,
+        leftFrac: sideLeftFrac, rightFrac: sideRightFrac);
 
     // ── ЛИСТ ──
     final sheet = RRect.fromRectAndRadius(
