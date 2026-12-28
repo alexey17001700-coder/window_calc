@@ -1136,6 +1136,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   // от общего габарита: 0 — боковой нет, чертёж не меняется.
                   sideLeftFrac: _sideLeftFrac,
                   sideRightFrac: _sideRightFrac,
+                  sideLeftMode: _sideLeftMode,
+                  sideRightMode: _sideRightMode,
                   // РАЗМЕРЫ БАЛКОННОГО БЛОКА. Без них чертёж рисовал «?»
                   // вместо чисел: ширина окна, высота окна, ширина двери.
                   winWidthMm: _mmOf('ШИРИНА ОКНА'),
