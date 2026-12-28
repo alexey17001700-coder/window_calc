@@ -184,6 +184,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 20 (подэтап 4.3). Панель размеров боковых частей. lib/onboarding.dart — добавлен _sidePanel(): панель 'БОКОВЫЕ ЧАСТИ' со счётчиком 'N ШТ', для каждой включённой боковой два чипа — 'ЛЕВАЯ · ШИРИНА 1200 ММ' (тап → _askDim('ШИРИНА ЛЕВОЙ')) и 'ВЫСОТА 1500 ММ' (тап → _askDim('ВЫСОТА ЛЕВОЙ')), так же для правой; высота по умолчанию от передней через _sideH. Панель вставлена в экран визуалки (стр.1091) после _formInfo(). Файлы: lib/onboarding.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_22_1796775000022",
+      "created_at": "2026-12-28T10:00:00.000Z",
+      "execute_at": "2026-12-28T10:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 22 (хвост подэтапа 4.5). Смета боковых частей в замерном листе. lib/measure_sheet.dart — в MeasureSheetView добавлены поля sideLeftW / sideRightW / sideH, в вызов buildEstimate переданы sideLeftW: widget.sideLeftW, sideRightW: widget.sideRightW, sideH: widget.sideH. lib/onboarding.dart — в MeasureSheetView переданы sideLeftW: _sideLeftOn ? _sideW(true) : 0, sideRightW: _sideRightOn ? _sideW(false) : 0, sideH: _sideH(true). Раньше лист не считал боковые части. Файлы: lib/measure_sheet.dart, lib/onboarding.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
