@@ -1479,6 +1479,8 @@ _BalconyGeo _balconyGeo(
   }
   return _BalconyGeo(
     wall: wall,
+    sideLeft: sideLeft,
+    sideRight: sideRight,
     opening: opening,
     winOuter: winOuter,
     winInner: winOuter.deflate(5),
