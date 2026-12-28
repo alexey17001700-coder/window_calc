@@ -28,10 +28,7 @@
 ## 3.4.195+260 — PDF-лист: окно ББ до 6 частей (хвост sheet_visual)
 `lib/sheet_visual.dart` — добавлена `_maxParts = 6`; стр.259 `winParts.clamp(1, 2)` → `clamp(1, _maxParts)` (на печатном A4-чертеже окно ББ показывало максимум 2 части, хотя на экране до 6). `pubspec.yaml` — 3.4.194+259 → 3.4.195+260
 
-## 3.4.194+259 — окно ББ: до 6 частей + кнопки «− ЧАСТЬ / + ЧАСТЬ»
-`lib/window_visual.dart` — добавлена `kMaxWinParts = 6`; `clamp(1, 2)` → `clamp(1, kMaxWinParts)` в `_winCellHit` и `_windowCells`. `lib/measure_sheet.dart` — `_winParts` геттер: `clamp(1, 2)` → `clamp(1, kMaxWinParts)`. `lib/onboarding.dart` — `onWinCellTap`, `_winSecWidthsNorm`, `_bumpWinSection` переведены на `kMaxWinParts`; добавлен `_bumpWinParts(dir)` (1…6, новая часть — глухарь, ширины поровну); в панели «ОКОННАЯ ЧАСТЬ» добавлены кнопки «− ЧАСТЬ / + ЧАСТЬ» и счётчик «ЧАСТЕЙ: N». `pubspec.yaml` — 3.4.193+258 → 3.4.194+259
-
-<!-- ЛИМИТ 5 записей: при добавлении 3.4.198+263 удалена запись 3.4.193+258 -->
+<!-- ЛИМИТ 5 записей: при добавлении 3.4.199+264 удалена запись 3.4.194+259 -->
 
 
 
