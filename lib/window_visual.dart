@@ -1601,6 +1601,8 @@ class _BalconyPainter extends CustomPainter {
   /// Доля ширины окна в общем габарите.
   /// Считаем от ОБЩЕЙ ширины (окно + планка + дверь) — планка учтена.
   double get _winFrac {
+    // Остекление балкона/лоджии — двери нет, окно занимает всю переднюю часть.
+    if (noDoor) return 1.0;
     if (winWidthMm > 0 && widthMm > 0) {
       return (winWidthMm / widthMm).clamp(0.15, 0.85);
     }
