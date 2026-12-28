@@ -1612,15 +1612,26 @@ class _BalconyPainter extends CustomPainter {
   }
 
   /// БОКОВАЯ ЧАСТЬ (в ряд): рама + стекло «СЭНДВИЧ».
-  void _sidePart(Canvas canvas, Rect r) {
+  void _sidePart(Canvas canvas, Rect r, int mode) {
     if (r.width < 8) return;
     canvas.drawRect(r, _line(_ink, 1.2));
     final inner = r.deflate(5);
     canvas.drawRect(inner, _line(_ink, 1.0));
+    // СТВОРКА (mode != 0): диагонали открывания + ручка.
+    if (mode != 0) {
+      final p = Path()
+        ..moveTo(inner.left, inner.top)
+        ..lineTo(inner.right, inner.bottom)
+        ..moveTo(inner.right, inner.top)
+        ..lineTo(inner.left, inner.bottom);
+      canvas.drawPath(p, _line(_axis, 0.9));
+      canvas.drawCircle(
+          Offset(inner.right - 6, inner.center.dy), 2.2, _line(_ink, 1.0));
+    }
     final tp = TextPainter(
-      text: const TextSpan(
-        text: 'СЭНДВИЧ',
-        style: TextStyle(
+      text: TextSpan(
+        text: mode == 0 ? 'СЭНДВИЧ' : 'СЭНДВИЧ · СТВОРКА',
+        style: const TextStyle(
             fontSize: 9, color: _axis, fontWeight: FontWeight.w700),
       ),
       textDirection: TextDirection.ltr,
