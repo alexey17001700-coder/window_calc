@@ -168,6 +168,15 @@ class MeasureSheetView extends StatefulWidget {
   /// Длина стыка (высота окна), ММ.
   final int jointLenMm;
 
+  /// Ширина левой боковой части балкона/лоджии, ММ (0 — нет).
+  final int sideLeftW;
+
+  /// Ширина правой боковой части, ММ (0 — нет).
+  final int sideRightW;
+
+  /// Высота боковых частей, ММ.
+  final int sideH;
+
   /// Назад — к визуальному замеру.
   final VoidCallback onBack;
 
