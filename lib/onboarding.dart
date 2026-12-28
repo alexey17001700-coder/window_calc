@@ -887,6 +887,19 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               selected: ownH > 0,
               onTap: () => _askDim(left ? 'ВЫСОТА ЛЕВОЙ' : 'ВЫСОТА ПРАВОЙ'),
             ),
+            _OptChip(
+              label: (left ? _sideLeftMode : _sideRightMode) == 0
+                  ? 'ГЛУХОЕ'
+                  : 'СТВОРКА',
+              selected: (left ? _sideLeftMode : _sideRightMode) != 0,
+              onTap: () => setState(() {
+                if (left) {
+                  _sideLeftMode = _sideLeftMode == 0 ? 1 : 0;
+                } else {
+                  _sideRightMode = _sideRightMode == 0 ? 1 : 0;
+                }
+              }),
+            ),
           ],
         ),
       );
