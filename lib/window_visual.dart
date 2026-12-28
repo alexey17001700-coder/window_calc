@@ -1542,6 +1542,8 @@ class _BalconyPainter extends CustomPainter {
   /// Доля ширины ПРАВОЙ боковой части (0 — боковой нет).
   final double sideRightFrac;
   final List<double> winSectionWidths;
+  final double sideLeftFrac;
+  final double sideRightFrac;
   final int widthMm;
   final int heightMm;
   final int winWidthMm;
