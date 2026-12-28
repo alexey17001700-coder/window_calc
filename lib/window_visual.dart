@@ -547,6 +547,23 @@ class _WindowVisualState extends State<WindowVisual> {
       if (_near(p, Offset(g.doorOuter.center.dx, dimBot + 9))) {
         return 'ШИРИНА ДВЕРИ';
       }
+      // РАЗМЕРЫ БОКОВЫХ ЧАСТЕЙ (П- / Г-образная, эркер).
+      if (g.sideLeft.width > 8) {
+        if (_near(p, Offset(g.sideLeft.center.dx, dimTop - 8))) {
+          return 'ШИРИНА ЛЕВОЙ';
+        }
+        if (_near(p, Offset(g.sideLeft.left - 26, g.sideLeft.center.dy))) {
+          return 'ВЫСОТА ЛЕВОЙ';
+        }
+      }
+      if (g.sideRight.width > 8) {
+        if (_near(p, Offset(g.sideRight.center.dx, dimTop - 8))) {
+          return 'ШИРИНА ПРАВОЙ';
+        }
+        if (_near(p, Offset(g.sideRight.right + 26, g.sideRight.center.dy))) {
+          return 'ВЫСОТА ПРАВОЙ';
+        }
+      }
       return null;
     }
     final g = _geo(size);
