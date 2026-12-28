@@ -1590,6 +1590,10 @@ class _BalconyPainter extends CustomPainter {
   final int winHeightMm;
   final int doorWidthMm;
 
+  /// ОСТЕКЛЕНИЕ БАЛКОНА/ЛОДЖИИ: двери НЕТ, передняя часть — цельное окно
+  /// во всю высоту. Это НЕ балконный блок («окно + дверь»).
+  final bool noDoor;
+
   static const _ink = Color(0xFF16233A);
   static const _paper = Color(0xFFF7F9FC);
   static const _axis = Color(0xFF5B6B80);
