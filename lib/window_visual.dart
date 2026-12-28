@@ -308,7 +308,9 @@ class _WindowVisualState extends State<WindowVisual> {
                 },
                 onTapUp: (d) {
                   final g = _balconyGeo(
-                      size, widget.doorOnLeft, _bWinFrac, _bWinHFrac);
+                      size, widget.doorOnLeft, _bWinFrac, _bWinHFrac,
+                      leftFrac: widget.sideLeftFrac,
+                      rightFrac: widget.sideRightFrac);
                   final p = d.localPosition;
                   final f = _dimHit(size, p);
                   if (f != null) {
