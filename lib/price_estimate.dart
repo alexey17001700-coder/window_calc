@@ -499,6 +499,21 @@ Estimate buildEstimate({
       }
     }
 
+    // ── Боковые части балкона (П-образная / Г-образная / эркер) ──
+    // Боковая часть — стекло сэндвич: площадь = ширина × высота.
+    if (sideH > 0 && (sideLeftW > 0 || sideRightW > 0)) {
+      final sh = sideH / 1000.0;
+      final sidePerM2 = _round2(windowPerM2For(windowType, bk));
+      if (sideLeftW > 0) {
+        lines.add(EstimateLine('Боковая часть · левая',
+            _round2(sideLeftW / 1000.0 * sh), 'м²', sidePerM2));
+      }
+      if (sideRightW > 0) {
+        lines.add(EstimateLine('Боковая часть · правая',
+            _round2(sideRightW / 1000.0 * sh), 'м²', sidePerM2));
+      }
+    }
+
     // ── Соединители частей окна (кость / Н-образная планка) ──
     if (joints.isNotEmpty) {
       final jl = jointLenMm > 0 ? jointLenMm / 1000.0 : h;
