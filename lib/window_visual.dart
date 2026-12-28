@@ -174,6 +174,12 @@ class WindowVisual extends StatefulWidget {
   /// 0 — нет, 1 — планка (Н-образный, 2–3 мм), 2 — кость (2 см).
   final List<int> winJoints;
 
+  /// Доля ширины ЛЕВОЙ боковой части (0 — боковой нет).
+  final double sideLeftFrac;
+
+  /// Доля ширины ПРАВОЙ боковой части (0 — боковой нет).
+  final double sideRightFrac;
+
   /// ТАП ПО ОКНУ балконного блока — сменить стеклопакет.
   final VoidCallback? onWinTap;
 
@@ -1508,6 +1514,12 @@ class _BalconyPainter extends CustomPainter {
   final int winParts;
   final List<int> winCellModes;
   final List<int> winJoints;
+
+  /// Доля ширины ЛЕВОЙ боковой части (0 — боковой нет).
+  final double sideLeftFrac;
+
+  /// Доля ширины ПРАВОЙ боковой части (0 — боковой нет).
+  final double sideRightFrac;
   final List<double> winSectionWidths;
   final int widthMm;
   final int heightMm;
