@@ -155,6 +155,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   /// Обозначение частей окна: 0 — глухарь, 1 — створка.
   List<int> _winCellModes = const [0];
+  /// РЕЖИМ БОКОВОЙ ЧАСТИ: 0 — глухое (сэндвич), 1 — створка.
+  int _sideLeftMode = 0;
+  int _sideRightMode = 0;
 
   /// Доли ширины частей окна (пусто — поровну).
   List<double> _winSecW = const [];
