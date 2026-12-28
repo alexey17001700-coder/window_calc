@@ -522,7 +522,8 @@ class _WindowVisualState extends State<WindowVisual> {
   /// Тап по цифре открывает ввод своего размера.
   String? _dimHit(Size size, Offset p) {
     if (widget.balcony) {
-      final g = _balconyGeo(size, widget.doorOnLeft, _bWinFrac, _bWinHFrac);
+      final g = _balconyGeo(size, widget.doorOnLeft, _bWinFrac, _bWinHFrac,
+          leftFrac: widget.sideLeftFrac, rightFrac: widget.sideRightFrac);
       final winOnRight = widget.doorOnLeft;
       // ОБЩАЯ ШИРИНА — сверху (ведущий размер балконного блока)
       final dimTop = g.wall.top - 15;
