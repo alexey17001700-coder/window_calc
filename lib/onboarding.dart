@@ -795,8 +795,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       _onParapet ? 'НА ПАРАПЕТ' : 'БЕЗ ПАРАПЕТА',
       _balconyForm,
       if (_hasRoof) 'С КРЫШЕЙ',
-      if (_sideLeftOn) 'ЛЕВАЯ ${_sideW(true)} ММ',
-      if (_sideRightOn) 'ПРАВАЯ ${_sideW(false)} ММ',
+      if (_sideLeftOn) 'ЛЕВАЯ ${_sideW(true)}×${_sideH(true)}',
+      if (_sideRightOn) 'ПРАВАЯ ${_sideW(false)}×${_sideH(false)}',
     ];
     return Container(
       width: double.infinity,
