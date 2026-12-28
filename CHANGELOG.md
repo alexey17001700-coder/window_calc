@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.205+270 — остекление балкона/лоджии: боковые части видны, двери нет
+`lib/onboarding.dart` — `WindowVisual` получал `balcony: _isBalcony`, а `_isBalcony` = только «БАЛКОННЫЙ БЛОК». Для БАЛКОН/ЛОДЖИЯ (новая ветка дерева) рисовалось обычное окно → боковые части не появлялись. Теперь `balcony: _isBalcony || _balconyForm.isNotEmpty`, добавлен `noDoor: _balconyForm.isNotEmpty`. `lib/window_visual.dart` — новый признак `noDoor`: `_winFrac` и `_winHFrac` возвращают 1.0 (передняя часть = цельное окно во всю высоту), дверь, простенок, Г-образный проём, планка и размеры двери не рисуются. `pubspec.yaml` — 3.4.204+269 → 3.4.205+270
+
 ## 3.4.204+269 — режим боковой части: глухое / створка (хвост подэтапа 4.4)
 `lib/window_visual.dart` — `_sidePart(canvas, r, mode)`: при `mode != 0` рисуются диагонали открывания и ручка, подпись «СЭНДВИЧ · СТВОРКА»; вызовы передают `sideLeftMode` / `sideRightMode`. `lib/onboarding.dart` — поля состояния `_sideLeftMode` / `_sideRightMode`, проброс в `WindowVisual`, в панели «БОКОВЫЕ ЧАСТИ» добавлен чип-переключатель ГЛУХОЕ / СТВОРКА. `pubspec.yaml` — 3.4.203+268 → 3.4.204+269
 
