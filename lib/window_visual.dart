@@ -1576,6 +1576,10 @@ class _BalconyPainter extends CustomPainter {
 
   /// Доля ширины ПРАВОЙ боковой части (0 — боковой нет).
   final double sideRightFrac;
+
+  /// Режим боковой части: 0 — глухое (сэндвич), 1 — створка (сэндвич).
+  final int sideLeftMode;
+  final int sideRightMode;
   final List<double> winSectionWidths;
   final int widthMm;
   final int heightMm;
