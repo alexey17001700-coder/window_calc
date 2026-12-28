@@ -359,6 +359,7 @@ class _WindowVisualState extends State<WindowVisual> {
                     winWidthMm: widget.winWidthMm,
                     winHeightMm: widget.winHeightMm,
                     doorWidthMm: widget.doorWidthMm,
+                    noDoor: widget.noDoor,
                     tappable: const {
                       'ШИРИНА',
                       'ВЫСОТА',
