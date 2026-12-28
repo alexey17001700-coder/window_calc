@@ -1552,6 +1552,7 @@ class _BalconyPainter extends CustomPainter {
     required this.winWidthMm,
     required this.winHeightMm,
     required this.doorWidthMm,
+    this.noDoor = false,
     this.tappable = const {},
     this.glassLabel = '2-КАМ',
     this.glassThk = 32,
