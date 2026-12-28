@@ -1614,6 +1614,8 @@ class _BalconyPainter extends CustomPainter {
 
   /// Доля высоты окна в высоте двери.
   double get _winHFrac {
+    // Остекление балкона/лоджии — во всю высоту, простенка под окном нет.
+    if (noDoor) return 1.0;
     if (winHeightMm > 0 && heightMm > 0) {
       return (winHeightMm / heightMm).clamp(0.25, 0.85);
     }
