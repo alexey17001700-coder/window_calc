@@ -341,6 +341,8 @@ class _WindowVisualState extends State<WindowVisual> {
                     winCellModes: widget.winCellModes,
                     winJoints: widget.winJoints,
                     winSectionWidths: widget.winSectionWidths,
+                    sideLeftFrac: widget.sideLeftFrac,
+                    sideRightFrac: widget.sideRightFrac,
                     widthMm: widget.widthMm,
                     heightMm: widget.heightMm,
                     winWidthMm: widget.winWidthMm,
