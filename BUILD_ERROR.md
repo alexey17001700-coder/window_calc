@@ -1,36 +1,9 @@
 # Ошибка сборки window_calc
 
-Прогон: 52259107812
-Дата: 2026-12-28 08:46 UTC
+Прогон: 52259887741
+Дата: 2026-12-28 08:49 UTC
 
 ```
-
-Running Gradle task 'assembleRelease'...                        
-Your project is configured with Android NDK 23.1.7779620, but the following plugin(s) depend on a different Android NDK version:
-- flutter_exit_app requires Android NDK 27.0.12077973
-- flutter_plugin_android_lifecycle requires Android NDK 27.0.12077973
-- image_picker_android requires Android NDK 27.0.12077973
-- open_filex requires Android NDK 27.0.12077973
-- package_info_plus requires Android NDK 27.0.12077973
-- path_provider_android requires Android NDK 27.0.12077973
-- share_plus requires Android NDK 27.0.12077973
-- shared_preferences_android requires Android NDK 27.0.12077973
-Fix this issue by using the highest Android NDK version (they are backward compatible).
-Add the following to /home/runner/work/window_calc/window_calc/android/app/build.gradle:
-
-    android {
-        ndkVersion = "27.0.12077973"
-        ...
-    }
-
-Checking the license for package Android SDK Platform 33 in /usr/local/lib/android/sdk/licenses
-License for package Android SDK Platform 33 accepted.
-Preparing "Install Android SDK Platform 33 (revision 3)".
-"Install Android SDK Platform 33 (revision 3)" ready.
-Installing Android SDK Platform 33 in /usr/local/lib/android/sdk/platforms/android-33
-"Install Android SDK Platform 33 (revision 3)" complete.
-"Install Android SDK Platform 33 (revision 3)" finished.
-Font asset "MaterialIcons-Regular.otf" was tree-shaken, reducing it from 1645184 to 16760 bytes (99.0% reduction). Tree-shaking can be disabled by providing the --no-tree-shake-icons flag when building your app.
 
   ╔════════════════════════════════════════════════════════════════════════════╗
   ║                 Welcome to Flutter! - https://flutter.dev                  ║
