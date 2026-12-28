@@ -1419,14 +1419,25 @@ class _BalconyGeo {
 }
 
 _BalconyGeo _balconyGeo(
-    Size s, bool doorOnLeft, double winFrac, double winHFrac) {
+    Size s, bool doorOnLeft, double winFrac, double winHFrac,
+    {double leftFrac = 0, double rightFrac = 0}) {
   final wall = Rect.fromLTWH(
     44,
     30,
     math.max(20, s.width - 90),
     math.max(20, s.height - 84),
   );
-  final opening = wall.deflate(11);
+  // БОКОВЫЕ ЧАСТИ — в ряд по бокам от передней (доли от ширины листа).
+  final lw = wall.width * leftFrac.clamp(0.0, 0.45).toDouble();
+  final rw = wall.width * rightFrac.clamp(0.0, 0.45).toDouble();
+  final sideLeft =
+      lw > 0 ? Rect.fromLTWH(wall.left, wall.top, lw, wall.height) : Rect.zero;
+  final sideRight = rw > 0
+      ? Rect.fromLTWH(wall.right - rw, wall.top, rw, wall.height)
+      : Rect.zero;
+  final front = Rect.fromLTWH(wall.left + lw, wall.top,
+      math.max(20.0, wall.width - lw - rw), wall.height);
+  final opening = front.deflate(11);
   final winW = opening.width * winFrac;
   final winH = opening.height * winHFrac;
   final Rect winOuter;
