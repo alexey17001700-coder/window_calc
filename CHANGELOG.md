@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.202+267 — смета боковых частей в замерном листе (хвост подэтапа 4.5)
+`lib/measure_sheet.dart` — в `MeasureSheetView` добавлены поля `sideLeftW` / `sideRightW` / `sideH`, в вызов `buildEstimate` переданы `sideLeftW: widget.sideLeftW`, `sideRightW: widget.sideRightW`, `sideH: widget.sideH`. `lib/onboarding.dart` — в `MeasureSheetView` переданы `sideLeftW: _sideLeftOn ? _sideW(true) : 0`, `sideRightW: _sideRightOn ? _sideW(false) : 0`, `sideH: _sideH(true)`. Раньше лист не считал боковые части. `pubspec.yaml` — 3.4.201+266 → 3.4.202+267
+
 ## 3.4.200+265 — боковые части на чертеже (подэтап 4.4)
 `lib/window_visual.dart` — `WindowVisual` получил `sideLeftFrac` / `sideRightFrac`, `_BalconyGeo` — прямоугольники `sideLeft` / `sideRight`, `_balconyGeo()` сужает переднюю часть и ставит боковые в ряд по бокам, `_BalconyPainter` рисует их методом `_sidePart()` (рама + стекло «СЭНДВИЧ»). `lib/onboarding.dart` — доли `_sideLeftFrac` / `_sideRightFrac` (боковая / (передняя + левая + правая)) проброшены в `WindowVisual` (стр.1134), `_sideW` возвращает дефолт 1200 если размер не задан. `pubspec.yaml` — 3.4.199+264 → 3.4.200+265
 
