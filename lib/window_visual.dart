@@ -1606,6 +1606,10 @@ class _BalconyPainter extends CustomPainter {
     canvas.drawRect(g.doorOuter, _line(_ink, 1.2));
     canvas.drawRect(g.doorInner, _line(_ink, 1.0));
 
+    // ── БОКОВЫЕ ЧАСТИ (в ряд по бокам от передней) ──
+    _sidePart(canvas, g.sideLeft);
+    _sidePart(canvas, g.sideRight);
+
     // ── СОЕДИНИТЕЛЬНАЯ ПЛАНКА между окном и дверью ──
     _plankStrip(canvas, g);
 
