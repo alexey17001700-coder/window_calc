@@ -351,6 +351,9 @@ Estimate buildEstimate({
   Map<String, int>? sillSizes,
   List<int> joints = const [],
   int jointLenMm = 0,
+  int sideLeftW = 0,
+  int sideRightW = 0,
+  int sideH = 0,
   PriceBookData? book,
 }) {
   final bk = book ?? PriceBookData.standard;
