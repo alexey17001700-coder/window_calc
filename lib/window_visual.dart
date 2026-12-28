@@ -67,6 +67,7 @@ class WindowVisual extends StatefulWidget {
     this.sectionWidths = const [],
     this.hingeCounts = const [],
     this.balcony = false,
+    this.noDoor = false,
     this.doorOnLeft = false,
     this.doorKind = 1,
     this.winParts = 1,
