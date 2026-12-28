@@ -1329,6 +1329,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       sillQty: _sizes['С ПОДОКОННИКОМ']?['КОЛ-ВО'] ?? 1,
       ebbSizes: _sizes['С ОТЛИВОМ'],
       sillSizes: _sizes['С ПОДОКОННИКОМ'],
+      sideLeftW: _sideLeftOn ? _sideW(true) : 0,
+      sideRightW: _sideRightOn ? _sideW(false) : 0,
+      sideH: _sideH(true),
     );
     final modes = _sashModes.length == _sashCount
         ? _sashModes
