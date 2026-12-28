@@ -1139,7 +1139,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   heightMm: _mmOf('ВЫСОТА'),
                   sectionWidths: _secWidths,
                   hingeCounts: _hingeCounts,
-                  balcony: _isBalcony,
+                  // ОСТЕКЛЕНИЕ БАЛКОНА/ЛОДЖИИ — своя геометрия: боковые части
+                  // в ряд, двери НЕТ (это не балконный блок «окно + дверь»).
+                  balcony: _isBalcony || _balconyForm.isNotEmpty,
+                  noDoor: _balconyForm.isNotEmpty,
                   doorOnLeft: _doorOnLeft,
                   doorKind: _doorKind,
                   winParts: _winParts,
