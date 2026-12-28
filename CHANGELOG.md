@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.203+268 — фикс сборки: analyze 3 issues → 0 (дубли в window_visual.dart)
+`lib/window_visual.dart` — убран лишний `_sidePart` из `_GostPainter` (`unused_element`), удалены дублирующие поля `sideLeftFrac` / `sideRightFrac` в `_BalconyPainter` (`duplicate_definition`). Прогон 52266975179 падал на `flutter analyze`. `pubspec.yaml` — 3.4.202+267 → 3.4.203+268
+
 ## 3.4.202+267 — смета боковых частей в замерном листе (хвост подэтапа 4.5)
 `lib/measure_sheet.dart` — в `MeasureSheetView` добавлены поля `sideLeftW` / `sideRightW` / `sideH`, в вызов `buildEstimate` переданы `sideLeftW: widget.sideLeftW`, `sideRightW: widget.sideRightW`, `sideH: widget.sideH`. `lib/onboarding.dart` — в `MeasureSheetView` переданы `sideLeftW: _sideLeftOn ? _sideW(true) : 0`, `sideRightW: _sideRightOn ? _sideW(false) : 0`, `sideH: _sideH(true)`. Раньше лист не считал боковые части. `pubspec.yaml` — 3.4.201+266 → 3.4.202+267
 
