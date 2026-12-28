@@ -1396,6 +1396,8 @@ class _GostPainter extends CustomPainter {
 class _BalconyGeo {
   const _BalconyGeo({
     required this.wall,
+    required this.sideLeft,
+    required this.sideRight,
     required this.opening,
     required this.winOuter,
     required this.winInner,
@@ -1405,6 +1407,8 @@ class _BalconyGeo {
     required this.openPath,
   });
   final Rect wall;
+  final Rect sideLeft;
+  final Rect sideRight;
   final Rect opening;
   final Rect winOuter;
   final Rect winInner;
