@@ -1745,10 +1745,18 @@ class _BalconyPainter extends CustomPainter {
     // высота двери — на стороне двери
     final doorX = winOnRight ? g.wall.left - 17 : g.wall.right + 17;
     final doorEdge = winOnRight ? g.doorOuter.left : g.doorOuter.right;
-    _dimV(canvas, g.doorOuter.top, g.doorOuter.bottom, doorX,
-        heightMm > 0 ? '$heightMm' : '?', field: 'ВЫСОТА');
-    _extH(canvas, g.doorOuter.top, doorEdge, doorX);
-    _extH(canvas, g.doorOuter.bottom, doorEdge, doorX);
+    if (!noDoor) {
+      _dimV(canvas, g.doorOuter.top, g.doorOuter.bottom, doorX,
+          heightMm > 0 ? '$heightMm' : '?', field: 'ВЫСОТА');
+      _extH(canvas, g.doorOuter.top, doorEdge, doorX);
+      _extH(canvas, g.doorOuter.bottom, doorEdge, doorX);
+    } else {
+      // Остекление: высота передней части — справа, тап меняет 'ВЫСОТА'.
+      _dimV(canvas, g.opening.top, g.opening.bottom, g.wall.right + 17,
+          heightMm > 0 ? '$heightMm' : '?', right: true, field: 'ВЫСОТА');
+      _extH(canvas, g.opening.top, g.opening.right, g.wall.right + 17);
+      _extH(canvas, g.opening.bottom, g.opening.right, g.wall.right + 17);
+    }
 
     // высота окна и АВТО-зазор — на стороне окна
     final winX = winOnRight ? g.wall.right + 17 : g.wall.left - 17;
