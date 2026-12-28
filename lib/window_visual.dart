@@ -1508,6 +1508,8 @@ class _BalconyPainter extends CustomPainter {
     required this.winCellModes,
     required this.winJoints,
     this.winSectionWidths = const [],
+    this.sideLeftFrac = 0,
+    this.sideRightFrac = 0,
     required this.widthMm,
     required this.heightMm,
     required this.winWidthMm,
