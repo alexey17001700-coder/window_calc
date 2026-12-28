@@ -992,6 +992,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ] else ...[
                   _sashControls(sashes),
                 ],
+                if (_balconyForm.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  _formInfo(),
+                ],
                 const SizedBox(height: 12),
                 WindowVisual(
                   sashes: _isBalcony ? 1 : sashes,
