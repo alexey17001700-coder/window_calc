@@ -1714,13 +1714,13 @@ class _BalconyPainter extends CustomPainter {
     }
 
     // ── СОЕДИНИТЕЛЬНАЯ ПЛАНКА между окном и дверью ──
-    _plankStrip(canvas, g);
+    if (!noDoor) _plankStrip(canvas, g);
 
     // ── ОКОННАЯ ЧАСТЬ ──
     _windowCells(canvas, g);
 
     // ── ДВЕРЬ ──
-    _door(canvas, g);
+    if (!noDoor) _door(canvas, g);
 
     // ── ОСЕВЫЕ ──
     _axisV(canvas, g.doorOuter.center.dx, g.wall.top - 18, g.wall.bottom + 18);
