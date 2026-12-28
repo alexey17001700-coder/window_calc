@@ -166,6 +166,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 18. Дерево: БАЛКОН/ЛОДЖИЯ → парапет → форма. lib/work_tree.dart — добавлены balconyForms (ПРЯМАЯ / П-ОБРАЗНАЯ / Г-ОБРАЗНАЯ / ЭРКЕРНАЯ → profileTypes) и balconyBase (НА ПАРАПЕТ → НА НОВЫЙ / НА СТАРЫЙ / УКРЕПИТЬ ПАРАПЕТ; БЕЗ ПАРАПЕТА → сразу форма); workTree — БАЛКОН и ЛОДЖИЯ переведены с balconyKinds/loggiaKinds на balconyBase, старые списки удалены. Крыша — галочка 'С КРЫШЕЙ' в finishingTypes (стр.54). Файлы: lib/work_tree.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_19_1796775000019",
+      "created_at": "2026-12-28T08:30:00.000Z",
+      "execute_at": "2026-12-28T08:30:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 19 (подэтап 4.2). Модель формы/парапета/боковых частей. lib/onboarding.dart — геттеры _balconyForm (ПРЯМАЯ / П-ОБРАЗНАЯ / Г-ОБРАЗНАЯ / ЭРКЕРНАЯ из дерева), _onParapet (НА ПАРАПЕТ / БЕЗ ПАРАПЕТА), _hasRoof (галочка 'С КРЫШЕЙ'), _sidePick (сторона Г-образной), _sideLeftOn / _sideRightOn (П и ЭРКЕР — обе, Г — одна), _sideW(left) (ШИРИНА ЛЕВОЙ/ПРАВОЙ), _sideH(left) (ВЫСОТА ЛЕВОЙ/ПРАВОЙ, дефолт от передней); плашка _formInfo() — 'НА ПАРАПЕТ · П-ОБРАЗНАЯ · С КРЫШЕЙ · ЛЕВАЯ 1200×1400' + переключатель ЛЕВАЯ/ПРАВОЙ для Г-образной, вставлена в экран визуалки (стр.997). Файлы: lib/onboarding.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
