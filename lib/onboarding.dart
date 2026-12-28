@@ -780,8 +780,29 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       _balconyForm == 'ЭРКЕРНАЯ' ||
       (_balconyForm == 'Г-ОБРАЗНАЯ' && _sidePick == 1);
 
-  /// Ширина боковой части в ММ (0 — ещё не задана).
-  int _sideW(bool left) => _mmOf(left ? 'ШИРИНА ЛЕВОЙ' : 'ШИРИНА ПРАВОЙ');
+  /// Ширина боковой части в ММ. Пусто — берём дефолт 1200.
+  int _sideW(bool left) {
+    final w = _mmOf(left ? 'ШИРИНА ЛЕВОЙ' : 'ШИРИНА ПРАВОЙ');
+    return w > 0 ? w : 1200;
+  }
+
+  /// Доля ЛЕВОЙ боковой части от общего габарита (для чертежа).
+  double get _sideLeftFrac {
+    if (!_sideLeftOn) return 0;
+    final l = _sideW(true);
+    final r = _sideRightOn ? _sideW(false) : 0;
+    final total = _balconyTotalW + l + r;
+    return total > 0 ? l / total : 0;
+  }
+
+  /// Доля ПРАВОЙ боковой части от общего габарита (для чертежа).
+  double get _sideRightFrac {
+    if (!_sideRightOn) return 0;
+    final r = _sideW(false);
+    final l = _sideLeftOn ? _sideW(true) : 0;
+    final total = _balconyTotalW + l + r;
+    return total > 0 ? r / total : 0;
+  }
 
   /// Высота боковой части: своя, а если пусто — от передней.
   int _sideH(bool left) {
