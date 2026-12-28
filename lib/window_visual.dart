@@ -1651,6 +1651,26 @@ class _BalconyPainter extends CustomPainter {
     _sidePart(canvas, g.sideLeft);
     _sidePart(canvas, g.sideRight);
 
+    // ── РАЗМЕРЫ БОКОВЫХ ЧАСТЕЙ (тап по числу — ввод своего размера) ──
+    final sideLmm = (widthMm * sideLeftFrac).round();
+    final sideRmm = (widthMm * sideRightFrac).round();
+    if (g.sideLeft.width > 8) {
+      _dimH(canvas, g.sideLeft.left, g.sideLeft.right, g.wall.top - 15,
+          sideLmm > 0 ? '$sideLmm' : '?',
+          small: true, field: 'ШИРИНА ЛЕВОЙ');
+      _dimV(canvas, g.sideLeft.top, g.sideLeft.bottom, g.sideLeft.left - 17,
+          heightMm > 0 ? '$heightMm' : '?',
+          small: true, field: 'ВЫСОТА ЛЕВОЙ');
+    }
+    if (g.sideRight.width > 8) {
+      _dimH(canvas, g.sideRight.left, g.sideRight.right, g.wall.top - 15,
+          sideRmm > 0 ? '$sideRmm' : '?',
+          small: true, field: 'ШИРИНА ПРАВОЙ');
+      _dimV(canvas, g.sideRight.top, g.sideRight.bottom, g.sideRight.right + 17,
+          heightMm > 0 ? '$heightMm' : '?',
+          small: true, right: true, field: 'ВЫСОТА ПРАВОЙ');
+    }
+
     // ── СОЕДИНИТЕЛЬНАЯ ПЛАНКА между окном и дверью ──
     _plankStrip(canvas, g);
 
