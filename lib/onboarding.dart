@@ -1236,6 +1236,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       sillSizes: _sizes['С ПОДОКОННИКОМ'],
       joints: _winJointsNorm,
       jointLenMm: _isBalcony ? _mmOf('ВЫСОТА ОКНА') : 0,
+      sideLeftW: _sideLeftOn ? _sideW(true) : 0,
+      sideRightW: _sideRightOn ? _sideW(false) : 0,
+      sideH: _sideH(true),
     );
     return EstimateView(
       estimate: estimate,
