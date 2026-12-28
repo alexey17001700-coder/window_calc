@@ -935,26 +935,6 @@ class _GostPainter extends CustomPainter {
   static const _paper = Color(0xFFF7F9FC);
   static const _axis = Color(0xFF5B6B80);
 
-  /// БОКОВАЯ ЧАСТЬ (в ряд): рама + стекло «СЭНДВИЧ».
-  void _sidePart(Canvas canvas, Rect r) {
-    if (r.width < 8) return;
-    canvas.drawRect(r, _line(_ink, 1.2));
-    final inner = r.deflate(5);
-    canvas.drawRect(inner, _line(_ink, 1.0));
-    final tp = TextPainter(
-      text: const TextSpan(
-        text: 'СЭНДВИЧ',
-        style: TextStyle(
-            fontSize: 9, color: _axis, fontWeight: FontWeight.w700),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout(maxWidth: math.max(10.0, inner.width));
-    tp.paint(
-        canvas,
-        Offset(inner.center.dx - tp.width / 2,
-            inner.center.dy - tp.height / 2));
-  }
-
   Paint _line(Color c, double w) => Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = w
