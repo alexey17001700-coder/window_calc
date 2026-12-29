@@ -375,7 +375,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
 | Ключ | Где | Что |
 |---|---|---|
 | `theme_mode` | main.dart:44,58 | тема (dark/light/system) |
-| `update_skipped_version` | update_checker.dart:68 | отложенная версия обновления |
+| `update_skipped_version` | update_checker.dart:84 | отложенная версия обновления |
 | `window_calc_intro_seen` | auto_demo.dart:10 | флаг «обучение пройдено» |
 | `window_calc_history` | measure_history.dart:135 | история замеров (≤300) |
 | `window_calc_order_seq` | order_number.dart:10 | счётчик номеров заказов |
