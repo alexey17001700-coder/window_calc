@@ -226,7 +226,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   КЛЮЧЕВЫЕ: `_step`, `_titles`, `_header()`, `_cardClient()`, `_treeStep()`, `_sizesStep()`, `_visualStep()`/`_visualStepOld()`, `_estimateStep()`, `_sheetStep()`, `_confirmTree()`, `_goBack()`, `_openHistory()`, `_glassUp()`/`_glassDown()`, `_bumpSection()`, `_sashControls()`, `_hingeBox()`, `_balconyControls()`, `_pickedBar()`, `_houseType` (тип дома → глубина подоконника), `_balconyForm`, `_formInfo()`, `_sidePanel()`, `_sideW()`/`_sideH()`, `_sideLeftMode`, `_glazingParts()`, `_bumpWinParts()`, `_winJointsNorm`, `_pickWinJoints()`.
   ИСКАТЬ ЗДЕСЬ: шаги мастера, ввод клиента (имя/тел/адрес), размеры, свайпы стеклопакета, створки, петли, балконный блок, переходы «ДАЛЕЕ»/«НАЗАД», тип дома (`_houseType`) → глубина подоконника.
   ЯКОРЯ: `class OnboardingScreen`, `int _step = 0;`, `Widget _cardClient()`, `Widget _treeStep()`, `Widget _sizesStep()`, `Widget _visualStepOld()`, `Widget _estimateStep()`, `Widget _sheetStep()`, `void _confirmTree()`, `void _goBack()`, `String get _houseType`.
-  ИМПОРТЫ: theme, screen_flash, measure_history, measure_sizes, measure_sheet, order_number, price_estimate, window_visual, work_tree, guide_layer.
+  ИМПОРТЫ: theme, screen_flash, measure_history, measure_sizes, measure_sheet, order_number, price_estimate, window_visual, window_extras, work_tree, guide_layer.
 
 - **work_tree.dart** — 🧭 NAV · 🟢 · 1108 стр.
   НАЗНАЧЕНИЕ: дерево видов работ (4 ветки: ЗАМЕР, МОНТАЖ, РЕМОНТ, РЕКЛАМАЦИИ) + марки/серии профиля + линейка фурнитуры.
