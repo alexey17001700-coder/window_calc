@@ -259,7 +259,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   НАЗНАЧЕНИЕ: БЛОК ДОПОВ под чертежом на визуалке — поля ввода по выбранным пунктам (отлив, подоконник, абрис, ПСУЛ, НАЩЕЛЬНИК). Для БАЛКОННОГО БЛОКА отлив и подоконник разведены на 2 позиции каждый (ОКНО / ДВЕРЬ), длина = ширина + 200, глубина своя у каждой позиции; простое окно — по 1 позиции (отлив 200, подоконник по типу дома). НАЩЕЛЬНИК: тип (мягкий пластик / металл), ширина 30–80 на каждую сторону (ВЕРХ/ЛЕВО/ПРАВО), длина общая = ширина + 2×высота.
   КЛАССЫ: `ExtrasBlock`, `_ExtrasBlockState`. Параметр `houseType` (из `onboarding.dart`) задаёт глубину подоконника.
   КЛЮЧЕВЫЕ: `extraKindOf()`, `_sync()` (дефолты), `_report()`/`_reportMeta()`/`_reportRollLen()`, `_touch()`, `_metaOf()`, `_abrisRolls()`/`_psulRolls()` (÷ бухта, `.ceil()`), `_sillDepthMm()` (КИРПИЧКА 550 / ПАНЕЛЬКА 350 / прочее 500).
-  КОНСТАНТЫ: `kRalPopular` (20 RAL), `kBaseColors` (белый/коричневый/серый), `kAbrisRollMs` (21/24 м), `kPsulRollMs` (6/7 м), `kAbrisWidths` (100/150/200).
+  КОНСТАНТЫ: `kRalPopular` (20 RAL), `kBaseColors` (белый/коричневый/серый), `kAbrisRollMs` (21/24 м), `kPsulRollMs` (6/7 м), `kAbrisWidths` (100/150/200), `kNashWidths` (30–80), `kNashTypes` (мягкий пластик / металл), `kNashSides` (ВЕРХ/ЛЕВО/ПРАВО).
   ИСКАТЬ ЗДЕСЬ: поля допов под чертежом, цвет/RAL отлива, класс подоконника, бухты ПСУЛ/абрис, авто-рулоны, глубина подоконника от типа дома.
   ЯКОРЯ: `class ExtrasBlock`, `ExtraKind? extraKindOf(`, `void _report()`, `int _abrisRolls()`, `int _sillDepthMm()`, `Widget _partHeader(`, `Widget _lenDepthRow(`.
   ИМПОРТЫ: theme, measure_sizes.
