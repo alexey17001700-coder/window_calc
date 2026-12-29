@@ -158,7 +158,7 @@
 | Модель | Файл | Поля | Формат |
 |---|---|---|---|
 | `MeasureRecord` | measure_history.dart:24 | id, createdAt, name, phone, addr, flat, floor, path[], multi[], sizes{}, glass, widthMm, heightMm, sashModes[], total, extraMeta, glassCam, glassThk, sashIdx, sashManual, secW, hinges, doorHinges, doorMode, doorOnLeft, doorKind, winParts, winCellModes, winSecW, visSizes, orderNo, duplicateOf | toJson/fromJson |
-| `ClientEntry` | measure_history.dart:183 | name, phone, orders, last, sum | — |
+| `ClientEntry` | measure_history.dart:291 | name, phone, orders, last, sum | — |
 | `ClientBook` | measure_history.dart:201 | `build(records)` → клиенты | — |
 | `SizeSpec` | measure_sizes.dart:15 | label, hint, minMm, maxMm | const |
 | `PriceBook` | price_estimate.dart:18 | константы цен (₽/м², ₽/м.п.) | const |
