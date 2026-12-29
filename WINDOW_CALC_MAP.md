@@ -306,7 +306,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
 - **update_checker.dart** — ⚙️ CORE · 🟡 · 311 стр.
   НАЗНАЧЕНИЕ: проверка/скачивание APK с GitHub Releases; «Позже» = `update_skipped_version`.
   КЛАССЫ: `UpdateResult`, `UpdateChecker`.
-  КЛЮЧЕВЫЕ: `check()`, `isSkipped()`, `markSkipped()`, `showUpdate()`, `getReport()`, `_isNewer()`, `_parse()`, `downloadAndInstall()`, `checkOnStart()`. ЯКОРЯ: `class UpdateChecker`, `static Future<UpdateResult> check()`, `static Future<bool> isSkipped(`, `static Future<String> downloadAndInstall()`. ИМПОРТЫ: dio, http, open_filex, package_info_plus, path_provider, shared_preferences.
+  КЛЮЧЕВЫЕ: `check()`, `isSkipped()`, `markSkipped()`, `showUpdate()`, `getReport()`, `_isNewer()`, `_parse()`, `downloadAndInstall()`, `checkOnStart()`. ЯКОРЯ: `class UpdateChecker`, `static Future<UpdateResult> check()`, `static Future<bool> isSkipped(`, `static Future<String> downloadAndInstall()`. ИМПОРТЫ: http, open_filex, package_info_plus, path_provider, shared_preferences.
 
 - **theme.dart** — 🔧 UTIL · 🟢 · 358 стр.
   НАЗНАЧЕНИЕ: палитра + темы light/dark + общие UI-элементы. Импортируют 13 файлов — правка задевает почти всё.
