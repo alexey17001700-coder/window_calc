@@ -335,7 +335,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   НАЗНАЧЕНИЕ: история замеров + база клиентов (локально, ключ `window_calc_history`).
   КЛАССЫ: `MeasureRecord`, `MeasureHistory`, `ClientEntry`, `ClientBook`, `HistoryView`, `_HistoryViewState`.
   КЛЮЧЕВЫЕ: `MeasureHistory.load/add/remove/clear` (maxRecords=300); `ClientBook.build()`; `MeasureRecord.toJson/fromJson`, `clientLabel/sizeLabel/addressLabel/titleLabel/dateLabel`; `stamp()`.
-  ДАННЫЕ: `MeasureRecord` — id, createdAt, name, phone, addr, flat, floor, path, multi, sizes (`{пункт:{поле:мм}}`), glass, widthMm, heightMm, sashModes, total.
+  ДАННЫЕ: `MeasureRecord` — id, createdAt, name, phone, addr, flat, floor, path, multi, sizes (`{пункт:{поле:мм}}`), glass, widthMm, heightMm, sashModes, total, extraMeta, glassCam, glassThk, sashIdx, sashManual, secW, hinges, doorHinges, doorMode, doorOnLeft, doorKind, winParts, winCellModes, winSecW, visSizes, orderNo, duplicateOf.
   ИСКАТЬ ЗДЕСЬ: сохранение замера, список истории, база клиентов, поиск по адресу/имени.
   ЯКОРЯ: `class MeasureRecord`, `class MeasureHistory`, `class ClientBook`, `class HistoryView`, `static Future<List<MeasureRecord>> add(`, `static List<ClientEntry> build(`.
   ИМПОРТЫ: price_estimate, theme, screen_flash, shared_preferences.
