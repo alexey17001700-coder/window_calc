@@ -106,6 +106,15 @@
 | Визуал листа | sheet_visual.dart | `class SheetVisual` |
 | Настройки прайса | price_settings.dart | `class PriceSettings` |
 | Адресат листа (кому) | sheet_recipient.dart | `enum SheetRecipient` |
+| Нащельник (тип/ширина/стороны, 50 ₽/м) | window_extras.dart | `ExtraKind.nash` / `kNashWidths` |
+| Деление передней + соединители | onboarding.dart | `_winJointsNorm` / `_pickWinJoints` |
+| Цена соединителей (кость 500 / планка 50) | price_estimate.dart | `jointBonePerM` / `jointPlankPerM` |
+| Форма балкона/лоджии (П/Г/прямая/эркер) | work_tree.dart | `balconyForms` |
+| Парапет (на/без) | work_tree.dart | `balconyBase` |
+| Боковые части остекления | window_visual.dart | `_sidePart(` / `sideLeftFrac` |
+| Режим боковой (глухое/створка) | onboarding.dart | `_sideLeftMode` |
+| Части передней (3 по дефолту, до 6) | onboarding.dart | `_glazingParts()` / `kMaxWinParts` |
+| Ремонт: изделие → работа → бренд → часть | work_tree.dart | `repairTargets` / `repairHardwareParts` |
 
 ---
 
