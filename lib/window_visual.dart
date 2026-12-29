@@ -1467,16 +1467,21 @@ _BalconyGeo _balconyGeo(
     math.max(20, s.height - 84),
   );
   // БОКОВЫЕ ЧАСТИ — в ряд по бокам от передней (доли от ширины листа).
-  final lw = wall.width * leftFrac.clamp(0.0, 0.45).toDouble();
-  final rw = wall.width * rightFrac.clamp(0.0, 0.45).toDouble();
-  final sideLeft =
-      lw > 0 ? Rect.fromLTWH(wall.left, wall.top, lw, wall.height) : Rect.zero;
-  final sideRight = rw > 0
-      ? Rect.fromLTWH(wall.right - rw, wall.top, rw, wall.height)
+  // Считаем их в ТОЙ ЖЕ площади, что и передняя часть (с отступом 11 px),
+  // иначе боковые выходили выше и шире передней.
+  final cw = math.max(20.0, wall.width - 22);
+  final chh = math.max(20.0, wall.height - 22);
+  final lw = cw * leftFrac.clamp(0.0, 0.45).toDouble();
+  final rw = cw * rightFrac.clamp(0.0, 0.45).toDouble();
+  final front = Rect.fromLTWH(wall.left + 11 + lw, wall.top + 11,
+      math.max(20.0, cw - lw - rw), chh);
+  final opening = front;
+  final sideLeft = lw > 0
+      ? Rect.fromLTWH(wall.left, opening.top, lw, opening.height)
       : Rect.zero;
-  final front = Rect.fromLTWH(wall.left + lw, wall.top,
-      math.max(20.0, wall.width - lw - rw), wall.height);
-  final opening = front.deflate(11);
+  final sideRight = rw > 0
+      ? Rect.fromLTWH(wall.right - rw, opening.top, rw, opening.height)
+      : Rect.zero;
   final winW = opening.width * winFrac;
   final winH = opening.height * winHFrac;
   final Rect winOuter;
