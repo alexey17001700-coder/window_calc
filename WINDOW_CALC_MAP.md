@@ -386,9 +386,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
 | `window_calc_sync_url` | measure_media.dart:695 | адрес синхронизации |
 | `window_calc_sync_token` | measure_media.dart:696 | токен синхронизации |
 | `window_calc_sync_queue` | measure_media.dart:697 | очередь синхронизации |
-
 ---
-
 ## §11. ИСТОРИЯ КАРТЫ
 
 | Дата/этап | Что сделано |
