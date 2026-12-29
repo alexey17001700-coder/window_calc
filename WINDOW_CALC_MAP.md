@@ -262,7 +262,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   КОНСТАНТЫ: `kRalPopular` (20 RAL), `kBaseColors` (белый/коричневый/серый), `kAbrisRollMs` (21/24 м), `kPsulRollMs` (6/7 м), `kAbrisWidths` (100/150/200), `kNashWidths` (30–80), `kNashTypes` (мягкий пластик / металл), `kNashSides` (ВЕРХ/ЛЕВО/ПРАВО).
   ИСКАТЬ ЗДЕСЬ: поля допов под чертежом, цвет/RAL отлива, класс подоконника, бухты ПСУЛ/абрис, авто-рулоны, глубина подоконника от типа дома.
   ЯКОРЯ: `class ExtrasBlock`, `ExtraKind? extraKindOf(`, `void _report()`, `int _abrisRolls()`, `int _sillDepthMm()`, `Widget _partHeader(`, `Widget _lenDepthRow(`.
-  ИМПОРТЫ: theme, measure_sizes.
+  ИМПОРТЫ: theme.
 
 - **window_visual.dart** — 🎨 UI · 🟢 · 2172 стр.
   НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения.
