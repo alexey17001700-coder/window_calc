@@ -969,6 +969,81 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     );
   }
 
+  /// ПЕРЕДНЯЯ ЧАСТЬ ОСТЕКЛЕНИЯ (балкон / лоджия): деление на части.
+  /// По умолчанию 3 части, дальше «+ ЧАСТЬ» — сколько нужно (до kMaxWinParts).
+  Widget _glazingParts() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(12, 11, 12, 12),
+        decoration: BoxDecoration(
+          color: const Color(0xFF0A1220),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppColors.gold.withOpacity(0.30)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const Icon(Icons.view_column_rounded,
+                    size: 15, color: AppColors.gold),
+                const SizedBox(width: 8),
+                const Expanded(
+                  child: Text(
+                    'ЧАСТИ ПЕРЕДНЕЙ',
+                    style: TextStyle(
+                      fontSize: 10,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.3,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Text(
+                  'ЧАСТЕЙ: $_winParts',
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.0,
+                    color: AppColors.gold,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                _OptChip(
+                  label: '− ЧАСТЬ',
+                  selected: false,
+                  onTap: () => _bumpWinParts(-1),
+                ),
+                const SizedBox(width: 6),
+                _OptChip(
+                  label: '+ ЧАСТЬ',
+                  selected: false,
+                  onTap: () => _bumpWinParts(1),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            const Text(
+              'ТАП ПО ЧАСТИ НА ЧЕРТЕЖЕ — СМЕНА СТВОРКИ (ГЛУХАЯ / ПОВОРОТНАЯ / …)',
+              style: TextStyle(
+                fontSize: 8,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.5,
+                color: Color(0xFF7E93AC),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Тип дома из дерева работ: КИРПИЧКА / ПАНЕЛЬКА / ХРУЩЁВКА / СТАЛИНКА /
   /// ДЕРЕВЯННЫЙ ДОМ / ИЗ БЛОКА. Задаёт глубину подоконника по умолчанию.
   String get _houseType {
