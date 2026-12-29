@@ -246,7 +246,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   ЯКОРЯ: `class MeasureSheetView`, `String get _glassLine`, `int get _widthMm`, `bool get _balcony`, `Widget _recipientSheet()`, `Widget _sendRow()`, `Widget _pdfRow()`.
   ИМПОРТЫ: theme, screen_flash, measure_media, price_estimate, price_settings, sheet_recipient, sheet_visual, window_visual.
 
-- **price_estimate.dart** — 💰 PRICE · 🟢 · 878 стр.
+- **price_estimate.dart** — 💰 PRICE · 🟢 · 931 стр.
   НАЗНАЧЕНИЕ: ПРАЙС + расчёт сметы (площадь м², погонные м.п., обработка).
   КЛАССЫ: `PriceBook`, `PriceBookData`, `EstimateLine`, `Estimate`, `EstimateView`, `_EsGold`, `_EsGhost`.
   КЛЮЧЕВЫЕ: `kCurrency`, `glassPerM2()`, `seriesMm()`, `Estimate.areaM2`/`total`, `_head()`, `_card()`, `_line()`.
@@ -265,7 +265,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   ИМПОРТЫ: theme.
 
 - **window_visual.dart** — 🎨 UI · 🟢 · 2172 стр.
-  НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока / ОСТЕКЛЕНИЯ балкона-лоджии (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения, боковые части в ряд.
+  НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения.
   КЛАССЫ: `WindowVisual`, `_WindowVisualState`, `_SashChip`, `_GlassChip`, `_Geo`, `_GostPainter`, `_BalconyGeo`, `_BalconyPainter`.
   КЛЮЧЕВЫЕ: `_tap()`, `_glassPanel()`, `_sandwichPanel()`, `_openingMark()`, `_hardware()`, `_otkos()`, `_sill()`, `_drip()`, `_dimH()`/`_dimV()`, `_door()`, `_handle()`, `_plankStrip()`, `_windowCells()`.
   ИСКАТЬ ЗДЕСЬ: рисование окна, створки, стеклопакеты, размерные линии, откосы/подоконник/отлив, балконный блок, дверь.
