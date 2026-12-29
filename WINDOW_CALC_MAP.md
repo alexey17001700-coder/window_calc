@@ -265,7 +265,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   ИМПОРТЫ: theme.
 
 - **window_visual.dart** — 🎨 UI · 🟢 · 2172 стр.
-  НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения.
+  НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока / ОСТЕКЛЕНИЯ балкона-лоджии (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения, боковые части в ряд.
   КЛАССЫ: `WindowVisual`, `_WindowVisualState`, `_SashChip`, `_GlassChip`, `_Geo`, `_GostPainter`, `_BalconyGeo`, `_BalconyPainter`.
   КЛЮЧЕВЫЕ: `_tap()`, `_glassPanel()`, `_sandwichPanel()`, `_openingMark()`, `_hardware()`, `_otkos()`, `_sill()`, `_drip()`, `_dimH()`/`_dimV()`, `_door()`, `_handle()`, `_plankStrip()`, `_windowCells()`.
   ИСКАТЬ ЗДЕСЬ: рисование окна, створки, стеклопакеты, размерные линии, откосы/подоконник/отлив, балконный блок, дверь.
