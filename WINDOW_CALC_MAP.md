@@ -181,6 +181,7 @@ measure_history.dart ──► price_estimate, theme, screen_flash
 price_editor.dart ──► price_estimate, price_settings, theme
 price_settings.dart ──► price_estimate
 window_visual.dart ──► theme, work_tree
+window_extras.dart ──► theme
 measure_sizes.dart ──► theme, screen_flash
 measure_media.dart ──► theme, screen_flash
 work_tree.dart ──► theme, screen_flash
