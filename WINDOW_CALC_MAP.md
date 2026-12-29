@@ -162,9 +162,9 @@
 | `ClientBook` | measure_history.dart:201 | `build(records)` → клиенты | — |
 | `SizeSpec` | measure_sizes.dart:15 | label, hint, minMm, maxMm | const |
 | `PriceBook` | price_estimate.dart:18 | константы цен (₽/м², ₽/м.п.) | const |
-| `PriceBookData` | price_estimate.dart:83 | прайс адресата (18 полей) | toJson/fromJson |
-| `EstimateLine` | price_estimate.dart:189 | title, qty, unit, price, `sum` | — |
-| `Estimate` | price_estimate.dart:209 | widthMm, heightMm, lines[], `areaM2`, `total` | — |
+| `PriceBookData` | price_estimate.dart:88 | прайс адресата (18 полей) | toJson/fromJson |
+| `EstimateLine` | price_estimate.dart:206 | title, qty, unit, price, `sum` | — |
+| `Estimate` | price_estimate.dart:226 | widthMm, heightMm, lines[], `areaM2`, `total` | — |
 | `WorkNode` | work_tree.dart:21 | icon, title, children[], mm | const-дерево |
 | `MeasurePhoto` | measure_media.dart:24 | path, takenAt, label | toJson/fromJson |
 | `PriceOwner` (enum) | price_settings.dart:18 | measurer, client, installer | — |
