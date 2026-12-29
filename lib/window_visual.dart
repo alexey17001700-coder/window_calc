@@ -514,6 +514,10 @@ class _WindowVisualState extends State<WindowVisual> {
   /// Считаем от ОБЩЕЙ ширины (окно + планка + дверь), а не от суммы частей:
   /// иначе планка не учитывалась бы в пропорциях чертежа.
   double get _bWinFrac {
+    // ОСТЕКЛЕНИЕ БАЛКОНА/ЛОДЖИИ: двери нет — окно занимает ВСЮ переднюю часть.
+    // В художнике при noDoor _winFrac = 1.0, значит и хит-тест должен быть 1.0,
+    // иначе тап по правой/нижней части окна не попадает в winOuter.
+    if (widget.noDoor) return 1.0;
     if (widget.winWidthMm > 0 && widget.widthMm > 0) {
       return (widget.winWidthMm / widget.widthMm).clamp(0.15, 0.85);
     }
