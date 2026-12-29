@@ -529,6 +529,8 @@ class _WindowVisualState extends State<WindowVisual> {
 
   /// Доля высоты окна в высоте двери — как в художнике.
   double get _bWinHFrac {
+    // ОСТЕКЛЕНИЕ БАЛКОНА/ЛОДЖИИ: окно во всю высоту (в художнике _winHFrac = 1.0).
+    if (widget.noDoor) return 1.0;
     if (widget.winHeightMm > 0 && widget.heightMm > 0) {
       return (widget.winHeightMm / widget.heightMm).clamp(0.25, 0.85);
     }
