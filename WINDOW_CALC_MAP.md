@@ -190,7 +190,7 @@ screen_flash.dart ──► theme
 guide_layer.dart ──► theme
 viewer3d / sheet_visual / theme ──► только flutter
 auto_demo / order_number ──► shared_preferences
-update_checker ──► dio, http, open_filex, package_info_plus, path_provider, prefs
+update_checker ──► http, open_filex, package_info_plus, path_provider, prefs
 ```
 
 **Хвосты:** меняю `theme.dart` → задеваю ВСЕ. Меняю `work_tree.dart` → задеваю `window_visual` + `onboarding`.
