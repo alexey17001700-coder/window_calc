@@ -174,7 +174,7 @@ main.dart ──► theme, screen_flash, viewer3d, update_checker,
               onboarding, auto_demo, guide_layer, measure_history, price_editor
 onboarding.dart ──► theme, screen_flash, measure_history, measure_sizes,
               measure_sheet, order_number, price_estimate, window_visual,
-              work_tree, guide_layer
+              window_extras, work_tree, guide_layer
 measure_sheet.dart ──► theme, screen_flash, measure_media, price_estimate,
               price_settings, sheet_recipient, sheet_visual, window_visual
 measure_history.dart ──► price_estimate, theme, screen_flash
