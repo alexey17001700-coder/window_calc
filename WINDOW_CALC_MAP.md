@@ -251,7 +251,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   КЛАССЫ: `PriceBook`, `PriceBookData`, `EstimateLine`, `Estimate`, `EstimateView`, `_EsGold`, `_EsGhost`.
   КЛЮЧЕВЫЕ: `kCurrency`, `glassPerM2()`, `seriesMm()`, `Estimate.areaM2`/`total`, `_head()`, `_card()`, `_line()`.
   ИСКАТЬ ЗДЕСЬ: цены, надбавки (стеклопакет, профиль, марка), расчёт сметы, экран сметы.
-  ЛОГИКА: ОТКОСЫ = (ширина+200) + 2×(высота+200) — верх + 2 бока, без низа. ПСУЛ/АБРИС — цена ТОЛЬКО за рулон: длина ÷ метраж бухты (`.ceil()`), бухта приходит параметрами `psuRollM` (6/7) и `abrisRollM` (21/24). АБРИС = ширина + 2×высота. ББ: отлив и подоконник считаются по 2 позиции (ОКНО / ДВЕРЬ) — площадь = Σ(длина × своя глубина), размеры приходят параметрами `ebbSizes` / `sillSizes`.
+  ЛОГИКА: ОТКОСЫ = (ширина+200) + 2×(высота+200) — верх + 2 бока, без низа. ПСУЛ/АБРИС — цена ТОЛЬКО за рулон: длина ÷ метраж бухты (`.ceil()`), бухта приходит параметрами `psuRollM` (6/7) и `abrisRollM` (21/24). АБРИС = ширина + 2×высота. ББ: отлив и подоконник считаются по 2 позиции (ОКНО / ДВЕРЬ) — площадь = Σ(длина × своя глубина), размеры приходят параметрами `ebbSizes` / `sillSizes`. НАЩЕЛЬНИК — `nashPerM = 50` ₽/м.п., длина `nashLenMm`. СОЕДИНИТЕЛИ — `jointPlankPerM = 50`, `jointBonePerM = 500` ₽/м, параметры `joints` (0/1/2) + `jointLenMm`. БОКОВЫЕ ЧАСТИ — `sideLeftW`/`sideRightW`/`sideH`, площадь × `windowPerM2For()`.
   ЯКОРЯ: `const String kCurrency`, `class PriceBook`, `class PriceBookData`, `class Estimate`, `class EstimateView`, `double glassPerM2(`, `int seriesMm(`.
   ИМПОРТЫ: theme, screen_flash.
 
