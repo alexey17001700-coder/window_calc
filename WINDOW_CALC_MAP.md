@@ -117,7 +117,7 @@
 | `.github/workflows/build.yml` | сборка APK |
 | `android/` | нативная обвязка |
 | `pubspec.yaml` | зависимости (кроме `version`) |
-| `backup/` | резервные копии |
+| `BUILD_ERROR.md` | лог упавшей сборки (пишет CI, при успехе удаляется) |
 | `index.html` | старый веб-калькулятор (не часть Flutter-приложения) |
 | `_TASKS.json` | очередь задач Штаба |
 
