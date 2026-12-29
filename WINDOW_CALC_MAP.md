@@ -377,7 +377,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
 | `theme_mode` | main.dart:44,58 | тема (dark/light/system) |
 | `update_skipped_version` | update_checker.dart:84 | отложенная версия обновления |
 | `window_calc_intro_seen` | auto_demo.dart:10 | флаг «обучение пройдено» |
-| `window_calc_history` | measure_history.dart:135 | история замеров (≤300) |
+| `window_calc_history` | measure_history.dart:243 | история замеров (≤300) |
 | `window_calc_order_seq` | order_number.dart:10 | счётчик номеров заказов |
 | `window_calc_price_measurer` | price_settings.dart:36 | прайс замерщика |
 | `window_calc_price_client` | price_settings.dart:36 | прайс клиента |
