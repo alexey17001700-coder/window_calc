@@ -267,7 +267,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
 - **window_visual.dart** — 🎨 UI · 🟢 · 2172 стр.
   НАЗНАЧЕНИЕ: ЧЕРТЁЖ окна / балконного блока (CustomPainter) — створки, стеклопакеты, размеры, ГОСТ-обозначения.
   КЛАССЫ: `WindowVisual`, `_WindowVisualState`, `_SashChip`, `_GlassChip`, `_Geo`, `_GostPainter`, `_BalconyGeo`, `_BalconyPainter`.
-  КЛЮЧЕВЫЕ: `_tap()`, `_glassPanel()`, `_sandwichPanel()`, `_openingMark()`, `_hardware()`, `_otkos()`, `_sill()`, `_drip()`, `_dimH()`/`_dimV()`, `_door()`, `_handle()`, `_plankStrip()`, `_windowCells()`, `_balconyGeo()`, `_sidePart()` (боковая часть: глухое / створка), `noDoor` (остекление балкона — без двери), `sideLeftFrac`/`sideRightFrac` (доли боковых), `sideLeftMode`/`sideRightMode` (режим боковой).
+  КЛЮЧЕВЫЕ: `_tap()`, `_glassPanel()`, `_sandwichPanel()`, `_openingMark()`, `_hardware()`, `_otkos()`, `_sill()`, `_drip()`, `_dimH()`/`_dimV()`, `_door()`, `_handle()`, `_plankStrip()`, `_windowCells()`, `_sidePart()` (боковая: глухое/створка), `noDoor` (остекление без двери), `sideLeftFrac`/`sideRightFrac`, `sideLeftMode`/`sideRightMode`.
   ИСКАТЬ ЗДЕСЬ: рисование окна, створки, стеклопакеты, размерные линии, откосы/подоконник/отлив, балконный блок, дверь.
   ЯКОРЯ: `class WindowVisual`, `class _GostPainter`, `class _BalconyPainter`, `void _openingMark(`, `void _dimH(`, `void _door(`.
   ИМПОРТЫ: theme, work_tree.
