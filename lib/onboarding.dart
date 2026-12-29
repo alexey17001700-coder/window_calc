@@ -1200,6 +1200,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 if (_balconyForm.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   _formInfo(),
+                  _glazingParts(),
                   _sidePanel(),
                 ],
                 const SizedBox(height: 12),
