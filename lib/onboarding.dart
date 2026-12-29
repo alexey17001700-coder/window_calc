@@ -631,8 +631,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       _doorMode = 2;
       _doorOnLeft = false;
       _doorKind = 1;
-      _winParts = 1;
-      _winCellModes = const [0];
+      // ОСТЕКЛЕНИЕ БАЛКОНА / ЛОДЖИИ: передняя часть по умолчанию из 3 частей
+      // (дальше «+ ЧАСТЬ» — сколько нужно). Балконный блок — как было, 1.
+      final glaze = _balconyForm.isNotEmpty;
+      _winParts = glaze ? 3 : 1;
+      _winCellModes = glaze ? const [0, 0, 0] : const [0];
       _winSecW = const [];
       _glassCam = 1;
       _glassThk = 32;
