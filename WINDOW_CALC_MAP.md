@@ -232,7 +232,7 @@ update_checker ──► http, open_filex, package_info_plus, path_provider, pre
   НАЗНАЧЕНИЕ: дерево видов работ (4 ветки: ЗАМЕР, МОНТАЖ, РЕМОНТ, РЕКЛАМАЦИИ) + марки/серии профиля + линейка фурнитуры.
   КЛАССЫ: `WorkNode`, `WorkTreeView`, `_WorkTreeViewState`, `_PressCard`, `_EdgePainter`.
   КЛЮЧЕВЫЕ: `_select()`, `_kids()`, `_level()`, `_columns()`, `_profileMm()`, `_autoScroll()`, `_runAuto()`, `_card()`, `_appear()`.
-  ДАННЫЕ (const): `workTree`, `glassTypes`, `finishingTypes`, `houseTypes`, `hardwareClasses`, `hardwareTypes`, `brandNames`, `rehauSeries`, `vekaSeries`, `kbeSeries`, `salamanderSeries`, `novotexSeries`.
+  ДАННЫЕ (const): `workTree`, `glassTypes`, `finishingTypes`, `houseTypes`, `hardwareClasses`, `hardwareTypes`, `brandNames`, `rehauSeries`, `vekaSeries`, `kbeSeries`, `salamanderSeries`, `novotexSeries`, `balconyBase` (парапет → форма), `balconyForms` (ПРЯМАЯ/П-ОБРАЗНАЯ/Г-ОБРАЗНАЯ/ЭРКЕРНАЯ), `repairTargets` (ОКНО/ДВЕРЬ), `repairHardwareParts` (обвязка/ножницы/петли/запоры), `repairHandles`, `repairGlass`.
   ИСКАТЬ ЗДЕСЬ: пункты дерева, марки профиля, серии, линейка фурнитуры (FUTURUSS/SIEGENIA/ROTO/WINKHAUS/MACO), класс фурнитуры (ДЕВЯТКА/ТРИНАШКА), фильтр ПРОФИЛЬ 60/70, мультивыбор комплектации.
   ЯКОРЯ: `class WorkNode`, `const List<WorkNode> finishingTypes`, `const List<WorkNode> hardwareClasses`, `const List<WorkNode> hardwareTypes`, `const List<String> brandNames`, `class WorkTreeView`, `void _select(`, `int _profileMm()`.
   ИМПОРТЫ: theme, screen_flash.
