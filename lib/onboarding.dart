@@ -1390,6 +1390,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       sideLeftW: _sideLeftOn ? _sideW(true) : 0,
       sideRightW: _sideRightOn ? _sideW(false) : 0,
       sideH: _sideH(true),
+      sideLeftFrac: _sideLeftFrac,
+      sideRightFrac: _sideRightFrac,
+      sideLeftMode: _sideLeftMode,
+      sideRightMode: _sideRightMode,
+      noDoor: _balconyForm.isNotEmpty,
+      winJoints: _winJointsNorm,
       sashModes: [
         for (final m in (_sashModes.length == _sashCount
             ? _sashModes
