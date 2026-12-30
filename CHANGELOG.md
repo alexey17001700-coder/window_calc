@@ -13,6 +13,9 @@
 
 ---
 
+## 3.4.207+272 — визуалка в смете/листе: боковые части, режимы, без двери, соединители
+`lib/measure_sheet.dart` — в `MeasureSheetView` добавлены поля `sideLeftFrac` / `sideRightFrac` / `sideLeftMode` / `sideRightMode` / `noDoor` / `winJoints`, в балконную ветку `WindowVisual` они переданы (раньше лист рисовал балконный блок с дверью и без боковых). `lib/onboarding.dart` — проброс этих 6 значений из мастера в лист. `lib/window_visual.dart` — `_BalconyPainter.shouldRepaint` дополнен 7 сравнениями (`winJoints`, доли и режимы боковых, `noDoor`, `tappable`): чертёж теперь перерисовывается при смене режима боковой, формы и соединителей. `pubspec.yaml` — 3.4.206+271 → 3.4.207+272
+
 ## 3.4.205+270 — остекление балкона/лоджии: боковые части видны, двери нет
 `lib/onboarding.dart` — `WindowVisual` получал `balcony: _isBalcony`, а `_isBalcony` = только «БАЛКОННЫЙ БЛОК». Для БАЛКОН/ЛОДЖИЯ (новая ветка дерева) рисовалось обычное окно → боковые части не появлялись. Теперь `balcony: _isBalcony || _balconyForm.isNotEmpty`, добавлен `noDoor: _balconyForm.isNotEmpty`. `lib/window_visual.dart` — новый признак `noDoor`: `_winFrac` и `_winHFrac` возвращают 1.0 (передняя часть = цельное окно во всю высоту), дверь, простенок, Г-образный проём, планка и размеры двери не рисуются. `pubspec.yaml` — 3.4.204+269 → 3.4.205+270
 
