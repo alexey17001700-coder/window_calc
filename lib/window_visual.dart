@@ -1798,11 +1798,13 @@ class _BalconyPainter extends CustomPainter {
     _extV(canvas, g.winOuter.left, g.winOuter.bottom, dimBot);
     _extV(canvas, g.winOuter.right, g.winOuter.bottom, dimBot);
 
-    _dimH(canvas, g.doorOuter.left, g.doorOuter.right, dimBot,
-        doorWidthMm > 0 ? '$doorWidthMm' : '?',
-        small: true, below: true, field: 'ШИРИНА ДВЕРИ');
-    _extV(canvas, g.doorOuter.left, g.opening.bottom, dimBot);
-    _extV(canvas, g.doorOuter.right, g.opening.bottom, dimBot);
+    if (!noDoor) {
+      _dimH(canvas, g.doorOuter.left, g.doorOuter.right, dimBot,
+          doorWidthMm > 0 ? '$doorWidthMm' : '?',
+          small: true, below: true, field: 'ШИРИНА ДВЕРИ');
+      _extV(canvas, g.doorOuter.left, g.opening.bottom, dimBot);
+      _extV(canvas, g.doorOuter.right, g.opening.bottom, dimBot);
+    }
 
     // ── ПОДПИСЬ ЛИСТА ──
     _text(canvas, 'РАЗМЕРЫ В ММ', Offset(g.wall.left, size.height - 6),
