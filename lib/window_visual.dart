@@ -567,7 +567,8 @@ class _WindowVisualState extends State<WindowVisual> {
       if (_near(p, Offset(g.winOuter.center.dx, dimBot + 9))) {
         return 'ШИРИНА ОКНА';
       }
-      if (_near(p, Offset(g.doorOuter.center.dx, dimBot + 9))) {
+      if (!widget.noDoor &&
+          _near(p, Offset(g.doorOuter.center.dx, dimBot + 9))) {
         return 'ШИРИНА ДВЕРИ';
       }
       // РАЗМЕРЫ БОКОВЫХ ЧАСТЕЙ (П- / Г-образная, эркер).
