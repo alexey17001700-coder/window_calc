@@ -183,6 +183,24 @@ class MeasureSheetView extends StatefulWidget {
   /// Высота боковых частей, ММ.
   final int sideH;
 
+  /// Доля ширины левой боковой части (0 — боковой нет).
+  final double sideLeftFrac;
+
+  /// Доля ширины правой боковой части (0 — боковой нет).
+  final double sideRightFrac;
+
+  /// Режим левой боковой части: 0 — глухое, 1 — створка.
+  final int sideLeftMode;
+
+  /// Режим правой боковой части: 0 — глухое, 1 — створка.
+  final int sideRightMode;
+
+  /// Остекление балкона/лоджии: двери НЕТ (не путать с балконным блоком).
+  final bool noDoor;
+
+  /// Соединители между частями окна на чертеже.
+  final List<int> winJoints;
+
   /// Назад — к визуальному замеру.
   final VoidCallback onBack;
 
