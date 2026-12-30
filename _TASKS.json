@@ -211,6 +211,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 24 (хвост подэтапа 4.4). Режим боковой части: глухое / створка. lib/window_visual.dart — _sidePart(canvas, r, mode): при mode != 0 рисуются диагонали открывания и ручка, подпись 'СЭНДВИЧ · СТВОРКА'; вызовы передают sideLeftMode / sideRightMode. lib/onboarding.dart — поля состояния _sideLeftMode / _sideRightMode, проброс в WindowVisual, в панели 'БОКОВЫЕ ЧАСТИ' чип-переключатель ГЛУХОЕ / СТВОРКА. Файлы: lib/window_visual.dart, lib/onboarding.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_25_1796775000025",
+      "created_at": "2026-12-30T08:00:00.000Z",
+      "execute_at": "2026-12-30T08:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 25. Визуалка в смете/замерном листе отображалась неправильно: MeasureSheetView не передавал в WindowVisual боковые части, режимы боковых, noDoor и соединители. lib/measure_sheet.dart — 6 новых полей + передача в балконную ветку WindowVisual. lib/onboarding.dart — проброс из мастера в лист. lib/window_visual.dart — _BalconyPainter.shouldRepaint дополнен 7 сравнениями (winJoints, sideLeftFrac, sideRightFrac, sideLeftMode, sideRightMode, noDoor, tappable). Файлы: lib/measure_sheet.dart, lib/onboarding.dart, lib/window_visual.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
