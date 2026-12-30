@@ -2157,7 +2157,14 @@ class _BalconyPainter extends CustomPainter {
       old.winHeightMm != winHeightMm ||
       old.doorWidthMm != doorWidthMm ||
       !_sameInt(old.winCellModes, winCellModes) ||
-      !_sameD(old.winSectionWidths, winSectionWidths);
+      !_sameD(old.winSectionWidths, winSectionWidths) ||
+      !_sameInt(old.winJoints, winJoints) ||
+      old.sideLeftFrac != sideLeftFrac ||
+      old.sideRightFrac != sideRightFrac ||
+      old.sideLeftMode != sideLeftMode ||
+      old.sideRightMode != sideRightMode ||
+      old.noDoor != noDoor ||
+      old.tappable != tappable;
 
   bool _sameInt(List<int> a, List<int> b) {
     if (a.length != b.length) return false;
