@@ -220,6 +220,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 25. Визуалка в смете/замерном листе отображалась неправильно: MeasureSheetView не передавал в WindowVisual боковые части, режимы боковых, noDoor и соединители. lib/measure_sheet.dart — 6 новых полей + передача в балконную ветку WindowVisual. lib/onboarding.dart — проброс из мастера в лист. lib/window_visual.dart — _BalconyPainter.shouldRepaint дополнен 7 сравнениями (winJoints, sideLeftFrac, sideRightFrac, sideLeftMode, sideRightMode, noDoor, tappable). Файлы: lib/measure_sheet.dart, lib/onboarding.dart, lib/window_visual.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_26_1796775000026",
+      "created_at": "2026-12-30T12:30:00.000Z",
+      "execute_at": "2026-12-30T12:30:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 26. Балкон/лоджия: тап по створке и свайп не работали. lib/onboarding.dart — _sashControls(sashes) показывалась и для остекления (её чипы пишут в _sashManual/_sashModes/_secW, а чертёж читает _winParts/_winCellModes/_winSecW) — теперь else if (_balconyForm.isEmpty). lib/window_visual.dart — при noDoor отключены зоны двери в _dimHit (ВЫСОТА, ШИРИНА ДВЕРИ) и размер двери в paint(). Файлы: lib/onboarding.dart, lib/window_visual.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
