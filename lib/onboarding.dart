@@ -1197,7 +1197,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 // панель створок обычного окна ему не нужна.
                 if (_isBalcony) ...[
                   _balconyControls(),
-                ] else ...[
+                ] else if (_balconyForm.isEmpty) ...[
+                  // Остеклению балкона/лоджии панель створок обычного окна
+                  // НЕ нужна: её чипы пишут в _sashManual/_secW, а чертёж
+                  // остекления читает _winParts/_winCellModes/_winSecW.
                   _sashControls(sashes),
                 ],
                 if (_balconyForm.isNotEmpty) ...[
