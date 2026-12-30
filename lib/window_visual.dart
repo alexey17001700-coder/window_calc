@@ -550,9 +550,10 @@ class _WindowVisualState extends State<WindowVisual> {
       // ОБЩАЯ ШИРИНА — сверху (ведущий размер балконного блока)
       final dimTop = g.wall.top - 15;
       if (_near(p, Offset(g.opening.center.dx, dimTop - 8))) return 'ШИРИНА';
-      // высота двери — на стороне двери
+      // высота двери — на стороне двери (у остекления двери нет)
       final doorX = winOnRight ? g.wall.left - 17 : g.wall.right + 17;
-      if (_near(p, Offset(doorX - 9, g.doorOuter.center.dy))) {
+      if (!widget.noDoor &&
+          _near(p, Offset(doorX - 9, g.doorOuter.center.dy))) {
         return 'ВЫСОТА';
       }
       // высота окна — на стороне окна
