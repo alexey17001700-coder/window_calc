@@ -920,6 +920,12 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
                     doorWidthMm: _doorW,
                     glassLabel: widget.glass.isEmpty ? '' : widget.glass,
                     glassThk: widget.glassThk,
+                    winJoints: widget.winJoints,
+                    sideLeftFrac: widget.sideLeftFrac,
+                    sideRightFrac: widget.sideRightFrac,
+                    sideLeftMode: widget.sideLeftMode,
+                    sideRightMode: widget.sideRightMode,
+                    noDoor: widget.noDoor,
                   )
                 : WindowVisual(
                     sashes: widget.sashModes.isEmpty
@@ -936,6 +942,12 @@ class _MeasureSheetViewState extends State<MeasureSheetView> {
                     heightMm: _heightMm,
                     glassLabel: widget.glass.isEmpty ? '' : widget.glass,
                     glassThk: widget.glassThk,
+                    winJoints: widget.winJoints,
+                    sideLeftFrac: widget.sideLeftFrac,
+                    sideRightFrac: widget.sideRightFrac,
+                    sideLeftMode: widget.sideLeftMode,
+                    sideRightMode: widget.sideRightMode,
+                    noDoor: widget.noDoor,
                   ),
           ),
         ],
