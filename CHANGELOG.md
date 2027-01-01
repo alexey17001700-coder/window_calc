@@ -28,9 +28,6 @@
 ## 3.4.204+269 — режим боковой части: глухое / створка (хвост подэтапа 4.4)
 `lib/window_visual.dart` — `_sidePart(canvas, r, mode)`: при `mode != 0` рисуются диагонали открывания и ручка, подпись «СЭНДВИЧ · СТВОРКА»; вызовы передают `sideLeftMode` / `sideRightMode`. `lib/onboarding.dart` — поля состояния `_sideLeftMode` / `_sideRightMode`, проброс в `WindowVisual`, в панели «БОКОВЫЕ ЧАСТИ» добавлен чип-переключатель ГЛУХОЕ / СТВОРКА. `pubspec.yaml` — 3.4.203+268 → 3.4.204+269
 
-## 3.4.203+268 — фикс сборки: analyze 3 issues → 0 (дубли в window_visual.dart)
-`lib/window_visual.dart` — убран лишний `_sidePart` из `_GostPainter` (`unused_element`), удалены дублирующие поля `sideLeftFrac` / `sideRightFrac` в `_BalconyPainter` (`duplicate_definition`). Прогон 52266975179 падал на `flutter analyze`. `pubspec.yaml` — 3.4.202+267 → 3.4.203+268
-
 
 
 
