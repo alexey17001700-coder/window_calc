@@ -792,11 +792,23 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return w > 0 ? w : 1200;
   }
 
+  /// Ширина боковой части ДЛЯ ЧЕРТЕЖА: не шире 0.8 от одной части передней.
+  /// Так боковые сужаются вместе с частями — чертёж остаётся равномерным,
+  /// а передняя часть видна лучше.
+  int _sideDrawMm(bool left) {
+    final w = _sideW(left);
+    final total = _balconyTotalW;
+    if (total <= 0) return w;
+    final n = _winParts.clamp(1, kMaxWinParts);
+    final cap = (total / n * 0.8).round();
+    return cap > 0 && w > cap ? cap : w;
+  }
+
   /// Доля ЛЕВОЙ боковой части от общего габарита (для чертежа).
   double get _sideLeftFrac {
     if (!_sideLeftOn) return 0;
-    final l = _sideW(true);
-    final r = _sideRightOn ? _sideW(false) : 0;
+    final l = _sideDrawMm(true);
+    final r = _sideRightOn ? _sideDrawMm(false) : 0;
     final total = _balconyTotalW + l + r;
     return total > 0 ? l / total : 0;
   }
@@ -804,8 +816,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   /// Доля ПРАВОЙ боковой части от общего габарита (для чертежа).
   double get _sideRightFrac {
     if (!_sideRightOn) return 0;
-    final r = _sideW(false);
-    final l = _sideLeftOn ? _sideW(true) : 0;
+    final r = _sideDrawMm(false);
+    final l = _sideLeftOn ? _sideDrawMm(true) : 0;
     final total = _balconyTotalW + l + r;
     return total > 0 ? r / total : 0;
   }
