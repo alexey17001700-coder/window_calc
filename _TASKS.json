@@ -229,6 +229,15 @@
       "blocked": false,
       "task_text": "ЗАДАЧА 26. Балкон/лоджия: тап по створке и свайп не работали. lib/onboarding.dart — _sashControls(sashes) показывалась и для остекления (её чипы пишут в _sashManual/_sashModes/_secW, а чертёж читает _winParts/_winCellModes/_winSecW) — теперь else if (_balconyForm.isEmpty). lib/window_visual.dart — при noDoor отключены зоны двери в _dimHit (ВЫСОТА, ШИРИНА ДВЕРИ) и размер двери в paint(). Файлы: lib/onboarding.dart, lib/window_visual.dart.",
       "target_repo": "window_calc"
+    },
+    {
+      "id": "task_wc_27_1796775000027",
+      "created_at": "2027-01-01T12:00:00.000Z",
+      "execute_at": "2027-01-01T12:00:00.000Z",
+      "status": "success",
+      "blocked": false,
+      "task_text": "ЗАДАЧА 27. Балкон/лоджия: боковые части на чертеже не сужались вместе с частями передней. lib/onboarding.dart — добавлен _sideDrawMm(left): ширина боковой для чертежа ограничена 0.8 от одной части передней (_balconyTotalW / _winParts * 0.8); _sideLeftFrac/_sideRightFrac считаются по нему. Реальные размеры (_sideW) не меняются — идут в плашку и смету. Файлы: lib/onboarding.dart.",
+      "target_repo": "window_calc"
     }
   ]
 }
